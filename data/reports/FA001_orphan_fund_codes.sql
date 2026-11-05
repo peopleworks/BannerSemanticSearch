@@ -3,7 +3,7 @@
 -- CATEGORY: Financial Aid Audit
 -- TABLES: RPRAWRD, RNVAND0
 -- SEVERITY: MEDIUM
--- DESCRIPTION: For any Financial Aid report whose "OTHER" column uses a hardcoded IN-list of fund codes, this query enumerates every fund code actually awarded to the report's population and classifies each as either "in own column" (already a dedicated report column), "in OTHER today" (currently captured by the IN-list), or "*** MISSING FROM REPORT ***" (aid that exists but never shows on the report). Real-world impact at Waubonsee: applied to FAID1026 on aid year 2526, surfaced 149 orphan codes representing $1,361,345 in awards hidden from advisors — including federal Direct PLUS Loans and Alternative loans never shown anywhere on the report.
+-- DESCRIPTION: For any Financial Aid report whose "OTHER" column uses a hardcoded IN-list of fund codes, this query enumerates every fund code actually awarded to the report's population and classifies each as either "in own column" (already a dedicated report column), "in OTHER today" (currently captured by the IN-list), or "*** MISSING FROM REPORT ***" (aid that exists but never shows on the report). Real-world impact: applied to one college's report for a full aid year, it surfaced more than a hundred orphan codes, including federal Direct PLUS Loans and Alternative loans that never showed anywhere on the report.
 -- WHEN_TO_USE: Annual / per-aid-year audit of any FA report that uses fixed fund_code INCLUDE lists. Especially valuable when (a) the IN-list hasn't been touched in years and FA has created new scholarship codes since, (b) a Director of FA reports a discrepancy between "what we awarded" totals and "what advisors see on the report." Solution pattern when orphans are found: flip the OTHER column from an INCLUDE list to an EXCLUDE list — anything not already in a named column flows into OTHER automatically, future-proof for new fund codes.
 -- CAVEATS: Customize three things below before running — POPULATION (the WHERE clause that defines the report's universe), OWN_COLUMN_CODES (fund codes that already have a dedicated column), and OTHER_INCLUDE_LIST (the report's current OTHER membership). RFRBASE join is omitted — if you have grants to RFRBASE, add `LEFT JOIN rfrbase fb ON fb.rfrbase_fund_code = ra.rprawrd_fund_code` to enrich each row with the fund description. Bind variable `:aid_year` is the Banner aid year code (e.g. '2526' for 2025-26). Read-only — no DML.
 
@@ -11,7 +11,7 @@ WITH report_population AS (
     -- ============================================================
     -- CUSTOMIZE #1 — POPULATION
     -- Replace with the WHERE clause your report uses to identify
-    -- its student universe. Example below matches FAID1026 (Waubonsee):
+    -- its student universe. Example below, from a real report:
     --   "RNVAND0 rows for the given aid year with budget > 0".
     -- ============================================================
     SELECT rnvand0_pidm AS pidm
@@ -28,16 +28,16 @@ classified AS (
             -- ============================================================
             -- CUSTOMIZE #2 — OWN_COLUMN_CODES
             -- Fund codes that already have a dedicated column on the
-            -- report. List below matches FAID1026's 7 named columns.
+            -- report. Example: a report with 7 named columns.
             -- ============================================================
             WHEN ra.rprawrd_fund_code IN ('PELL','IIA','MAP','SEOG','FWS','DLSUB','DLUNSB')
                                                           THEN 'in own column'
             -- ============================================================
             -- CUSTOMIZE #3 — OTHER_INCLUDE_LIST
             -- The hardcoded list inside the report's current "OTHER"
-            -- subquery. List below matches FAID1026's 10-code OTHER IN-list.
+            -- subquery. Example: a 10-code OTHER IN-list.
             -- ============================================================
-            WHEN ra.rprawrd_fund_code IN ('ADMITS','ATHL','EMERG','EMPWAV','FDN','GUST','ING','IVG','PSCH','MIAPOW')
+            WHEN ra.rprawrd_fund_code IN ('FUND01','FUND02','FUND03','FUND04','FUND05','FUND06','FUND07','FUND08','FUND09','FUND10')
                                                           THEN 'in OTHER today'
             ELSE                                               '*** MISSING FROM REPORT ***'
         END                   AS report_status

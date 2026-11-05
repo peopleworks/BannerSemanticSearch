@@ -200,8 +200,23 @@ COLUMN_PATTERNS = {
 TOKEN_RE = re.compile(r'[a-z0-9]+')
 
 
+def _singular(w: str) -> str:
+    """Plural to singular first, so 'dates' and 'date' (or 'employees' and 'employee') meet.
+    Must stay identical to _singular() in templates/index.html."""
+    if len(w) <= 3 or not w.endswith('s') or w.endswith(('ss', 'us', 'is')):
+        return w
+    if w.endswith('ies') and len(w) > 4:
+        return w[:-3] + 'y'
+    if w.endswith(('sses', 'ches', 'shes', 'xes', 'zes', 'uses')):
+        return w[:-2]
+    return w[:-1]
+
+
 def simple_stem(word: str) -> str:
-    """Lightweight suffix stripping."""
+    """Lightweight suffix stripping: singular first, then one derivational ending.
+    Must stay identical to simpleStem() in templates/index.html (the browser stems
+    the query with it, and the index was stemmed here)."""
+    word = _singular(word)
     if len(word) <= 3:
         return word
     if word.endswith('tion') and len(word) > 5:
@@ -220,10 +235,6 @@ def simple_stem(word: str) -> str:
         return word[:-2]
     if word.endswith('er') and len(word) > 4:
         return word[:-2]
-    if word.endswith('es') and len(word) > 4:
-        return word[:-2]
-    if word.endswith('s') and not word.endswith('ss') and len(word) > 3:
-        return word[:-1]
     return word
 
 

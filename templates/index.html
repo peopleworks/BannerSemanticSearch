@@ -436,7 +436,7 @@
         html.dark .sql-editor-expand { background: rgba(30,30,30,0.85); }
         .sql-editor-expand:hover { color: var(--text); border-color: var(--gold); }
         .sql-editor-ta::selection { background: rgba(255, 184, 28, 0.35); color: transparent; }
-        /* Token colors — light mode: WCC-style navy/gold palette */
+        /* Token colors — light mode: navy/gold palette */
         .sql-editor-hl .kw  { color: #1e40af; font-weight: 600; }
         .sql-editor-hl .fn  { color: #b45309; }
         .sql-editor-hl .str { color: #047857; }
@@ -455,6 +455,21 @@
             transition: background 0.2s;
         }
         .sql-explain-btn:hover { background: var(--gold-light); }
+        /* Share as community example */
+        .share-example-btn { background: transparent; border: 1px solid var(--gold); color: var(--text); padding: 10px 18px; border-radius: var(--radius); cursor: pointer; font-weight: 600; }
+        .share-example-btn:hover { background: rgba(212,160,23,0.12); }
+        .share-example-panel { margin: 16px 0; padding: 16px; border: 1px solid var(--border); border-left: 4px solid var(--gold); border-radius: var(--radius); background: var(--card-bg); }
+        .share-example-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+        .share-example-sub { font-size: 13px; color: var(--text-muted); margin: 6px 0; }
+        .share-example-text { width: 100%; min-height: 260px; font-family: Consolas, "Cascadia Code", monospace; font-size: 12.5px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg); color: var(--text); box-sizing: border-box; resize: vertical; }
+        .share-example-checks { margin: 10px 0; padding-left: 20px; font-size: 13px; }
+        .share-example-checks li { margin: 3px 0; }
+        .share-example-checks li.bad { color: #b91c1c; font-weight: 600; }
+        html.dark .share-example-checks li.bad { color: #fca5a5; }
+        .share-example-checks li.ask { color: var(--text-muted); }
+        .share-example-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+        .share-example-ghost { background: transparent; border: 1px solid var(--border); padding: 10px 18px; border-radius: var(--radius); cursor: pointer; color: var(--text-muted); }
+        .share-example-link { font-size: 13px; color: var(--gold); }
         .sql-section { margin: 20px 0; }
         .sql-section-title {
             font-size: 14px; font-weight: 700; color: var(--navy-light); margin-bottom: 10px;
@@ -2124,6 +2139,115 @@
             body.panel-open .main { margin-right: 0; }
             body.panel-open .footer { margin-right: 0; }
         }
+        /* ===== Ask in Plain English (AI) ===== */
+        .ask-ai-card {
+            background: #0b1220; color: #e6edf6; border: 1px solid #1f2b44;
+            border-radius: var(--radius); padding: 16px 18px; margin-bottom: 16px;
+            box-shadow: 0 6px 24px rgba(8,13,28,.18); position: relative; overflow: hidden;
+        }
+        .ask-ai-card::before {
+            content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px;
+            background: linear-gradient(90deg,#22d3ee,#6366f1,#22d3ee); background-size: 200% 100%;
+            animation: askbar 3s linear infinite;
+        }
+        @keyframes askbar { 0%{background-position:0% 0} 100%{background-position:200% 0} }
+        .ask-ai-header { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+        .ask-ai-badge { font-weight:800; font-size:13px; color:#a5b4fc; }
+        .ask-ai-pill {
+            margin-left:auto; font-size:11px; font-weight:700; color:#5eead4;
+            border:1px solid #134e4a; background:#06201d; padding:3px 9px; border-radius:999px;
+            font-family:"Consolas","Cascadia Code",monospace;
+        }
+        .ask-ai-q { font-size:16px; margin:10px 0 12px; color:#dbe4f0; }
+        .ask-ai-hint { font-size:13px; color:#9fb0c6; margin-bottom:10px; }
+        .ask-ai-btn {
+            font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+            border-radius:6px; padding:8px 14px; margin-right:8px;
+            border:1px solid #334155; background:#172033; color:#e6edf6;
+        }
+        .ask-ai-btn.primary { border-color:#4f46e5; background:linear-gradient(180deg,#4f46e5,#4338ca); color:#fff; }
+        .ask-ai-btn.ghost { background:transparent; color:#9fb0c6; }
+        .ask-ai-btn:disabled { opacity:.5; cursor:default; }
+        .ask-ai-stage { font-family:"Consolas","Cascadia Code",monospace; }
+        .ask-tokens { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0; }
+        .ask-tok {
+            position:relative; padding:3px 8px; border-radius:5px; font-size:12px;
+            background:#1e2a45; color:#c7d2fe; border:1px solid #2d3b5c;
+            animation:tokpop .18s ease-out;
+        }
+        @keyframes tokpop { from{opacity:0; transform:translateY(4px) scale(.9)} to{opacity:1; transform:none} }
+        .ask-vec { display:block; font-size:9px; color:#22d3ee; opacity:.85; margin-top:1px; }
+        .ask-status { font-size:12px; color:#7dd3fc; margin:8px 0; min-height:16px; }
+        .ask-matches { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 8px; }
+        .ask-match {
+            font-size:11px; padding:3px 8px; border-radius:5px; color:#fde68a;
+            background:#2a230a; border:1px solid #4d3f10; animation:tokpop .2s ease-out;
+        }
+        .ask-ai-out { margin-top:6px; }
+        .ask-ai-card .intent-sql, .ask-payload {
+            background:#070d18; color:#dbe4f0; border:1px solid #1f2b44; border-radius:6px;
+            padding:12px 14px; font-family:"Consolas","Cascadia Code",monospace; font-size:12.5px;
+            line-height:1.55; white-space:pre-wrap; max-height:340px; overflow:auto; margin:0;
+        }
+        .ask-ai-card .intent-sql.ask-stream::after { content:"\258B"; color:#22d3ee; animation:askblink 1s steps(1) infinite; }
+        @keyframes askblink { 50%{opacity:0} }
+        .ask-ai-card .intent-sql.err { color:#fca5a5; border-color:#7f1d1d; }
+        .ask-ai-card .kw { color:#7dd3fc; font-weight:700; }
+        .ask-ai-card .str { color:#86efac; }
+        .ask-ai-card .num { color:#fca5a5; }
+        .ask-ai-card .cmt { color:#64748b; font-style:italic; }
+        .ask-ai-card .bind { color:#fcd34d; }
+        .ask-ai-card .intent-buttons { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+        .ask-ai-card .intent-btn-primary {
+            font:inherit; font-size:13px; font-weight:600; cursor:pointer; border:none;
+            border-radius:6px; padding:8px 14px; background:linear-gradient(180deg,#4f46e5,#4338ca); color:#fff;
+        }
+        .ask-ai-card .intent-btn-secondary {
+            font:inherit; font-size:13px; font-weight:600; cursor:pointer;
+            border:1px solid #334155; border-radius:6px; padding:8px 14px; background:#172033; color:#e6edf6;
+        }
+        .ask-ai-card .intent-explain { margin-top:12px; font-size:13px; color:#c7d2fe; }
+        .ask-ai-card .intent-explain-head { font-weight:700; color:#a5b4fc; margin-bottom:4px; }
+        .ask-ai-card .intent-explain ul { margin:0; padding-left:18px; }
+        .ask-payload { margin-top:10px; color:#9fb0c6; font-size:11.5px; }
+        /* Explain the build - timeline */
+        .ask-timeline { margin-top:14px; border-top:1px dashed #24314d; padding-top:14px; animation:tokpop .2s ease-out; }
+        .ask-tl-head { font-weight:800; color:#a5b4fc; font-size:13.5px; margin-bottom:2px; }
+        .ask-tl-sub { font-size:11.5px; color:#7f8ea8; margin-bottom:14px; }
+        .ask-tl-step { position:relative; padding:0 0 16px 32px; }
+        .ask-tl-step::before { content:""; position:absolute; left:11px; top:24px; bottom:-2px; width:2px; background:#24314d; }
+        .ask-tl-step:last-of-type::before { display:none; }
+        .ask-tl-num { position:absolute; left:0; top:0; width:24px; height:24px; border-radius:50%;
+            display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:800;
+            background:#132644; color:#7dd3fc; border:1px solid #2d3b5c; }
+        .ask-tl-title { font-weight:700; font-size:13px; color:#dbe4f0; margin:2px 0 3px; }
+        .ask-tl-detail { font-size:12px; color:#9fb0c6; margin-bottom:6px; line-height:1.5; }
+        .ask-tl-tables { display:flex; flex-direction:column; gap:3px; margin:5px 0 2px; }
+        .ask-tl-tbl { font-size:11.5px; font-family:"Consolas","Cascadia Code",monospace; }
+        .ask-tl-tbl b { color:#fbbf24; }
+        .ask-tl-tbl span { color:#8896ad; font-family:system-ui,sans-serif; }
+        .ask-tl-clause { display:flex; gap:8px; align-items:baseline; margin:4px 0; }
+        .ask-tl-kw { flex:0 0 auto; min-width:64px; text-align:center; font-size:10px; font-weight:800;
+            letter-spacing:.03em; color:#7dd3fc; background:#0f1c33; border:1px solid #23324e;
+            border-radius:4px; padding:2px 6px; font-family:"Consolas","Cascadia Code",monospace; }
+        .ask-tl-what { font-size:11px; color:#8896ad; margin-bottom:1px; }
+        .ask-tl-code { font-size:11.5px; font-family:"Consolas","Cascadia Code",monospace; color:#c9d4e5; white-space:pre-wrap; }
+        .ask-tl-skip .ask-tl-num { background:#2a1520; color:#fca5a5; border-color:#5b2733; }
+        .ask-tl-skip .ask-tl-title { color:#f87171; text-decoration:line-through; text-decoration-color:#b3475a; text-decoration-thickness:2px; }
+        .ask-tl-skip .ask-tl-detail { color:#c7a1ab; }
+        .ask-tl-skipbadge { display:inline-block; margin-top:5px; font-size:10.5px; font-weight:700;
+            font-family:"Consolas","Cascadia Code",monospace; color:#fca5a5; background:#1c0f16;
+            border:1px solid #5b2733; border-radius:999px; padding:3px 10px; }
+        .ask-tl-formula { margin-top:10px; text-align:center; font-family:"Consolas","Cascadia Code",monospace;
+            font-size:13px; color:#5eead4; background:#06201d; border:1px solid #134e4a; border-radius:6px; padding:9px 10px; }
+        .ask-tl-formula b { color:#99f6e4; }
+        /* staged reveal - each block fades and rises in sequence for a "live build" feel */
+        .ask-timeline .ask-tl-reveal { opacity:0; transform:translateY(10px); transition:opacity .38s ease, transform .38s ease; }
+        .ask-timeline .ask-tl-reveal.ask-tl-in { opacity:1; transform:none; }
+        .ask-timeline .ask-tl-step.ask-tl-reveal.ask-tl-in .ask-tl-num { animation:tokpop .35s ease-out; }
+        @media (prefers-reduced-motion: reduce) {
+            .ask-timeline .ask-tl-reveal { opacity:1; transform:none; transition:none; }
+        }
     </style>
 </head>
 <body>
@@ -2264,7 +2388,7 @@
                 <a class="help-query" data-q="access to SHAINST"><code>access to SHAINST</code><span class="help-hint">Ask Banner &rarr; who can access a specific form</span></a>
                 <a class="help-query" data-q="users in class SFAREGS"><code>users in class SFAREGS</code><span class="help-hint">Ask Banner &rarr; class membership</span></a>
                 <a class="help-query" data-q="GURACLS"><code>GURACLS</code><span class="help-hint">Modern user-class assignments</span></a>
-                <a class="help-query" data-q="GUVUACC"><code>GUVUACC</code><span class="help-hint">Pre-joined effective-access view (415K rows at WCC)</span></a>
+                <a class="help-query" data-q="GUVUACC"><code>GUVUACC</code><span class="help-hint">Pre-joined effective-access view (large: filter it)</span></a>
                 <a class="help-query" data-q="GURALOG"><code>GURALOG</code><span class="help-hint">Security violation log</span></a>
                 <a class="help-query" data-q="GURLOGN"><code>GURLOGN</code><span class="help-hint">Login history — Oracle / INB / Web</span></a>
             </div>
@@ -2500,7 +2624,16 @@
             'record','associated','used','contains','provides','retrieves'
         ]);
 
+        //  Singular first, then one derivational ending. Must stay identical to
+        //  simple_stem() in src/indexer.py, which stemmed the index.
+        function _singular(w) {
+            if (w.length <= 3 || !w.endsWith('s') || w.endsWith('ss') || w.endsWith('us') || w.endsWith('is')) return w;
+            if (w.endsWith('ies') && w.length > 4) return w.slice(0,-3) + 'y';
+            if (w.endsWith('sses') || w.endsWith('ches') || w.endsWith('shes') || w.endsWith('xes') || w.endsWith('zes') || w.endsWith('uses')) return w.slice(0,-2);
+            return w.slice(0,-1);
+        }
         function simpleStem(w) {
+            w = _singular(w);
             if (w.length <= 3) return w;
             if (w.endsWith('tion') && w.length > 5) return w.slice(0,-3);
             if (w.endsWith('sion') && w.length > 5) return w.slice(0,-3);
@@ -2510,8 +2643,6 @@
             if (w.endsWith('ed') && w.length > 4) return w.slice(0,-2);
             if (w.endsWith('ly') && w.length > 4) return w.slice(0,-2);
             if (w.endsWith('er') && w.length > 4) return w.slice(0,-2);
-            if (w.endsWith('es') && w.length > 4) return w.slice(0,-2);
-            if (w.endsWith('s') && !w.endsWith('ss') && w.length > 3) return w.slice(0,-1);
             return w;
         }
 
@@ -2692,15 +2823,19 @@
 
             // Exact/substring name match boost
             if (rawQuery) {
+                //  Partial-name boosts are for fragments of Banner names (SFRSTC, PIDM, GURUOBJ_ROLE),
+                //  not English words: 'employees' would otherwise rank every column whose name
+                //  contains EMPLOYEES above PEBEMPL. Exact names always get the big boost.
+                var allowPartial = rawQuery.indexOf('_') !== -1 || rawQuery.length <= 7;
                 for (var tname in SCHEMA.tables) {
-                    if (tname === rawQuery || tname.indexOf(rawQuery) !== -1) {
+                    if (tname === rawQuery || (allowPartial && tname.indexOf(rawQuery) !== -1)) {
                         var k = 'T:' + tname;
                         scores[k] = (scores[k] || 0) + (tname === rawQuery ? 15 : 4);
                     }
                     var td = SCHEMA.tables[tname];
                     for (var ci = 0; ci < td.c.length; ci++) {
                         var colName = td.c[ci][0];
-                        if (colName === rawQuery || colName.indexOf(rawQuery) !== -1) {
+                        if (colName === rawQuery || (allowPartial && colName.indexOf(rawQuery) !== -1)) {
                             var ck = 'C:' + tname + '.' + colName;
                             scores[ck] = (scores[ck] || 0) + (colName === rawQuery ? 15 : 3);
                         }
@@ -3444,41 +3579,44 @@
 
             if (intent.kind === 'class_users') {
                 var cc = intent.class_code;
+                //  GURUCLS is current class membership; GURACLS is its audit trail (SC001, SC009).
+                //  The trail only supplies a date, so a gap in it costs a date and never invents a person.
                 var sql =
                     'SELECT\n' +
-                    '    gc.guracls_userid                                    AS username,\n' +
+                    '    uc.gurucls_userid                                    AS username,\n' +
                     '    ga.gobeacc_pidm                                      AS pidm,\n' +
                     '    si.spriden_id                                        AS banner_id,\n' +
                     '    si.spriden_first_name || \' \' || si.spriden_last_name AS full_name,\n' +
-                    '    gc.guracls_audit_time                                AS granted_on,\n' +
+                    '    ac.last_audited                                      AS granted_on,\n' +
                     '    pe.pebempl_term_date                                 AS employee_term_date\n' +
-                    'FROM        bansecr.guracls gc\n' +
-                    'LEFT JOIN   general.gobeacc ga ON ga.gobeacc_username = gc.guracls_userid\n' +
+                    'FROM        bansecr.gurucls uc\n' +
+                    'LEFT JOIN  (SELECT guracls_userid, guracls_class_code,\n' +
+                    '                   MAX(guracls_audit_time) AS last_audited\n' +
+                    '              FROM bansecr.guracls\n' +
+                    '             WHERE guracls_audit_action <> \'D\'\n' +
+                    '             GROUP BY guracls_userid, guracls_class_code) ac\n' +
+                    '            ON  ac.guracls_userid     = uc.gurucls_userid\n' +
+                    '            AND ac.guracls_class_code = uc.gurucls_class_code\n' +
+                    'LEFT JOIN   general.gobeacc ga ON ga.gobeacc_username = uc.gurucls_userid\n' +
                     'LEFT JOIN   spriden si         ON si.spriden_pidm     = ga.gobeacc_pidm\n' +
                     '                              AND si.spriden_change_ind IS NULL\n' +
                     '                              AND si.spriden_entity_ind = \'P\'\n' +
-                    'LEFT JOIN   pebempl pe         ON pe.pebempl_pidm     = ga.gobeacc_pidm\n' +
-                    'WHERE  gc.guracls_class_code = \'' + cc + '\'\n' +
-                    '  AND  gc.guracls_audit_time =\n' +
-                    '           (SELECT MAX(g2.guracls_audit_time)\n' +
-                    '              FROM bansecr.guracls g2\n' +
-                    '             WHERE g2.guracls_userid     = gc.guracls_userid\n' +
-                    '               AND g2.guracls_class_code = gc.guracls_class_code)\n' +
-                    '  AND  gc.guracls_audit_action <> \'D\'\n' +
-                    'ORDER BY gc.guracls_userid;';
+                    'LEFT JOIN   payroll.pebempl pe ON pe.pebempl_pidm     = ga.gobeacc_pidm\n' +
+                    'WHERE  uc.gurucls_class_code = \'' + cc + '\'\n' +
+                    'ORDER BY uc.gurucls_userid;';
                 return {
                     kind: 'generated',
                     title: 'Users Currently Assigned to Class ' + cc,
-                    description: 'Lists every Banner user with an active assignment to the <code>' + cc + '</code> class, joined to GOBEACC/SPRIDEN for identity and PEBEMPL to flag any terminated employees still holding the class.',
+                    description: 'Lists every Banner user who holds the <code>' + cc + '</code> class today, joined to GOBEACC/SPRIDEN for identity and PEBEMPL to flag any terminated employees still holding the class.',
                     sql: sql,
-                    tables: ['GURACLS','GOBEACC','SPRIDEN','PEBEMPL'],
+                    tables: ['GURUCLS','GURACLS','GOBEACC','SPRIDEN','PEBEMPL'],
                     explain: [
-                        '<code>guracls_class_code = \'' + cc + '\'</code> scopes the query to one class.',
-                        'The MAX(audit_time) subquery is mandatory — without it, every past assignment change for each user duplicates in results.',
-                        '<code>audit_action &lt;&gt; \'D\'</code> excludes users whose assignment was deleted (~38% of GURACLS rows at WCC are deletions).',
+                        '<code>gurucls_class_code = \'' + cc + '\'</code> scopes the query to one class. <code>GURUCLS</code> is current membership, so every row is a person who holds the class right now.',
+                        '<code>GURACLS</code> is only the audit trail. It is joined for one thing, the date of the latest audited grant or change, and a LEFT JOIN means a missing audit row costs a date, never a person.',
+                        'Reading membership from <code>GURACLS</code> instead (latest row per pair, minus the D rows) over-reports: a deletion that bypassed the audit trigger is never logged as D (SC009).',
                         'Joining PEBEMPL surfaces the worst case: a terminated employee still holding this class.',
                     ],
-                    caveats: 'Covers modern GURACLS only. If this class is legacy and users are in GURUCLS instead, UNION a GURUCLS query. Non-primary names are hidden by the SPRIDEN_CHANGE_IND IS NULL filter (intentional).',
+                    caveats: 'Class grants only. People who reach the same objects through a security group (GURUGRP/GURCGRP) or a direct grant (GURUOBJ) are not listed; for every path at once use GUVUACC (SC001). <code>granted_on</code> is NULL when the audit trail never recorded the grant. Non-primary names are hidden by the SPRIDEN_CHANGE_IND IS NULL filter (intentional).',
                     original: intent.original,
                 };
             }
@@ -3666,6 +3804,465 @@
             return card;
         }
 
+        // ==================== ASK IN PLAIN ENGLISH (AI) ====================
+        function _askFakeVec() {
+            var p = [];
+            for (var i = 0; i < 4; i++) {
+                var n = (Math.random() * 2 - 1).toFixed(2);
+                p.push((n >= 0 ? '+' : '') + n);
+            }
+            return p.join(' ');
+        }
+
+        //  Obvious-junk tables that pollute a US community-college query (UK UCAS/HESA,
+        //  install/snapshot scratch tables). Filtered out of BM25 filler (seeds bypass this).
+        var _ASK_JUNK = /(_INSTALL$|^SKB|^SKR|^SKV|^SHRUCAS|^PXR|^PVQ)/;
+
+        //  Keyword seeds: when a question matches a common Banner domain but no curated
+        //  intent, lead the context with the canonical tables instead of noisy BM25 hits.
+        function _askSeedFromKeywords(query) {
+            var lo = (query || '').toLowerCase();
+            var map = [
+                [/campus/, ['SGBSTDN','STVCAMP','SPRIDEN']],
+                [/enrol|regist|head ?count|how many (students|people)|student count/, ['SFRSTCR','SFBETRM','SGBSTDN','STVTERM','SPRIDEN']],
+                [/major|program|degree|field of study/, ['SGBSTDN','STVMAJR','SORLCUR','SORLFOS','SPRIDEN']],
+                [/course|section|\bclass|catalog|\bcrn\b/, ['SSBSECT','SCBCRSE','STVSUBJ','STVTERM']],
+                [/term|semester/, ['STVTERM']],
+                [/\bhold/, ['SPRHOLD','STVHLDD','SPRIDEN']],
+                [/address|\bcity\b|\bzip\b/, ['SPRADDR','SPRIDEN']],
+                [/instructor|faculty|teacher/, ['SIRASGN','SIBINST','SPRIDEN']],
+                [/student|people|person/, ['SGBSTDN','SPRIDEN','STVLEVL']]
+            ];
+            var out = [], seen = {};
+            for (var i = 0; i < map.length; i++) {
+                if (map[i][0].test(lo)) map[i][1].forEach(function(t) { if (!seen[t]) { seen[t] = 1; out.push(t); } });
+            }
+            return out;
+        }
+
+        function _askPickTables(query) {
+            var picked = [], seen = {};
+            try {
+                var sr = search(query, false);
+                var rs = (sr && sr.results) || [];
+                for (var i = 0; i < rs.length && picked.length < 10; i++) {
+                    var nm = (rs[i].tableName || rs[i].name || '').toUpperCase();
+                    if (nm && !_ASK_JUNK.test(nm) && typeof SCHEMA !== 'undefined' && SCHEMA.tables && SCHEMA.tables[nm] && !seen[nm]) {
+                        seen[nm] = 1; picked.push(nm);
+                    }
+                }
+            } catch (e) {}
+            return picked;
+        }
+
+        function _askBuildContext(query) {
+            //  Seed with the curated intent's known-good tables when the question
+            //  matches a recognized pattern; BM25 picks are only filler. This keeps
+            //  the AI context accurate instead of relying on noisy full-schema search.
+            var seed = [];
+            try {
+                var _intent = parseIntent(query);
+                if (_intent) {
+                    var _ans = generateIntentAnswer(_intent);
+                    if (_ans && _ans.tables && _ans.tables.length) seed = _ans.tables.slice();
+                    else if (_ans && _ans.report && _ans.report.tables) seed = _ans.report.tables.slice();
+                    if (!seed.length && _intent.id && typeof REPORTS !== 'undefined') {
+                        for (var _r = 0; _r < REPORTS.length; _r++) {
+                            if (REPORTS[_r].id === _intent.id && REPORTS[_r].tables) { seed = REPORTS[_r].tables.slice(); break; }
+                        }
+                    }
+                }
+            } catch (e) {}
+            if (!seed.length) { try { seed = _askSeedFromKeywords(query); } catch (e2) {} }
+            var tables = [], _seenT = {};
+            seed.concat(_askPickTables(query)).forEach(function(nm) {
+                nm = (nm || '').toUpperCase();
+                if (nm && typeof SCHEMA !== 'undefined' && SCHEMA.tables && SCHEMA.tables[nm] && !_seenT[nm]) {
+                    _seenT[nm] = 1; tables.push(nm);
+                }
+            });
+            tables = tables.slice(0, 12);
+            var lines = [];
+            for (var i = 0; i < tables.length; i++) {
+                var nm = tables[i], t = SCHEMA.tables[nm];
+                if (!t) continue;
+                var cols = (t.c || []).slice(0, 26).map(function(c) {
+                    return c[0] + (c[1] ? ' (' + c[1] + ')' : '');
+                });
+                lines.push('* ' + nm + (t.d ? ' - ' + t.d : '') + (t.m ? ' [' + t.m + ']' : ''));
+                lines.push('    cols: ' + cols.join(', '));
+                var rel = (typeof RELS !== 'undefined') ? RELS[nm] : null;
+                if (rel && rel.refs && rel.refs.length) {
+                    var js = rel.refs.slice(0, 6).map(function(r) {
+                        return r[0] + ' -> ' + r[1] + (r[2] ? ' (' + r[2] + ')' : '');
+                    });
+                    lines.push('    joins: ' + js.join('; '));
+                }
+            }
+            var schemaBlock = lines.join('\n');
+
+            //  ---- What the 2026-07-13 user test forced us to add -----------------
+            //  Until 2026-07-13 this prompt carried the schema and NOTHING else. The
+            //  knowledge base was loaded, rendered in the UI, and never sent to the
+            //  model. Given only tables and columns, the model produced SQL that did
+            //  not compile; given the cases below, it produced SQL that ran and cited
+            //  its reasons. Both blocks are load-bearing. Do not "simplify" them out.
+
+            //  (a) TRAP COLUMNS. These exist in the column list above and are always
+            //      NULL, so the model cannot tell them apart from a usable key. This
+            //      is the block that would have caught GURLOGN_PIDM (100% NULL): a
+            //      join on it compiles, matches nothing, and skews the answer 17x
+            //      with no error raised.
+            var trapLines = [];
+            for (var ti = 0; ti < tables.length; ti++) {
+                var traps = (typeof COLUMN_TRAPS !== 'undefined') ? COLUMN_TRAPS[tables[ti]] : null;
+                if (!traps || !traps.length) continue;
+                traps.slice(0, 8).forEach(function(tr) {
+                    trapLines.push('- ' + tables[ti] + '.' + tr[0] + ' is ' + tr[1] +
+                        '% NULL' + (tr[2] === 'TRAP'
+                            ? ' — NEVER join on it. A join matches nothing and any CASE on it collapses to its ELSE branch, silently.'
+                            : ' — almost always NULL. Guard it before joining or concatenating.'));
+                });
+            }
+
+            //  (b) INSTITUTIONAL KNOWLEDGE. Cases whose tables overlap the ones we
+            //      picked. `hint` is the SQL_HINT field, which src/generator.py used
+            //      to discard before it ever reached this file.
+            var caseLines = [];
+            if (typeof BUSINESS_CASES !== 'undefined' && BUSINESS_CASES.length) {
+                var picked = {};
+                tables.forEach(function(t) { picked[t] = 1; });
+                BUSINESS_CASES.forEach(function(bc) {
+                    if (caseLines.length >= 10) return;
+                    var touches = (bc.tables || []).some(function(t) { return picked[t]; });
+                    if (!touches) return;
+                    caseLines.push('[' + bc.id + '] ' + bc.title +
+                        '\n  ' + (bc.description || '') +
+                        (bc.hint ? '\n  HOW: ' + bc.hint : ''));
+                });
+            }
+
+            var system =
+                "You are an expert in Ellucian Banner running on Oracle 19c. " +
+                "Write a SINGLE Oracle SQL query that answers the user's question. " +
+                "Use ONLY the tables and columns in the SCHEMA CONTEXT. Never invent tables or columns. " +
+                "Use ANSI JOIN syntax. Banner conventions: PIDM joins identity/person tables (SPRIDEN, SPBPERS); " +
+                "registration links by TERM_CODE + CRN (SFRSTCR, SSBSECT); validation/code tables are STV*; " +
+                "security/access objects live in the BANSECR domain. " +
+                "ALWAYS reply with SQL first: your entire reply must START with a single ```sql fenced block " +
+                "containing exactly ONE complete Oracle SELECT statement, with ALL its JOINs inside that one query, " +
+                "then 2 to 4 bullet lines (each starting with '- ') explaining it and any assumptions. " +
+                "Do NOT output separate join snippets, a prose summary, or a description of tables. One query only. " +
+                "Required shape, copy this structure exactly:\n" +
+                "```sql\nSELECT t.STVTERM_DESC, COUNT(DISTINCT r.SFRSTCR_PIDM) AS students\n" +
+                "FROM SFRSTCR r JOIN STVTERM t ON t.STVTERM_CODE = r.SFRSTCR_TERM_CODE\n" +
+                "GROUP BY t.STVTERM_DESC\n```\n- Counts distinct enrolled students per term.\n" +
+                "Now answer the user's question in that exact shape.";
+            var user =
+                "QUESTION:\n" + query + "\n\n" +
+                "SCHEMA CONTEXT (this is the ONLY thing you receive - no database rows, no live connection):\n" +
+                (schemaBlock || "(no strongly-matching tables in the loaded schema; if you cannot answer confidently, say the question is outside the loaded context)");
+
+            if (trapLines.length) {
+                user += "\n\nTRAP COLUMNS (measured from this database's optimizer statistics, " +
+                        "not from its rows). These columns EXIST in the lists above and are " +
+                        "ALWAYS NULL. The schema cannot tell you this and it will not raise an " +
+                        "error:\n" + trapLines.join('\n');
+            }
+            if (caseLines.length) {
+                user += "\n\nINSTITUTIONAL KNOWLEDGE (measured on this college's own database). " +
+                        "These OVERRIDE any general Banner assumption you hold:\n\n" +
+                        caseLines.join('\n\n');
+            }
+            return { tables: tables, system: system, user: user,
+                     traps: trapLines.length, cases: caseLines.length };
+        }
+
+        function _askExtractSql(text) {
+            //  Collect every fenced block, prefer the one that is a real query
+            //  (has SELECT ... FROM); longest wins. Small models sometimes emit several
+            //  little JOIN-only snippets, which we must NOT mistake for the answer.
+            var blocks = [], re = /```(?:sql)?\s*([\s\S]*?)```/gi, m;
+            while ((m = re.exec(text)) !== null) { blocks.push(m[1].trim()); }
+            var best = '';
+            for (var i = 0; i < blocks.length; i++) {
+                if (/\bselect\b[\s\S]*\bfrom\b/i.test(blocks[i]) && blocks[i].length > best.length) best = blocks[i];
+            }
+            if (best) return best;
+            var sm = text.match(/\bselect\b[\s\S]*?(;|$)/i);
+            return sm ? sm[0].trim() : (blocks[0] || text.trim());
+        }
+
+        function _askTogglePayload(body, query) {
+            var ex = body.querySelector('.ask-payload');
+            if (ex) { ex.parentNode.removeChild(ex); return; }
+            var ctx = _askBuildContext(query);
+            var pre = h('pre', { className: 'ask-payload' });
+            pre.textContent = '-- SYSTEM --\n' + ctx.system + '\n\n-- USER (schema context only, zero data rows) --\n' + ctx.user;
+            body.appendChild(pre);
+        }
+
+        function _askFinish(body, status, sqlPre, fullText, genBtn, query, ctx) {
+            status.textContent = 'Done. The AI never touched the database - it only received the schema context.';
+            var sql = _askExtractSql(fullText);
+            if (!sql || !/\bselect\b/i.test(sql)) {
+                status.textContent = '';
+                sqlPre.classList.remove('ask-stream'); sqlPre.classList.add('err');
+                sqlPre.textContent = 'The model listed joins/tables instead of writing one complete SELECT. This is a small-local-model limitation. Try one of the suggested questions, or switch to a stronger model in Settings (e.g. Anthropic Haiku) - it still receives only the schema context, no data.';
+                if (genBtn) genBtn.disabled = false;
+                return;
+            }
+            sqlPre.innerHTML = highlightSql(sql);
+            sqlPre.classList.remove('ask-stream'); sqlPre.classList.add('done');
+            var parts = fullText.split('```');
+            var expl = parts.length >= 3 ? parts.slice(2).join('```').trim() : '';
+            var btns = h('div', { className: 'intent-buttons' });
+            var vbtn = h('button', { className: 'intent-btn-primary' }, 'Validate in SQL Explainer ->');
+            vbtn.onclick = (function(s) { return function() {
+                state.sqlText = s; state.sqlResults = ''; navigate('sql');
+                setTimeout(function() { var b = document.getElementById('sqlExplainBtn'); if (b) b.click(); }, 80);
+            }; })(sql);
+            var cbtn = h('button', { className: 'intent-btn-secondary' }, 'Copy SQL');
+            cbtn.onclick = (function(s, btn) { return function() {
+                if (navigator.clipboard) navigator.clipboard.writeText(s).then(function() {
+                    btn.textContent = 'Copied!'; setTimeout(function() { btn.textContent = 'Copy SQL'; }, 1500);
+                });
+            }; })(sql, cbtn);
+            var tbtn = h('button', { className: 'intent-btn-secondary' }, '🔍 Explain the build');
+            tbtn.onclick = (function(q, s, c) { return function() { _askToggleTimeline(tbtn, body, q, s, c, expl); }; })(query, sql, ctx);
+            btns.appendChild(vbtn); btns.appendChild(cbtn); btns.appendChild(tbtn);
+            body.appendChild(btns);
+            if (expl) {
+                var ex = h('div', { className: 'intent-explain' });
+                ex.appendChild(h('div', { className: 'intent-explain-head' }, 'How this works'));
+                var ul = document.createElement('ul');
+                expl.split('\n').forEach(function(line) {
+                    line = line.replace(/^[-*]\s*/, '').trim();
+                    if (line) { var li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }
+                });
+                ex.appendChild(ul); body.appendChild(ex);
+            }
+            if (genBtn) genBtn.disabled = false;
+        }
+
+        //  ----- "Explain the build": make the compile step visible -----
+        //  All deterministic (parses the SQL we already have + the context we
+        //  already sent). No second AI call, so it is instant and cannot garble.
+        //  The whole point is step 5: the data is a rung the AI never steps on.
+        function _askUsedTables(sql, ctx) {
+            var out = [], up = (sql || '').toUpperCase();
+            ((ctx && ctx.tables) || []).forEach(function(nm) {
+                var re = new RegExp('\\b' + nm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\b');
+                if (re.test(up)) out.push(nm);
+            });
+            return out;
+        }
+        function _askJoins(sql) {
+            var out = [], re = /((?:LEFT|RIGHT|INNER|FULL|CROSS)\s+)?(?:OUTER\s+)?JOIN\s+([A-Za-z0-9_."]+)(?:\s+(?:AS\s+)?[A-Za-z0-9_]+)?\s+ON\s+([\s\S]*?)(?=(?:(?:LEFT|RIGHT|INNER|FULL|CROSS)\s+)?(?:OUTER\s+)?JOIN\b|\bWHERE\b|\bGROUP\b|\bORDER\b|\bHAVING\b|$)/gi, m;
+            while ((m = re.exec(sql)) !== null) {
+                out.push({ type: ((m[1] || '').trim() || 'JOIN'), table: m[2], on: (m[3] || '').replace(/\s+/g, ' ').trim() });
+            }
+            return out;
+        }
+        function _askClauses(sql) {
+            var re = /\b(SELECT|FROM|LEFT\s+JOIN|RIGHT\s+JOIN|INNER\s+JOIN|FULL\s+OUTER\s+JOIN|FULL\s+JOIN|CROSS\s+JOIN|JOIN|WHERE|GROUP\s+BY|HAVING|ORDER\s+BY|UNION\s+ALL|UNION)\b/gi;
+            var idx = [], m;
+            while ((m = re.exec(sql)) !== null) { idx.push({ kw: m[0].toUpperCase().replace(/\s+/g, ' '), at: m.index }); }
+            var out = [];
+            for (var i = 0; i < idx.length; i++) {
+                var s = idx[i].at, e = (i + 1 < idx.length) ? idx[i + 1].at : sql.length;
+                out.push({ kw: idx[i].kw, text: sql.slice(s, e).trim() });
+            }
+            if (!out.length) out.push({ kw: 'SQL', text: (sql || '').trim() });
+            return out;
+        }
+        var _ASK_CLAUSE_WHAT = {
+            'SELECT': 'which columns to return', 'FROM': 'the starting table',
+            'JOIN': 'attach a related table (dictionary link)',
+            'LEFT JOIN': 'attach a related table, keep unmatched rows',
+            'RIGHT JOIN': 'attach a related table, keep unmatched rows',
+            'INNER JOIN': 'attach a related table (matching rows only)',
+            'FULL JOIN': 'attach a related table, keep both sides',
+            'FULL OUTER JOIN': 'attach a related table, keep both sides',
+            'CROSS JOIN': 'pair every row with every row',
+            'WHERE': 'filter which rows qualify', 'GROUP BY': 'roll rows up to aggregate',
+            'HAVING': 'filter after aggregating', 'ORDER BY': 'sort the output',
+            'UNION': 'combine two result sets', 'UNION ALL': 'combine two result sets'
+        };
+        function renderAskTimeline(query, sql, ctx, expl) {
+            var wrap = h('div', { className: 'ask-timeline' });
+            wrap.appendChild(h('div', { className: 'ask-tl-head' }, 'How this SQL was built'));
+            wrap.appendChild(h('div', { className: 'ask-tl-sub' }, 'Question and schema context in, SQL out. Watch where the data is: nowhere.'));
+            function step(num, title, detail, extras, skip) {
+                var st = h('div', { className: 'ask-tl-step' + (skip ? ' ask-tl-skip' : '') });
+                st.appendChild(h('div', { className: 'ask-tl-num' }, skip ? '✕' : String(num)));
+                st.appendChild(h('div', { className: 'ask-tl-title' }, title));
+                if (detail) st.appendChild(h('div', { className: 'ask-tl-detail' }, detail));
+                (extras || []).forEach(function(n) { if (n) st.appendChild(n); });
+                return st;
+            }
+            //  1 - read the question
+            var toks = []; try { toks = tokenize(query); } catch (e) {}
+            if (!toks || !toks.length) toks = (query || '').toLowerCase().split(/\s+/);
+            toks = toks.filter(Boolean);
+            var trow = h('div', { className: 'ask-tokens' });
+            toks.slice(0, 14).forEach(function(t) { trow.appendChild(h('span', { className: 'ask-tok' }, t)); });
+            wrap.appendChild(step(1, 'Read the question', 'Your words become search terms. No data involved, just language.', [trow]));
+            //  2 - map to the schema context
+            var used = _askUsedTables(sql, ctx);
+            var list = used.length ? used : ((ctx && ctx.tables) || []).slice(0, 6);
+            var tsWrap = h('div', { className: 'ask-tl-tables' });
+            list.forEach(function(nm) {
+                var t = (typeof SCHEMA !== 'undefined' && SCHEMA.tables) ? SCHEMA.tables[nm] : null;
+                var row = h('div', { className: 'ask-tl-tbl' }, [h('b', {}, nm)]);
+                if (t && t.d) row.appendChild(h('span', {}, '  ' + t.d));
+                tsWrap.appendChild(row);
+            });
+            wrap.appendChild(step(2, 'Match to the schema (context)', 'Each concept maps to a table in the data dictionary, not the database.', [tsWrap]));
+            //  3 - connect the tables
+            var joins = _askJoins(sql);
+            var jWrap = h('div', { className: 'ask-tl-tables' });
+            if (joins.length) {
+                joins.forEach(function(j) {
+                    jWrap.appendChild(h('div', { className: 'ask-tl-tbl' }, [h('b', {}, j.type + ' ' + j.table), h('span', {}, '  on ' + j.on)]));
+                });
+            } else {
+                jWrap.appendChild(h('div', { className: 'ask-tl-what' }, 'Single table, no joins needed.'));
+            }
+            wrap.appendChild(step(3, 'Connect the tables', 'Relationships come from the dictionary too (foreign keys, not data).', [jWrap]));
+            //  4 - assemble the query
+            var cWrap = h('div', {});
+            _askClauses(sql).forEach(function(c) {
+                var body = h('div', {});
+                var what = _ASK_CLAUSE_WHAT[c.kw];
+                if (what) body.appendChild(h('div', { className: 'ask-tl-what' }, what));
+                body.appendChild(h('div', { className: 'ask-tl-code' }, c.text));
+                cWrap.appendChild(h('div', { className: 'ask-tl-clause' }, [h('span', { className: 'ask-tl-kw' }, c.kw), body]));
+            });
+            wrap.appendChild(step(4, 'Assemble the query', 'A text transformation, clause by clause. Still no data.', [cWrap]));
+            //  5 - the rung the AI never steps on
+            wrap.appendChild(step(5, 'Read the data',
+                'This never happens here. The AI stops at step 4. Running this SQL against real rows is a separate step you do yourself, in the server. The database was never connected.',
+                [h('div', { className: 'ask-tl-skipbadge' }, 'SKIPPED · 0 rows read · DB not connected')], true));
+            //  the formula, made literal
+            wrap.appendChild(h('div', { className: 'ask-tl-formula' }, [h('b', {}, 'SQL = f( question , schema )'), '   ·   data is never an input']));
+            //  the model's own words, if we captured them
+            if (expl) {
+                var ex = h('div', { className: 'intent-explain' });
+                ex.appendChild(h('div', { className: 'intent-explain-head' }, 'In the model’s words'));
+                var ul = document.createElement('ul');
+                expl.split('\n').forEach(function(line) {
+                    line = line.replace(/^[-*]\s*/, '').trim();
+                    if (line) { var li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }
+                });
+                ex.appendChild(ul); wrap.appendChild(ex);
+            }
+            //  tag every top-level block so the toggle can reveal them one at a time
+            Array.prototype.slice.call(wrap.children).forEach(function(ch) { ch.classList.add('ask-tl-reveal'); });
+            return wrap;
+        }
+        function _askToggleTimeline(btn, body, query, sql, ctx, expl) {
+            var ex = body.querySelector('.ask-timeline');
+            if (ex) { ex.parentNode.removeChild(ex); btn.textContent = '🔍 Explain the build'; return; }
+            var tl = renderAskTimeline(query, sql, ctx, expl);
+            body.appendChild(tl);
+            btn.textContent = 'Hide the build';
+            btn.disabled = true;
+            //  staged reveal: fade each block in sequence, and let the view follow the build
+            var items = tl.querySelectorAll('.ask-tl-reveal'), n = items.length;
+            Array.prototype.forEach.call(items, function(el, i) {
+                setTimeout(function() {
+                    el.classList.add('ask-tl-in');
+                    try { el.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {}
+                    if (i === n - 1) btn.disabled = false;
+                }, 80 + i * 150);
+            });
+        }
+
+        function runAskAi(query, body, genBtn) {
+            if (genBtn) genBtn.disabled = true;
+            var ctx = _askBuildContext(query);
+            body.innerHTML = '';
+            var stage = h('div', { className: 'ask-ai-stage' });
+            var tokRow = h('div', { className: 'ask-tokens' });
+            var status = h('div', { className: 'ask-status' }, 'Tokenizing your question...');
+            stage.appendChild(tokRow); stage.appendChild(status);
+            body.appendChild(stage);
+
+            var toks = [];
+            try { toks = tokenize(query); } catch (e) {}
+            if (!toks || !toks.length) toks = (query || '').toLowerCase().split(/\s+/);
+
+            var i = 0;
+            function addTok() {
+                if (i < toks.length) {
+                    var chip = h('span', { className: 'ask-tok' }, toks[i]);
+                    chip.appendChild(h('span', { className: 'ask-vec' }, '[' + _askFakeVec() + ']'));
+                    tokRow.appendChild(chip);
+                    i++; setTimeout(addTok, 85);
+                } else {
+                    status.textContent = 'Matching against schema context (no data, just the dictionary)...';
+                    showMatches();
+                }
+            }
+            function showMatches() {
+                var mrow = h('div', { className: 'ask-matches' });
+                stage.appendChild(mrow);
+                var ts = ctx.tables.slice(0, 8);
+                if (!ts.length) { setTimeout(beginStream, 300); return; }
+                ts.forEach(function(t, k) {
+                    setTimeout(function() { mrow.appendChild(h('span', { className: 'ask-match' }, t)); }, k * 110);
+                });
+                setTimeout(beginStream, ts.length * 110 + 350);
+            }
+            var sqlPre, fullText = '';
+            function beginStream() {
+                status.textContent = 'Generating SQL - streaming live from the model...';
+                var outWrap = h('div', { className: 'ask-ai-out' });
+                sqlPre = h('pre', { className: 'intent-sql ask-stream' });
+                outWrap.appendChild(sqlPre);
+                body.appendChild(outWrap);
+                aiCall({
+                    system: ctx.system,
+                    messages: [{ role: 'user', content: ctx.user }],
+                    onChunk: function(delta) { fullText += delta; sqlPre.textContent = fullText; sqlPre.scrollTop = sqlPre.scrollHeight; },
+                    onDone: function() { _askFinish(body, status, sqlPre, fullText, genBtn, query, ctx); },
+                    onError: function(err) {
+                        status.textContent = '';
+                        sqlPre.classList.remove('ask-stream'); sqlPre.classList.add('err');
+                        sqlPre.textContent = '! ' + ((err && err.message) || String(err)) +
+                            '\n\nTip: enable AI and set your API key in Settings.';
+                        if (genBtn) genBtn.disabled = false;
+                    }
+                });
+            }
+            addTok();
+        }
+
+        function renderAskAiCard(query) {
+            var card = h('div', { className: 'ask-ai-card' });
+            var header = h('div', { className: 'ask-ai-header' });
+            header.appendChild(h('span', { className: 'ask-ai-badge' }, '✨ Ask in Plain English'));
+            header.appendChild(h('span', { className: 'ask-ai-pill' }, 'schema only · 0 rows · DB not connected'));
+            card.appendChild(header);
+            card.appendChild(h('div', { className: 'ask-ai-q' }, '“' + query + '”'));
+            var body = h('div', { className: 'ask-ai-body' });
+            card.appendChild(body);
+
+            var enabled = false;
+            try { enabled = getAiEnabled(); } catch (e) {}
+            if (!enabled) {
+                body.appendChild(h('div', { className: 'ask-ai-hint' },
+                    'Turn on AI to generate SQL from this question. The model receives only the schema context, never your data or a database connection.'));
+                body.appendChild(h('button', { className: 'ask-ai-btn primary', onclick: function() { navigate('settings'); } }, 'Enable AI in Settings ->'));
+                body.appendChild(h('button', { className: 'ask-ai-btn ghost', onclick: function() { _askTogglePayload(body, query); } }, 'See what we send'));
+                return card;
+            }
+            body.appendChild(h('button', { className: 'ask-ai-btn primary', onclick: (function(q, b) { return function(e) { runAskAi(q, b, e.target); }; })(query, body) }, '✨ Generate SQL with AI'));
+            body.appendChild(h('button', { className: 'ask-ai-btn ghost', onclick: function() { _askTogglePayload(body, query); } }, 'See what we send'));
+            return card;
+        }
+
         function renderSearchResults() {
             var searchResult;
             if (state.activeTerms.length > 0 && state.results) {
@@ -3717,6 +4314,11 @@
                 var answer = generateIntentAnswer(intent);
                 var card = renderIntentCard(answer);
                 if (card) { frag.appendChild(card); intentFired = true; }
+            }
+
+            // ---- ASK IN PLAIN ENGLISH (real AI generation from schema context) ----
+            if (state.query && state.query.trim()) {
+                frag.appendChild(renderAskAiCard(state.query.trim()));
             }
 
             // ---- INTERACTIVE TERM BUILDER ----
@@ -4276,7 +4878,7 @@
                 requires: ['registration'],
                 param: { key: 'term_code', label: 'Term code', placeholder: '202510', default: '202510', width: 110 },
                 sqlWhere: function(p) { return "sr.sfrstcr_term_code = '" + (p.term_code || '202510').replace(/'/g,"''") + "'"; },
-                teach: 'Term code format is site-specific but usually YYYYxx (year + season). Common seasons: 10=Spring, 20=Summer, 30=Fall. Waubonsee\'s canonical values live in STVTERM.'
+                teach: 'Term code format is site-specific but usually YYYYxx (year + season). Common seasons: 10=Spring, 20=Summer, 30=Fall. Your institution\'s canonical values live in STVTERM.'
             },
             'filter_active_reg': {
                 kind: 'filter', category: 'Filter', icon: '✅',
@@ -5049,8 +5651,8 @@
               thresholds: [50, 200] },
             { key: 'unused_classes',           label: 'Unused Classes',        icon: '🗑️', sub: 'Classes with 0 active members',       report: 'SR006',
               thresholds: [10, 30] },
-            { key: 'legacy_gurucls_rows',      label: 'Legacy GURUCLS',        icon: '🏚️', sub: 'Rows in the legacy user-class table', report: 'SR003',
-              thresholds: [0, 5000] },
+            { key: 'terminated_login_enabled', label: 'Terminated + Login On', icon: '🚪', sub: 'Terminated, still granted, Banner login enabled', report: 'SR002',
+              thresholds: [0, 2] },
         ];
         var SCORECARD_BASELINES = [
             { key: 'total_accounts',         label: 'Total Accounts',       icon: '👤' },
@@ -5061,7 +5663,7 @@
         var SCORECARD_COL_ORDER = ['total_accounts','users_with_access','total_effective_grants',
                                    'dormant_accounts','terminated_with_access','users_bypassing_classes',
                                    'super_users','pii_broad_users','violations_30d','unused_classes',
-                                   'legacy_gurucls_rows','access_changes_30d','snapshot_taken_at'];
+                                   'terminated_login_enabled','access_changes_30d','snapshot_taken_at'];
 
         function scoreStatus(value, thresholds) {
             if (value == null || isNaN(value)) return 'unknown';
@@ -5186,7 +5788,7 @@
             paste.appendChild(pasteLabel);
             var ta = document.createElement('textarea');
             ta.className = 'scorecard-paste-area';
-            ta.placeholder = 'e.g.  5234\t842\t418562\t127\t3\t42\t12\t18\t89\t34\t7582\t145\t2026-04-22 11:30\n\nOR with headers:\ntotal_accounts\tusers_with_access\tdormant_accounts\t...\n5234\t842\t127\t...\n\nOR as JSON:\n{"dormant_accounts": 127, "terminated_with_access": 3, ...}';
+            ta.placeholder = 'e.g.  5000\t900\t400000\t120\t4\t40\t10\t20\t80\t30\t1\t150\t2026-01-31 09:00\n\nOR with headers:\ntotal_accounts\tusers_with_access\tdormant_accounts\t...\n5000\t900\t120\t...\n\nOR as JSON:\n{"dormant_accounts": 120, "terminated_with_access": 4, ...}';
             ta.rows = 4;
             paste.appendChild(ta);
             var pasteBtns = h('div', { className: 'scorecard-paste-btns' });
@@ -5272,7 +5874,7 @@
                 var parsed = parseScorecardPaste(ta.value);
                 if (!parsed) { pasteError.textContent = 'Could not parse that input. Try tab-delimited, pipe-delimited, CSV, or a JSON object.'; pasteError.style.display = 'block'; return; }
                 //  Sanity-check at least one expected key parsed as a number
-                var expected = ['dormant_accounts','terminated_with_access','super_users','users_bypassing_classes','pii_broad_users','violations_30d','unused_classes','legacy_gurucls_rows'];
+                var expected = ['dormant_accounts','terminated_with_access','super_users','users_bypassing_classes','pii_broad_users','violations_30d','unused_classes','terminated_login_enabled'];
                 var hits = 0;
                 expected.forEach(function(k){ if (parsed[k] != null && !isNaN(parseFloat(parsed[k]))) hits++; });
                 if (hits < 3) {
@@ -5620,13 +6222,17 @@
             'NYT': 'New York State Income Tax', 'EIC': 'Earned Income Credit',
             'S1R': 'SURS Tier 1 Retirement', 'S2G': 'SURS Tier 2 (eff 2011)', 'S2R': 'SURS Tier 2 New (eff 2014)',
             'AC1': '403b Percent', 'AC2': '403b Flat', 'AC6': '457b Percent', 'AC7': '457b Flat',
-            'AC8': 'ROTH 457b Percent', 'AC9': 'ROTH 457b Flat', 'AR2': 'WCC ROTH 457b Flat',
+            'AC8': 'ROTH 457b Percent', 'AC9': 'ROTH 457b Flat', 'AR2': 'Local ROTH 457b Flat',
             'H01': 'HSA Single/Adult', 'H02': 'HSA Family',
             'M01': 'PPO Single/Adult', 'M02': 'PPO Family', 'M03': 'PPO Tier 3',
             'M04': 'HMO Single/Adult', 'M05': 'HMO Family', 'M07': 'HDHP Single/Adult', 'M08': 'HDHP Family'
         };
 
         var BUSINESS_CASES = {{ business_cases_json | default('[]') }};
+        //  Columns that EXIST but are always (or almost always) NULL. A join on one
+        //  matches nothing and a CASE on one silently collapses to its ELSE branch.
+        //  Schema context cannot express this. Empty on the public build.
+        var COLUMN_TRAPS  = {{ column_traps_json | default('{}') }};
         var REPORTS = {{ reports_json | default('[]') }};
 
         function parseSql(sql) {
@@ -6458,23 +7064,33 @@
             var hasGURALOG = parsed.tables.indexOf('GURALOG') >= 0;
             var hasGOBEACC = parsed.tables.indexOf('GOBEACC') >= 0;
             var hasGUVUACC = parsed.tables.indexOf('GUVUACC') >= 0;
-            var hasFGACTbl = parsed.tables.indexOf('GORFGAC') >= 0 || parsed.tables.indexOf('GORFDPL') >= 0;
+            var hasFGACTbl = parsed.tables.indexOf('GOBFGAC') >= 0 || parsed.tables.indexOf('GORFDPL') >= 0;
             var hasMEPTbl  = parsed.tables.indexOf('GURUSRI') >= 0 || parsed.tables.indexOf('GTVVPDI') >= 0;
 
             if (hasGURACLS) {
                 var hasMaxAudit   = /MAX\s*\(\s*\w*\.?GURACLS_AUDIT_TIME\s*\)/i.test(sql) || /MAX\s*\(\s*\w*\.?AUDIT_TIME\s*\)/i.test(sql);
                 var filtersDelete = /GURACLS_AUDIT_ACTION\s*(?:<>|!=|NOT\s+IN|=|<)/i.test(upper);
+                //  GURACLS is the audit trail of GURUCLS, not a grant table (SC001, SC009). It is fine for
+                //  history (when was this granted); it is wrong as the answer to "who holds this class today".
+                if (!hasGURUCLS && !hasGUVUACC) {
+                    warnings.push({ msg: "GURACLS used as the class-membership source.",
+                        suggestion: "GURACLS is the audit trail of GURUCLS, not current state (SC001, SC009). For who holds a class today, read GURUCLS (or GUVUACC for every grant path, including security groups). Rebuilding membership from GURACLS (latest row per pair, minus the D rows) over-reports, because a deletion that bypassed the audit trigger is never logged as 'D'. Keep GURACLS for history: when a grant was made or changed.",
+                        target: 'GURACLS',
+                        fixSnippet: "FROM bansecr.gurucls uc   -- current class membership\n-- optional grant date:\nLEFT JOIN (SELECT guracls_userid, guracls_class_code, MAX(guracls_audit_time) AS last_audited\n             FROM bansecr.guracls\n            WHERE guracls_audit_action <> 'D'\n            GROUP BY guracls_userid, guracls_class_code) ac\n       ON ac.guracls_userid = uc.gurucls_userid\n      AND ac.guracls_class_code = uc.gurucls_class_code" });
+                } else {
+                    passes.push({ msg: "GURACLS joined next to current membership (GURUCLS/GUVUACC): used for history only." });
+                }
                 if (!hasMaxAudit) {
                     warnings.push({ msg: "GURACLS used without MAX(GURACLS_AUDIT_TIME) per (userid, class_code).",
-                        suggestion: "GURACLS keeps full audit history (30,932 rows total at WCC for ~19K active assignments). Without MAX(audit_time) per (userid+class_code), every assignment change duplicates in results. Canonical pattern: WHERE guracls_audit_time = (SELECT MAX(audit_time) FROM guracls g2 WHERE g2.userid=g.userid AND g2.class_code=g.class_code).",
+                        suggestion: "GURACLS keeps every past change, so without the latest row per (userid, class_code) each change duplicates in results. For a grant date, aggregate before you join: MAX(guracls_audit_time) GROUP BY guracls_userid, guracls_class_code.",
                         target: 'GURACLS',
-                        fixSnippet: "AND guracls_audit_time = (\n    SELECT MAX(audit_time) FROM guracls g2\n    WHERE g2.guracls_userid = g.guracls_userid\n      AND g2.guracls_class_code = g.guracls_class_code\n)" });
+                        fixSnippet: "AND guracls_audit_time = (\n    SELECT MAX(g2.guracls_audit_time) FROM guracls g2\n    WHERE g2.guracls_userid = g.guracls_userid\n      AND g2.guracls_class_code = g.guracls_class_code\n)" });
                 } else {
                     passes.push({ msg: "GURACLS_AUDIT_TIME MAX() pattern present." });
                 }
                 if (!filtersDelete) {
                     warnings.push({ msg: "GURACLS used without GURACLS_AUDIT_ACTION filter.",
-                        suggestion: "Add guracls_audit_action <> 'D' to exclude deleted assignments. Without it, ~38% of GURACLS rows at WCC are deletes and will show up as if access were still granted.",
+                        suggestion: "Add guracls_audit_action <> 'D' so deleted assignments do not read as grants. Even with it, a deletion that bypassed the audit trigger is never logged as 'D', so never use GURACLS alone to decide who holds a class today (SC009).",
                         target: 'GURACLS',
                         fixSnippet: "AND guracls_audit_action <> 'D'" });
                 } else {
@@ -6483,23 +7099,21 @@
             }
 
             if (hasGURUCLS && !hasGURACLS) {
-                warnings.push({ msg: "Using GURUCLS (legacy) without GURACLS.",
-                    suggestion: "GURUCLS is the pre-9.x user-class table. GURACLS is the current source of truth with audit trail. Both are populated at WCC (7,582 legacy + 19,293 modern active). For a complete picture of who belongs to which class, UNION both — or use the GUVUACC view that pre-joins effective access." });
+                passes.push({ msg: "GURUCLS read directly: current class membership (SC009). Add GUVUACC if security-group grants matter." });
             }
 
             if (hasGURUOBJ && /SUBSTR\s*\(\s*\w*\.?(?:GURUOBJ_)?ROLE\s*,\s*-\s*1/i.test(sql)) {
                 warnings.push({ msg: "Using SUBSTR(GURUOBJ_ROLE, -1) as access-level indicator.",
-                    suggestion: "This shortcut works for 99.97% of rows (Q=Query, M=Maintenance, B=Both, U=Update) but fails on custom Banner roles. At WCC 3 of 12,096 rows break it: BAN_DEFAULT_NO_ACCESS (ends in S), BAN_DEFAULT_CONNECT (T), BAN_DEFAULT_CMQUERYEXECUTE_HR (R). Prefer GURUOBJ_ROLE LIKE '%\\_Q' ESCAPE '\\' or join to GUBROLE / GURAOBJ to resolve the real meaning." });
+                    suggestion: "This shortcut works for almost every row (Q=Query, M=Maintenance, B=Both, U=Update) but fails on custom Banner roles, for example: BAN_DEFAULT_NO_ACCESS (ends in S), BAN_DEFAULT_CONNECT (T), BAN_DEFAULT_CMQUERYEXECUTE_HR (R). Prefer GURUOBJ_ROLE LIKE '%\\_Q' ESCAPE '\\' or join to GUBROLE / GURAOBJ to resolve the real meaning." });
             }
 
             if (hasGURALGN) {
-                var hasDateBound = /GURALGN_\w*DATE\s*(?:>=|>|BETWEEN)/i.test(upper) ||
-                                   /\w*\.?GURALGN_\w*DATE\s*>=?\s*(SYSDATE|TRUNC|DATE|TO_DATE)/i.test(upper);
+                var hasDateBound = /GURALGN_(?:LOGON_TIME|LOGOFF_TIME|ACTIVITY_DATE)\s*(?:>=|>|BETWEEN)/i.test(upper);
                 if (!hasDateBound) {
                     warnings.push({ msg: "GURALGN used without a date-range filter.",
-                        suggestion: "GURALGN has ~86 MILLION rows at WCC. Always bound by date: WHERE guralgn_login_date >= SYSDATE - N. Unfiltered queries will timeout or create contention on a hot table.",
+                        suggestion: "GURALGN logs every login, so it grows to tens of millions of rows. Always bound by date: WHERE guralgn_logon_time >= CURRENT_DATE - N. Unfiltered queries will timeout or create contention on a hot table.",
                         target: 'GURALGN',
-                        fixSnippet: "AND guralgn_login_date >= SYSDATE - 30" });
+                        fixSnippet: "AND guralgn_logon_time >= CURRENT_DATE - 30" });
                 } else {
                     passes.push({ msg: "GURALGN date-range filter present." });
                 }
@@ -6510,7 +7124,7 @@
                     passes.push({ msg: "GURALOG date filter present — scoped to recent violations." });
                 } else {
                     warnings.push({ msg: "GURALOG (violation log) queried without date filter.",
-                        suggestion: "GURALOG has 233K rows at WCC growing ~26/day. Add WHERE guralog_activity_date >= SYSDATE-30 for monitoring dashboards; full-scan is rarely what you want.",
+                        suggestion: "GURALOG grows every day. Add WHERE guralog_activity_date >= SYSDATE-30 for monitoring dashboards; full-scan is rarely what you want.",
                         target: 'GURALOG',
                         fixSnippet: "AND guralog_activity_date >= SYSDATE - 30" });
                 }
@@ -6519,12 +7133,12 @@
             if (hasGOBEACC) {
                 if (/BANSECR\.GOBEACC/i.test(sql)) {
                     errors.push({ msg: "GOBEACC referenced with BANSECR schema prefix.",
-                        suggestion: "GOBEACC lives in the GENERAL schema at WCC, not BANSECR. Use GENERAL.GOBEACC or the unqualified synonym GOBEACC. BANSECR.GOBEACC will fail with ORA-00942.",
+                        suggestion: "GOBEACC lives in the GENERAL schema, not BANSECR. Use GENERAL.GOBEACC or the unqualified synonym GOBEACC. BANSECR.GOBEACC will fail with ORA-00942.",
                         target: 'BANSECR.GOBEACC',
                         fixSnippet: "GENERAL.GOBEACC" });
                 }
                 //  Only warn about missing active-account filter if the status columns actually exist.
-                //  WCC's GOBEACC is minimalist and has none of disable/expiration/last_login — see SC003/SC004.
+                //  Some sites have a minimal GOBEACC with none of disable/expiration/last_login (SC003, SC004).
                 var gobTbl = SCHEMA.tables.GOBEACC;
                 var gobCols = {};
                 if (gobTbl && gobTbl.c) { gobTbl.c.forEach(function(c) { gobCols[c[0]] = true; }); }
@@ -6540,7 +7154,7 @@
                     //  This site's GOBEACC has no status columns — steer the user to GURLOGN instead.
                     if (!/GURLOGN/i.test(upper)) {
                         warnings.push({ msg: "GOBEACC at this site has no disable/expiration/last-login columns.",
-                            suggestion: "Account status at WCC must come from GURLOGN. Join bansecr.gurlogn gl ON gl.gurlogn_user = ga.gobeacc_username, then use gurlogn_last_logon_date / inb_last_logon_date / hrzn_last_logon_date for dormancy. See report SR001.",
+                            suggestion: "Account status at this site must come from GURLOGN. Join bansecr.gurlogn gl ON gl.gurlogn_user = ga.gobeacc_username, then use gurlogn_last_logon_date / inb_last_logon_date / hrzn_last_logon_date for dormancy. See report SR001.",
                             target: 'GOBEACC',
                             fixSnippet: "LEFT JOIN bansecr.gurlogn gl ON gl.gurlogn_user = ga.gobeacc_username" });
                     }
@@ -6548,17 +7162,17 @@
             }
 
             if (hasGUVUACC) {
-                passes.push({ msg: "GUVUACC used — Banner's pre-joined effective-access view (415K rows at WCC)." });
+                passes.push({ msg: "GUVUACC used: Banner's pre-joined effective-access view." });
             }
 
             if (hasFGACTbl) {
-                warnings.push({ msg: "GORFGAC / FGAC table referenced.",
-                    suggestion: "Fine-Grained Access Control (FGAC / Value-Based Security) is NOT installed at WCC. These tables either don't exist or are empty. Confirm with a COUNT(*) before building reports on them." });
+                warnings.push({ msg: "GOBFGAC / GORFDPL (FGAC policy tables) referenced.",
+                    suggestion: "Fine-Grained Access Control (FGAC / Value-Based Security) is not installed at every site, and where it is not, these tables either don't exist or are empty (SC006). Confirm with a COUNT(*) before building reports on them." });
             }
 
             if (hasMEPTbl) {
                 warnings.push({ msg: "GURUSRI / GTVVPDI (MEP tables) referenced.",
-                    suggestion: "Multi-Entity Processing (MEP) is NOT enabled at WCC — both tables are empty (0 rows). If your query depends on setmepcontext or VPD_INSTITUTION, it won't filter anything." });
+                    suggestion: "Multi-Entity Processing (MEP) is not enabled at every site. Check both tables with a COUNT(*): if they are empty and your query depends on setmepcontext or VPD_INSTITUTION, it won't filter anything." });
             }
 
             // 3c. Argos / bind parameter recognition.
@@ -6619,11 +7233,10 @@
             }
 
             // 3f. Anti-pattern: hardcoded fund-code INCLUDE list (5+ literals).
-            //   Real-world impact at Waubonsee on a FAID1026 audit: a 10-code
+            //   Real-world impact in a financial aid audit: a 10-code
             //   `rprawrd_fund_code IN ('PELL','SEOG',...)` had drifted out of
-            //   sync — 149 newer fund codes (WSSCM, WSS, PATH, DLPLUS, ALT, …)
-            //   representing $1,361,345 in awards never showed on the report
-            //   because nobody had touched the list since 2008. The fix is
+            //   sync, and awards under the newer fund codes never showed on
+            //   the report because nobody had touched the list in years. The fix is
             //   architectural: flip to an EXCLUDE list so anything not already
             //   in a named column flows into OTHER automatically.
             //
@@ -6645,7 +7258,7 @@
                 var colLower = biggestIn.col.toLowerCase();
                 warnings.push({
                     msg: "Hardcoded `" + biggestIn.col + " IN (" + biggestIn.count + " fund codes)` — INCLUDE-list anti-pattern" + extraIn + ".",
-                    suggestion: "INCLUDE lists like this drift as Financial Aid creates new fund codes. Real audit at Waubonsee: a 10-code list on FAID1026 missed $1,361,345 across 149 newer fund codes because the list hadn't been updated since 2008. Consider flipping to an EXCLUDE pattern — `" + colLower + " NOT IN (<your named columns>)` is self-maintaining and catches every new code FA adds. See the FA001 report (Financial Aid Audit category) for the audit query that surfaces orphan codes.",
+                    suggestion: "INCLUDE lists like this drift as Financial Aid creates new fund codes. In a real audit, a 10-code list missed the awards under every fund code created after it was written, because nobody had updated it in years. Consider flipping to an EXCLUDE pattern — `" + colLower + " NOT IN (<your named columns>)` is self-maintaining and catches every new code FA adds. See the FA001 report (Financial Aid Audit category) for the audit query that surfaces orphan codes.",
                     target: biggestIn.col,
                     fixSnippet: "-- Replace INCLUDE list with EXCLUDE pattern:\n-- AND " + colLower + " NOT IN ('PELL','IIA','MAP','SEOG','FWS','DLSUB','DLUNSB')  -- list the codes with dedicated columns"
                 });
@@ -8529,6 +9142,111 @@
             return container;
         }
 
+        // ==================== SHARE AS COMMUNITY EXAMPLE ====================
+        //  Turns the query in the SQL Explainer into an example file in the same format as the
+        //  ready-to-run reports (-- KEY: value header, then the SQL). Built in the browser and
+        //  downloaded; nothing is sent anywhere. scripts/check_example.py runs the same checks
+        //  (and more) before a maintainer adds an example to the site.
+        var COMMUNITY_SUBMIT_URL = '';   // set when the public examples repository is published
+
+        var _SHARE_PREFIX = {
+            'Student': 'ST', 'Financial Aid': 'FA', 'Finance': 'FN', 'Human Resources': 'HR',
+            'Position Control': 'HR', 'Accounts Receivable': 'AR', 'Advancement': 'AD',
+            'Security': 'SR', 'General': 'GN', 'Communication': 'CM'
+        };
+
+        function _shareChecks(sql, tables) {
+            var problems = [], notes = [];
+            tables.forEach(function(t) {
+                if (/^Z/.test(t)) problems.push(t + ' looks like a local object (Z names are left to each school): other schools will not have it.');
+                else if (!/^[A-Z]{3}[A-Z0-9]{4}$/.test(t)) problems.push(t + ' is not a standard 7-character Banner name: confirm it is delivered by Ellucian, not built locally.');
+                else if (!SCHEMA.tables[t]) problems.push(t + ' is not in the Banner schema this site knows. Check the name.');
+            });
+            if (/[\w.+-]+@[\w-]+\.[\w.]+/.test(sql)) problems.push('The SQL contains an email address. Remove personal data.');
+            if (/'[A-Z]\d{8}'/.test(sql) || /'\d{3}-?\d{2}-?\d{4}'/.test(sql)) problems.push('The SQL contains what looks like a person id or SSN. Use a parameter (:pidm, :id) instead.');
+            var pg = [];
+            try { pg = detectOracleToPostgresDialect(sql) || []; } catch (e) {}
+            if (pg.length) notes.push(pg.length + ' Oracle-only construct' + (pg.length > 1 ? 's' : '') + ' found. Set TARGET to PostgreSQL and run Explain & Validate to see each fix; portable examples run on Banner SaaS too.');
+            else notes.push('No Oracle-only constructs found: this query should also run on Banner SaaS (PostgreSQL).');
+            return { problems: problems, notes: notes };
+        }
+
+        function _renderShareExample(sql) {
+            var slot = document.getElementById('shareExampleSlot');
+            if (!slot) return;
+            slot.innerHTML = '';
+            var parsed = { tables: [] };
+            try { parsed = parseSql(sql); } catch (e) {}
+            var tables = (parsed.tables || []).map(function(t) { return String(t).toUpperCase(); })
+                .filter(function(t, i, a) { return a.indexOf(t) === i; });
+            var counts = {};
+            tables.forEach(function(t) { var m = SCHEMA.tables[t] && SCHEMA.tables[t].m; if (m) counts[m] = (counts[m] || 0) + 1; });
+            var module = Object.keys(counts).sort(function(a, b) { return counts[b] - counts[a]; })[0] || 'General';
+            var prefix = _SHARE_PREFIX[module] || 'EX';
+            var header = [
+                '-- REPORT_ID: ' + prefix + '000',
+                '-- TITLE: <one line: what this report shows>',
+                '-- CATEGORY: ' + module,
+                '-- TABLES: ' + tables.join(', '),
+                '-- SEVERITY: INFO',
+                '-- DESCRIPTION: <the question it answers and how it answers it>',
+                '-- WHEN_TO_USE: <when someone needs it; what each :parameter means>',
+                '-- CAVEATS: <what it does not cover; Banner behavior that can surprise the reader>',
+                ''
+            ].join('\n');
+            var checks = _shareChecks(sql, tables);
+
+            var panel = h('div', { className: 'share-example-panel' });
+            panel.appendChild(h('div', { className: 'share-example-title' }, 'Share this query as a community example'));
+            panel.appendChild(h('div', { className: 'share-example-sub' },
+                'Fill in the lines in angle brackets, keep the format, and download the file. It is built here in your browser; nothing is sent.'));
+            var ta = h('textarea', { className: 'share-example-text', spellcheck: 'false' });
+            ta.value = header + '\n' + sql + (/;\s*$/.test(sql) ? '' : ';') + '\n';
+            panel.appendChild(ta);
+
+            var list = h('ul', { className: 'share-example-checks' });
+            checks.problems.forEach(function(p) { list.appendChild(h('li', { className: 'bad' }, p)); });
+            checks.notes.forEach(function(p) { list.appendChild(h('li', null, p)); });
+            [
+                'No names, ids, emails or institution-specific codes: use :parameters.',
+                'Delivered Banner objects only, so it runs at any school.',
+                'You ran it on your own Banner and the counts made sense.'
+            ].forEach(function(p) { list.appendChild(h('li', { className: 'ask' }, p)); });
+            panel.appendChild(list);
+
+            var row = h('div', { className: 'share-example-row' });
+            var dl = h('button', { className: 'sql-explain-btn' }, 'Download .sql');
+            dl.onclick = function() {
+                var m = /--\s*REPORT_ID:\s*(\w+)/.exec(ta.value);
+                var t = /--\s*TITLE:\s*(.+)/.exec(ta.value);
+                var slug = (t && t[1].indexOf('<') !== 0 ? t[1] : 'example').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 40);
+                var blob = new Blob([ta.value], { type: 'text/plain' });
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = (m ? m[1] : 'EX000') + '_' + slug + '.sql';
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(function() { URL.revokeObjectURL(a.href); }, 1000);
+            };
+            var cp = h('button', { className: 'share-example-ghost' }, 'Copy');
+            cp.onclick = function() {
+                try { navigator.clipboard.writeText(ta.value); cp.textContent = 'Copied'; } catch (e) { ta.select(); }
+                setTimeout(function() { cp.textContent = 'Copy'; }, 1500);
+            };
+            var close = h('button', { className: 'share-example-ghost' }, 'Close');
+            close.onclick = function() { slot.innerHTML = ''; };
+            row.appendChild(dl); row.appendChild(cp); row.appendChild(close);
+            panel.appendChild(row);
+
+            panel.appendChild(h('div', { className: 'share-example-sub' }, COMMUNITY_SUBMIT_URL
+                ? 'Submit it: open a pull request that adds the file to the examples folder, or paste it into a new issue on the community page.'
+                : 'Submitting: the community examples page is being set up. Keep the file; the link will appear here.'));
+            if (COMMUNITY_SUBMIT_URL) {
+                panel.appendChild(h('a', { href: COMMUNITY_SUBMIT_URL, target: '_blank', rel: 'noopener', className: 'share-example-link' }, 'Open the community examples page'));
+            }
+            slot.appendChild(panel);
+            slot.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
         function renderSqlExplainer() {
             var container = h('div', {});
 
@@ -8584,6 +9302,15 @@
             }, 'Clear');
             btnRow.appendChild(explainBtn);
             btnRow.appendChild(clearBtn);
+            //  Community: turn the query on screen into an example file (built in the browser).
+            var shareBtn = h('button', { className: 'share-example-btn', id: 'shareExampleBtn',
+                title: 'Turn this query into a community example file (built in your browser, nothing is sent)' }, 'Share as example');
+            shareBtn.onclick = function() {
+                var sqlNow = document.getElementById('sqlInput').value.trim();
+                if (!sqlNow) return;
+                _renderShareExample(sqlNow);
+            };
+            btnRow.appendChild(shareBtn);
             //  AI: "💡 Suggest fix" — only rendered when AI is enabled in Settings.
             //  Click sends the full SQL + all current validation findings to the
             //  provider, parses the rewritten SQL from a code fence in the reply,
@@ -8640,6 +9367,7 @@
             //  Slot for the Suggest-fix panel (sits above history + results)
             var suggestSlot = h('div', { id: 'aiSuggestSlot' });
             container.appendChild(suggestSlot);
+            container.appendChild(h('div', { id: 'shareExampleSlot' }));
 
             //  Recent SQL history (collapsible — only renders if there are entries)
             container.appendChild(renderSqlHistoryPanel());

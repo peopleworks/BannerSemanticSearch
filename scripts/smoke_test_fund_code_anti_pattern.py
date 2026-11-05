@@ -86,11 +86,12 @@ def main():
             "Anti-pattern hint did not fire on a 10-literal _fund_code IN-list"
         assert 'rprawrd_fund_code' in lower1, \
             "Warning should name the offending column (rprawrd_fund_code)"
-        assert '1,361,345' in results1 or '$1,361,345' in results1, \
-            "Suggestion should cite the real Waubonsee audit number ($1,361,345)"
+        #  The public text cites the audit without one institution's numbers (the build's guard checks that).
+        assert 'in a real audit' in lower1 and 'nobody had updated it' in lower1, \
+            "Suggestion should cite the real audit (public wording)"
         assert 'not in' in lower1, "fixSnippet should suggest NOT IN replacement"
         print("[OK] Anti-pattern warning fires on 10-literal _fund_code IN-list")
-        print("     and surfaces $1,361,345 + NOT IN suggestion")
+        print("     and cites the real audit + NOT IN suggestion")
 
         #  --- Case 2: should NOT fire (below threshold) ---
         results2 = _validate(page, BELOW_THRESHOLD_SQL, 'below_threshold')

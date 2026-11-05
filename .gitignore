@@ -1,5 +1,5 @@
 # BANSECR extracts — do NOT commit to public repo.
-# These files describe the exact security-schema shape at Waubonsee
+# These files describe the exact security-schema shape at this institution
 # (tables, columns, constraints). The .sql scripts ARE committed so
 # any institution can regenerate their own locally.
 data/bansecr_tables.txt
@@ -12,6 +12,14 @@ data/security_health_check_commented.sql
 # Oracle / SQL*Plus artifacts
 *.lst
 *.log
+
+# Secrets. This repo publishes to GitHub and to bss.peopleworksservices.com.
+# `env/` below is the virtualenv DIRECTORY; it does NOT match the file `.env`.
+# That gap would have put the Banner production password on the public site.
+.env
+.env.*
+!.env.example
+*.env
 
 # Python
 __pycache__/
@@ -46,3 +54,41 @@ drafts/
 # Internal client requests — contain real Banner IDs, FERPA-sensitive sample
 # data, and institution-specific report SQL. Stays local; never published.
 request/
+
+# Argos → PostgreSQL migration working set. The SCRIPTS are public (any school can
+# rerun them); their INPUTS and OUTPUTS are not. These carry the institution's report SQL,
+# real report names, table row counts and null profiles.
+data/result/
+data/patch/
+data/argos_*.csv
+
+# Internal readiness report + raw research notes. Institution-specific.
+temp/
+Research/
+
+# Internal/institution README — the copy handed to the institution's staff. Strips the
+# public marketing/links and adds site-specific operational detail. Stays local.
+ReadmeLocal/
+
+# Wiki #3 "Data Opportunities" — findings mined from the Argos report corpus.
+# Internal while it grows (entries are anonymized patterns, but the work is
+# institution-specific). Stays local until it's ready to show; revisit once it
+# has ≥3 entries.
+wiki3/
+
+# Measured institutional facts. The TECHNIQUE ships publicly in data/security_cases.txt;
+# the DIAGNOSIS does not. Null profiles and vulnerable-account counts are an
+# institutional fingerprint, and this repo publishes to bss.peopleworksservices.com.
+data/column_facts.txt
+data/security_cases_internal.txt
+
+# The INTERNAL BSS build (python build_internal.py). Same tool as docs/, plus the
+# measured column traps. Institution staff only. docs/ is the public one.
+internal/
+
+# Wiki inputs that carry one institution's Argos catalog (report names, similarity results).
+wiki/data/argos_catalog.json
+wiki/briefs/
+
+# Institution-specific text and rules (internal build overlay, public guard). Never pushed.
+data/private/

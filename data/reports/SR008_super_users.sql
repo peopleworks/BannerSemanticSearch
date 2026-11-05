@@ -5,7 +5,7 @@
 -- SEVERITY: HIGH
 -- DESCRIPTION: Users with the most direct GURUOBJ grants at the _M (maintenance/write) level. These are effectively your Banner 'super users' — the ones who can modify data across the most objects. Pair with total effective object access from GUVUACC to see the full picture.
 -- WHEN_TO_USE: Annual privileged-access review. This list is what auditors mean when they ask 'who are your most powerful users?'. Expect: DBAs, Banner module admins, senior functional users. RED FLAG: anyone here who doesn't have a formal administrator role documented with HR.
--- CAVEATS: The _M suffix detection covers ~99.97% of WCC roles but misses 3 custom roles (BAN_DEFAULT_NO_ACCESS etc.). Users with only class-based maintenance access won't appear here — this report is specifically about DIRECT grants that bypass the class model. For full effective access including class-based, use SR010 or a GUVUACC-based custom query.
+-- CAVEATS: The _M suffix detection covers almost every role but misses custom roles (BAN_DEFAULT_NO_ACCESS etc.). Users with only class-based maintenance access won't appear here — this report is specifically about DIRECT grants that bypass the class model. For full effective access including class-based, use SR010 or a GUVUACC-based custom query.
 
 SELECT
     go.guruobj_userid                                    AS username,

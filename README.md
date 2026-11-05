@@ -1,6 +1,6 @@
 # Banner Schema Search
 
-> 🌐 **Live at [bss.peopleworksservices.com](https://bss.peopleworksservices.com)** — free, no signup, no tracking.
+> 🌐 **Live at [bss.peopleworksservices.com](https://bss.peopleworksservices.com)** — free, no signup, no tracking. Learning companion at [bsswiki.peopleworksservices.com](https://bsswiki.peopleworksservices.com).
 
 A smart, self-contained **search · query-builder · audit · SQL-dialect translator** tool for Ellucian Banner. Search 6,900+ tables and 133,000+ columns instantly, build Banner SQL by snapping visual blocks together, run 14 ready-made security audits, validate any SQL against the live schema with cross-dialect hints (SQL Server ↔ Oracle ↔ PostgreSQL for Banner SaaS), and optionally hook your own AI key for explanations and rewrites — **the validator works 100% offline; AI is opt-in BYOK**, just open one HTML file in any browser.
 
@@ -9,6 +9,26 @@ A smart, self-contained **search · query-builder · audit · SQL-dialect transl
 ![Banner Lego — the visual query builder](docs/img/banner-lego.png)
 
 *Banner Lego — snap blocks together to build Banner SQL. Each block teaches you the canonical join pattern (PIDM, TERM_CODE+CRN, effective-dated MAX() subquery) while the SQL generates live.*
+
+---
+
+## New to Banner? Start here
+
+If you landed here via search and Banner is new territory, here's the minimum vocabulary to navigate this README:
+
+- **Banner** — Ellucian's higher-ed ERP. The system of record for student data, HR, finance, and financial aid at ~1,400 institutions. Runs on Oracle (on-prem) or PostgreSQL (Banner SaaS).
+- **PIDM** — the numeric ID Banner uses internally for every person. Almost every join you'll see is on PIDM. The table of record is `SPRIDEN`.
+- **The 7-letter table name** — every Banner table is exactly 7 letters. Position 1 is the *module* (`S`=Student, `F`=Finance, `P`=Payroll/HR, `T`=Accounts Receivable, `G`=General, `N`=Position Control, `R`=Financial Aid). Position 3 is the *type* (`B`=base, `R`=record, `V`=validation, `T`=transaction, `W`=temp). `SPRIDEN` = Student-Person-**R**ecord-IDEN(tification). BSS's Schema Search learns this convention so you can find tables by what they store, not by what they're called.
+- **Schemas** — Banner data is split across Oracle owners: `SATURN` (student + general academic), `PAYROLL` (HR), `POSNCTL` (position control), `GENERAL` (security + cross-module), `FIMSMGR` (finance), `TAISMGR` (accounts receivable), `BANINST1` (Banner-installed views).
+- **Argos** — Evisions Argos is the dominant ad-hoc reporting tool used over Banner. Argos reports are parameterized SQL (DataBlocks) driven by drop-downs like `:main_TERM_CODE`. The in-tool **Argos Cheatsheet** (`#/argos`) covers the conventions.
+- **SR0XX** — BSS's own naming for the 14 ready-to-run security reports (SR001 = Dormant Accounts, etc.). These are BSS contributions, not Banner-standard.
+
+Want more depth than a glossary? Three places to go:
+- **Companion learning wiki** — [bsswiki.peopleworksservices.com](https://bsswiki.peopleworksservices.com) — a Feynman-style, diagram-rich teaching site we're building alongside BSS. Foundation articles (A1 PIDM, A5 effective dating, B3 the MAX() subquery, plus the warehouse and DataBlock-architecture tracks) explain the *why* behind the conventions BSS validates.
+- **In-tool `#/resources`** — curated free training (Evisions Argos webinars, Ellucian Customer Center) + regional Banner User Groups (ALBUG, FLBUG, PABUG, BUGMI, UMBUG).
+- **HEUG.online** — the Higher Education User Group, the largest Banner community.
+
+> **Where does Ethos fit?** Ellucian Ethos Integration is the REST API layer that exposes Banner (and other Ellucian products) through a canonical data model called EEDM (formerly HEDM). Auth is a two-step JWT bearer flow (long-lived API key → short-lived access token), version-negotiated via `Accept: application/vnd.hedtech.integration.v{N}+json`, and uses 36-char GUIDs as cross-system identifiers (not PIDMs — joining Ethos payloads back to Banner often means reaching for `GORGUID` or a shadow column). As of 2026 Ellucian's marketing wraps this stack as "Ellucian Platform" (four pillars: Central Workspace, Reporting & Analytics, Business Process Automation, Low-Code Integrations) but the technical surface — Ethos Integration, Ethos Identity, EEDM, the `/api/` and `/qapi/` endpoints — remains the same. **BSS does not cover Ethos**; BSS is focused on direct SQL/Argos against Banner. For Ethos, start at [developer.ellucian.com](https://developer.ellucian.com); a teaching track on Ethos vs direct SQL is in progress in the [companion wiki](https://bsswiki.peopleworksservices.com).
 
 ---
 
@@ -309,7 +329,8 @@ The tool needs 3 data files from your Banner Oracle database.
 ### Prerequisites
 
 - Access to Banner's Oracle database (SQL Developer, TOAD, SQL*Plus, or any Oracle client)
-- SELECT privileges on schemas: `SATURN`, `PAYROLL`, `POSNCTL`, `BANINST1`, `GENERAL`, `FIMSMGR`
+- SELECT privileges on schemas: `SATURN`, `GENERAL`, `PAYROLL`, `POSNCTL`, `FIMSMGR`, `FAISMGR` (Financial Aid), `TAISMGR` (Accounts Receivable), `ALUMNI` (Advancement), `BANINST1`, `BANSECR`
+- The `ALL_` dictionary views only show objects your account has privileges on. If Financial Aid tables such as `RPRAWRD` or AR tables such as `TBRACCD` are missing from your output, the account lacks grants on that owner.
 
 ### File 1: `table_info.txt`
 
@@ -317,7 +338,8 @@ The tool needs 3 data files from your Banner Oracle database.
 SELECT trim(TABLE_NAME) || '|' || TABLE_TYPE || '|' ||
        trim(NVL(COMMENTS, '(no comments)'))
 FROM   all_tab_comments
-WHERE  OWNER IN ('SATURN','PAYROLL','POSNCTL','BANINST1','GENERAL','FIMSMGR')
+WHERE  OWNER IN ('SATURN','GENERAL','PAYROLL','POSNCTL','FIMSMGR',
+                 'FAISMGR','TAISMGR','ALUMNI','BANINST1','BANSECR')
 ORDER BY TABLE_NAME;
 ```
 
@@ -328,7 +350,8 @@ SELECT trim(c.TABLE_NAME) || '|' ||
        c.COLUMN_NAME || '|' ||
        trim(NVL(c.COMMENTS, '(no comments)'))
 FROM   ALL_COL_COMMENTS c
-WHERE  c.OWNER IN ('SATURN','PAYROLL','POSNCTL','BANINST1','GENERAL','FIMSMGR')
+WHERE  c.OWNER IN ('SATURN','GENERAL','PAYROLL','POSNCTL','FIMSMGR',
+                 'FAISMGR','TAISMGR','ALUMNI','BANINST1','BANSECR')
 ORDER BY c.TABLE_NAME, c.COLUMN_NAME;
 ```
 
@@ -346,7 +369,8 @@ JOIN   all_cons_columns rc ON rc.CONSTRAINT_NAME = c.R_CONSTRAINT_NAME
                           AND rc.OWNER = c.R_OWNER
                           AND rc.POSITION = cc.POSITION
 WHERE  c.CONSTRAINT_TYPE = 'R'
-       AND c.OWNER IN ('SATURN','PAYROLL','POSNCTL','BANINST1','GENERAL','FIMSMGR')
+       AND c.OWNER IN ('SATURN','GENERAL','PAYROLL','POSNCTL','FIMSMGR',
+                 'FAISMGR','TAISMGR','ALUMNI','BANINST1','BANSECR')
 ORDER BY cc.TABLE_NAME, cc.COLUMN_NAME;
 ```
 
@@ -421,6 +445,22 @@ Fine — `SR013` / `list banner modules` lists whatever codes actually exist in 
 
 **Q: Does the Scorecard call my database?**
 No — the Scorecard is 100% client-side. You run `SR014` in your own Oracle tool, paste the one-row result into a textarea, and gauges populate via JavaScript. Nothing leaves your browser.
+
+---
+
+## Acknowledgments
+
+This project would not exist without the community college where its author
+works: the institution where he has learned, built, broken, rebuilt, and shipped
+Banner work across years of real practice. Every pitfall rule the SQL
+Explainer catches, every canonical join Banner Lego teaches, every security
+report in the SR0XX series, and every Argos Cheatsheet pattern is knowledge
+earned on its data, beside its people, in service of its mission.
+Thank you.
+
+The companion [Banner & Argos Wiki](https://bsswiki.peopleworksservices.com)
+extends this acknowledgment article by article — most of what's taught there
+was first encountered in production there.
 
 ---
 

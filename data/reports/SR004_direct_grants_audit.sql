@@ -5,7 +5,7 @@
 -- SEVERITY: HIGH
 -- DESCRIPTION: Users who have accumulated direct object grants in GURUOBJ. These grants bypass the CLASS-based access model — each one is an exception that should have been justified, time-boxed, and reviewed. In practice, they accumulate and become invisible privilege creep.
 -- WHEN_TO_USE: Quarterly privilege review, or whenever an auditor asks about least-privilege controls. Users at the top of the list fall into three buckets: (a) legitimate power users (DBAs, application developers), (b) historical accumulations that need cleanup, (c) actual over-privileged accounts. All three merit a documented justification per user.
--- CAVEATS: The access-level interpretation via role suffix (_Q=Query, _M=Maintenance, _B=Both, _U=Update) works for 99.97% of rows at WCC (12,093 of 12,096). The 'custom_role_grants' column captures the 3 edge cases with custom Banner roles (BAN_DEFAULT_NO_ACCESS, _CONNECT, _CMQUERYEXECUTE_HR) plus any similar anomalies — these need separate interpretation via GUBROLE or GURAOBJ_DEFAULT_ROLE.
+-- CAVEATS: The access-level interpretation via role suffix (_Q=Query, _M=Maintenance, _B=Both, _U=Update) works for almost every row. The 'custom_role_grants' column captures the edge cases with custom Banner roles (BAN_DEFAULT_NO_ACCESS, _CONNECT, _CMQUERYEXECUTE_HR) plus any similar anomalies — these need separate interpretation via GUBROLE or GURAOBJ_DEFAULT_ROLE.
 
 SELECT
     go.guruobj_userid                                    AS username,

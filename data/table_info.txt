@@ -6712,3 +6712,841 @@ X_FIN401|TABLE|(no comments)
 X_FSALARY_BUDGET|TABLE|(no comments)
 X_MF_DROPS|TABLE|(no comments)
 X_MF_GOREMAL|TABLE|(no comments)
+BATCH5_JOB_EXECUTION|TABLE|(no comments)
+BATCH5_JOB_EXECUTION_CONTEXT|TABLE|(no comments)
+BATCH5_JOB_EXECUTION_PARAMS|TABLE|(no comments)
+BATCH5_JOB_INSTANCE|TABLE|(no comments)
+BATCH5_STEP_EXECUTION|TABLE|(no comments)
+BATCH5_STEP_EXECUTION_CONTEXT|TABLE|(no comments)
+DW_PREQ_REQUEST_V2_QTAB|TABLE|(no comments)
+DW_PREQ_RESPONSE_V2_QTAB|TABLE|(no comments)
+FBTBDGI|TABLE|Budget Line Import Process Collector Table to support Import Process FBPBDGI.
+GLRPACC|TABLE|Population Selection Access Control.
+GOBBREQ|TABLE|Batch Job Information: Holds batch request and response for a job.
+GORKEYB|TABLE|This table will store direct link data for Banner Admin pages with Key Block. This will enable easier navigation to admin pages from outside links.
+GORNPID|TABLE|NON PERSON IDENTITY KEY REPORTING DETAILS: Key values associated with Non Person identity report code and term code
+GORSBGT|TABLE|Source and Status of Source Background Information
+GORSKEY|TABLE|NON PERSON IDENTITY REPORTING KEY: Key values associated with Non Person identity report code and term code
+GORVMOD|TABLE|MEP Module Implementation Rule
+GORVTAB|TABLE|MEP Module Tables
+GOVSSRL|VIEW|GOVSSRL: Provides user system roles eg. FACULTY, STUDENT
+GOVSYNC|VIEW|GOVSYNC: Provides key data for ease in use with BEP Additional Data.
+GOVVTAB|VIEW|MEP Module Implementation Details.
+GTVFIPS|TABLE|Table to store county Federal Information Processing Standards (FIPS) codes for use in address verification.
+GTVSBGT|TABLE|Source Background Type Validation
+GTVVMOD|TABLE|MEP Module
+GUBWMNU|TABLE|SELF-SERVICE MENU: Main Page Settings table.
+GURAPAU|TABLE|Application audit transaction outbox
+GURBWMN|TABLE|SELF-SERVICE MENU: Repeating Menu Item table.
+GURVROL|TABLE|SELF-SERVICE MENU: User Role validation table.
+GURWMRL|TABLE|SELF-SERVICE MENU: Menu Roles table
+GURWROL|TABLE|SELF-SERVICE MENU: User Roles repeating table
+GVRADID|TABLE|LATIN AMERICA GENERAL IDENTITY DOCUMENTS: The Person Identity Document repeating table will be using for storing all information related to the identity documents for persons.
+GVRADIH|TABLE|LATIN AMERICA GENERAL IDENTITY DOCUMENTS: Person Identity Document History
+GVVADID|TABLE|LATIN AMERICA GENERAL IDENTITY DOCUMENTS: The additional identity document type code validation table will be used for defining the codes of identity documents.
+GVVIDVC|TABLE|LATIN AMERICA GENERAL IDENTITY DOCUMENTS: Table containing the complete catalog of validations to be used in Identity Document.
+IURVERS|TABLE|INAS Version Tracking Table.
+PERTSTS|TABLE|Employee Student Hour Time Status Working Table.
+PETDTOT|TABLE|Employee Monthly Benefit / Deduction Totals Working Table
+PEVEMPD|VIEW|Employee Effective Dated View
+PTRFLCD|TABLE|Faculty Load Term Contract Dates.
+PVQ_EMP_STUDENT_HOURS_RULE|VIEW|Employee Student Hours Rule View
+PVQ_PAY_HISTORY_EARNINGS|VIEW|Pay History Earnings View
+PXRTXYR|TABLE|Tax Year Table.
+PXTADDS|TABLE|Tax Additional Step working Table.
+PXTCALC|TABLE|Alternate Tax Calculation Working Table
+PXTEXEM|TABLE|Tax Exemption Working Table
+PXTFSTA|TABLE|Tax Filing Status working Table.
+PXTGRAD|TABLE|Tax Graduated Working Table
+PXTTXCD|TABLE|Tax Code working Table.
+PXVTAXU|TABLE|Tax Update Number Validation Table.
+RARAAWD|TABLE|Financial Aid Athletic Awards Table
+RARACEX|TABLE|Financial Aid Athletic Contracts and Exemptions Table
+RARARSC|TABLE|Financial Aid Athletic Resources Table
+RARPAGD|TABLE|Potential Athletic Grant Default Table
+RARPAGS|TABLE|Potential Athletic Grant By Sport Table
+RARSPTM|TABLE|Financial Aid Sport by Period Table
+RBBABUD|TABLE|Applicant Budget Table
+RBBBRUN|TABLE|Budget Run Base Table
+RBRABRC|TABLE|Algorithmic Budgeting Rules Table
+RBRACMP|TABLE|Applicant Budget Component Table
+RBRAPBC|TABLE|Applicant Period Budget Component Table
+RBRAPBG|TABLE|Applicant Period Budget Group Table
+RBRAPBT|TABLE|Applicant Period Budget Type Table
+RBRBCAT|TABLE|Budget Component Category Rules Table
+RBRCOMP|TABLE|Budget Component Rules Table
+RBRGMSG|TABLE|Budget Group Message Rules Table
+RBRGTYP|TABLE|Budget Group/Budget Type Rules Table
+RBRMIXD|TABLE|Applicant Mixed Enrollment Table
+RBRPBCP|TABLE|Period Budget Component Rules Table
+RBRPBDR|TABLE|Period Budget Detail Rules Table
+RBRPBGP|TABLE|Period Budget Group Rules Table
+RBRPBTP|TABLE|Period Budget Type Rules Table
+RBRPELL|TABLE|Period Budget Pell Rules Table
+RBRPGPT|TABLE|Period Budget Group/Budget Type Rules Table
+RBRPMSG|TABLE|Period Budget Group Message Rules Table
+RBTPBGP|TABLE|Temporary Period Budget Grouping Table
+RCRAIDY|TABLE|Telephone Financial Aid Award Year Table defines the award years that are available for telephone financial aid callers.
+RCRAPP1|TABLE|Financial Aid Application Table - Part 1
+RCRAPP2|TABLE|Financial Aid Application Table - Part 2
+RCRAPP3|TABLE|Financial Aid Application Table - Part 3
+RCRAPP4|TABLE|Financial Aid Application Table - Part 4
+RCRASMP|TABLE|Financial Aid Assumption Rules Table
+RCRASUM|TABLE|Financial Aid Applicant Assumptions Table.
+RCRCALG|TABLE|California aid program CalGrant student Details.
+RCRCGID|TABLE|California aid program CalGrant Student Details GUID storage.
+RCRESAR|TABLE|Financial Aid Application Table - ESAR Data
+RCRHOMC|TABLE|Financial Aid Home Equity Comment Table.
+RCRHOME|TABLE|Financial Aid Home Equity Table.
+RCRIMP1|TABLE|Additional CSS PROFILE Data
+RCRINFC|TABLE|Interface Data Aid Year Rule Table.
+RCRINFR|TABLE|Matching Rules Table
+RCRIRSF|TABLE|Financial Aid Application table for IRS DRT Flags.
+RCRLDS1|TABLE|Applicant NSLDS Table Part 1
+RCRLDS2|TABLE|Applicant NSLDS Table Part 2
+RCRLDS3|TABLE|Applicant NSLDS Table Part 3
+RCRLDS4|TABLE|Applicant NSLDS Table Part 1
+RCRLDS5|TABLE|Applicant NSLDS Table Part 2
+RCRLDS6|TABLE|Applicant NSLDS Table Part 3
+RCRLDS7|TABLE|NSLDS Pell Payment Repeating Table
+RCRLDS8|TABLE|NSLDS Name History Table
+RCRLDSA|TABLE|NSLDS ACG Payment Permanent Table.
+RCRLDSI|TABLE|NSLDS IASG Payment Repeating Table
+RCRLDSS|TABLE|NSLDS SMART Payment Permanent Table.
+RCRLDST|TABLE|NSLDS TEACH Payment Permanent Table
+RCRLOAD|TABLE|Financial Aid Data Load Table.
+RCRLOGG|TABLE|Financial Aid Data Load Logging Table.
+RCRNAME|TABLE|First Name Translation Rules Table.
+RCRPALC|TABLE|Financial Aid Parent Alimony Comment Table.
+RCRPALM|TABLE|Financial Aid Parent Alimony Table.
+RCRPARC|TABLE|Financial Aid Parent Anticipated Resources and Income Comment Table.
+RCRPARI|TABLE|Financial Aid Parent Anticipated Resources and Income Table.
+RCRSARC|TABLE|Financial Aid Student Anticipated Resources and Income Comment Table.
+RCRSARI|TABLE|Financial Aid Student Anticipated Resources and Income Table.
+RCRSPCI|TABLE|Financial Aid Special Circumstances Table.
+RCRTERM|TABLE|Telephone Financial Aid Term Table defines the terms that are available within an award year, for giving students disbursement information in telephone financial aid.
+RCRTMP1|TABLE|Financial Aid Temp. Appl. Table - Part 1
+RCRTMP2|TABLE|Financial Aid Temp. Appl. Table - Part 2
+RCRTMP3|TABLE|Financial Aid Temp. Appl. Table - Part 3
+RCRTMP4|TABLE|Financial Aid Temp. Appl. Table - Part 4
+RCRTMP5|TABLE|Additional CSS PROFILE Data
+RCRTMP6|TABLE|Financial Aid Temp. Appl. Table - Part 6
+RCRTPTR|TABLE|Financial Aid Tape Translation Table
+RCRTRUC|TABLE|Financial Aid Trust Comment Table.
+RCRTRUS|TABLE|Financial Aid Trust Table.
+RCTASUM|TABLE|Financial Aid Applicant Assumptions Temporary Table.
+RCTESAR|TABLE|Financial Aid Application Table - ESAR Data
+RCTHOME|TABLE|Financial Aid Home Equity Temporary Table.
+RCTINFR|TABLE|Temporary Tape Load ID Table
+RCTIRSF|TABLE|Financial Aid Temporary table for IRS DRT Flags.
+RCTLDS1|TABLE|Applicant NSLDS Temp Table Part 1
+RCTLDS2|TABLE|Applicant NSLDS Temp Table Part 2
+RCTLDS3|TABLE|Applicant NSLDS Temp Table Part 3
+RCTLDS4|TABLE|Applicant NSLDS Temporary Table Part 1
+RCTLDS5|TABLE|Applicant NSLDS Temp Table Part 2
+RCTLDS6|TABLE|Applicant NSLDS Temp Table Part 3
+RCTLDS7|TABLE|NSLDS Pell Payment Repeating Table
+RCTLDSA|TABLE|NSLDS ACG Payment Temporary Table.
+RCTLDSI|TABLE|NSLDS IASG Payment Repeating Table
+RCTLDSS|TABLE|NSLDS SMART Payment Temporary Table.
+RCTLDST|TABLE|NSLDS TEACH Payment Temporary Table
+RCTLOAD|TABLE|Financial Aid Data Load Temporary Table.
+RCTPALM|TABLE|Financial Aid Parent Alimony Temporary Table.
+RCTPARI|TABLE|Financial Aid Parent Anticipated Income and Resources Temporary Table.
+RCTRECR|TABLE|Finaid Temporary SRBRECR Table
+RCTROUT|TABLE|Finaid Temporary SRRROUT Table
+RCTRSRC|TABLE|Temporary Recruiting Source Table
+RCTSARI|TABLE|Financial Aid Student Anticipated Income and Resources Temporary Table.
+RCTSPCI|TABLE|Financial Aid Special Circumstances Temporary Table.
+RCTTRUS|TABLE|Financial Aid Trust Temporary Table.
+RCTXMLD|TABLE|Temporary XML Document Table.
+REBDRCT|TABLE|EDE Directory Table
+REBDSOA|TABLE|Detail Statement of Account Table
+REBORIG|TABLE|Federal Grant Origination Table
+REBPAYV|TABLE|Pell Origination Table
+REBRDRQ|TABLE|Grant Data Request Table.
+REBRMRR|TABLE|Grant Multiple Reporting Record Table.
+REBSSOA|TABLE|Summary Statement of Account Table
+REBTCHO|TABLE|TEACH Grant Origination Table
+REBYTDD|TABLE|Grant Year to Date Detail Disbursement Record Table.
+REBYTDO|TABLE|Grant Year to Date Detail Origination Record Table.
+REBYTDS|TABLE|Grant Year to Date Summary Table
+RERCBWS|TABLE|Campus Based Student Work Study Earnings Table
+RERCDED|TABLE|COD Edit Messages Table
+RERCODA|TABLE|COD Address Table
+RERCODD|TABLE|COD Document Control Table
+RERCODS|TABLE|COD Student Data Table
+RERCSID|TABLE|COD Student Identifier Table
+RERRECN|TABLE|Grant COD Reconciliation Table.
+RERSPGM|TABLE|Student Program Information Table
+RERSTID|TABLE|COD Identifier Table
+RFRASCH|TABLE|Fund Award Schedule Rules Table
+RFRASPC|TABLE|Fund Aid Year Specific Data
+RFRBASE|TABLE|Fund Base Data Table
+RFRBCMP|TABLE|Fund / Budget Component Table
+RFRCOMM|TABLE|Fund Comments
+RFRDEFA|TABLE|Default Award Schedule Rules Table
+RFRDEFD|TABLE|Default Disbursement Schedule Rules Table
+RFRDETC|TABLE|Fund / Detail Code Rules Table
+RFRDLCK|TABLE|Fund Disbursement Lock Table
+RFRDNRD|TABLE|Donor Demographics Table
+RFRDSCH|TABLE|Fund Disbursement Schedule Rules Table
+RFRFCAT|TABLE|Fund Category Table
+RFRFFID|TABLE|Federal Fund Id Table
+RFRMESG|TABLE|Fund / Message Assignment Rules Table
+RFRPCMP|TABLE|Fund Period Budget Component Table
+RFRPROM|TABLE|Promissory Note Requirement Table
+RFRSDEM|TABLE|Scholarship Demographics Table
+RFRSTCD|TABLE|State Fund Code Table
+RFRTREQ|TABLE|Fund / Requirements Assignment Rules Table
+RFTASPC|TABLE|Temporary Fund Aid Year Specific Data
+RHBDFLT|TABLE|Transcript Default Table
+RHBTINF|TABLE|Institution Transcript Information Table
+RHBTRNS|TABLE|Prior Institution Transcript Base Table
+RHRAWRD|TABLE|Prior Institution Transcript Award Table
+RHRCOMM|TABLE|Applicants Comments
+RHRFUND|TABLE|Transcript Rules Table
+RHRLOAN|TABLE|Prior Institution Transcript Loan Table
+RHRPCMT|TABLE|Prior Institution Transcript Comment Table
+RHRPCOL|TABLE|Prior Institution Transcript Prior College Table
+RHRRQST|TABLE|Transcript Request Table
+RHRTCMT|TABLE|Transcript Comment Table
+RJBJOBT|TABLE|Job Title Table
+RJBPLBD|TABLE|Placement Base Data Table
+RJBSEDR|TABLE|Student Employment Default Rules Table
+RJRPAYL|TABLE|Payroll Load Rules Table
+RJRPLRL|TABLE|Placement Rules Table
+RJRSEAR|TABLE|Student Employment Authorization Table
+RJRSERF|TABLE|Student Employment Referral Table
+RJRSEWH|TABLE|Student Employment Work History Table
+RLRAPP1|TABLE|Financial Aid Application Log Table - Part 1
+RLRAPP2|TABLE|Financial Aid Application Log Table - Part 2
+RLRAPP3|TABLE|Financial Aid Application Log Table - Part 3
+RLRAPP4|TABLE|Financial Aid Application Log Table - Part 4
+RLRCBID|TABLE|COD Borrower Identifier Table
+RLRDBOR|TABLE|Direct Loan Parent PLUS Borrower Data Table
+RLRDDAS|TABLE|Direct Loan Disbursement Detail Account Summary Table
+RLRDFEE|TABLE|Direct Loan Origination Fee Table
+RLRDIBT|TABLE|Direct Loan Informed Borrower Tool Table
+RLRDLBN|TABLE|Direct Loan Booking Notification Table
+RLRDLDB|TABLE|Direct Loan Disbursement Summary Table
+RLRDLDD|TABLE|Direct Loan Disbursement Detail Table
+RLRDLLC|TABLE|Direct Loan Logging Control Table
+RLRDLOG|TABLE|Direct Loan Logging Table
+RLRDLOR|TABLE|Direct Loan Origination Table
+RLRDLPS|TABLE|Direct Loan Period Schedule Table
+RLRDMPN|TABLE|Applicant Direct Loan Master Promissory Note Table
+RLRDMPO|TABLE|Direct Loan Master Promissory Note Options
+RLRDMPR|TABLE|Applicant Direct Loan Master Promissory Note Requirement Table
+RLRDMPS|TABLE|Direct Loan Master Promissory Note Status Rules
+RLRIMP1|TABLE|Logging Additional CSS PROFILE Data
+RLRLDS1|TABLE|Applicant NSLDS Log Table Part 1
+RLRLDS2|TABLE|Applicant NSLDS Log Table Part 2
+RLRLDS3|TABLE|Applicant NSLDS Log Table Part 3
+RLRLDS4|TABLE|Applicant NSLDS Logging Table Part 1
+RLRLDS5|TABLE|Applicant NSLDS LOG Table Part 2
+RLRLDS6|TABLE|Applicant NSLDS Log Table Part 3
+RLRLDS7|TABLE|NSLDS Pell Payment Repeating Table
+RLRLDS8|TABLE|NSLDS Name History Logging Table
+RLRLDSA|TABLE|NSLDS ACG Payment Logging Table.
+RLRLDSS|TABLE|NSLDS SMART Payment Logging Table.
+RLRLDST|TABLE|NSLDS TEACH Payment Logging Table.
+RLRLOAD|TABLE|Financial Aid Application Log Table.
+RLROVRD|TABLE|Logging override field
+RLRPAPP|TABLE|Direct Loan PLUS Application Table
+RLRPLUS|TABLE|Direct Loan PLUS Information Table
+RLRSTAT|TABLE|Applicant Status Log Table
+RLRUCDT|TABLE|Direct Loan Unmatched Cash Detail Table
+RLTDLFC|TABLE|Direct Loan Fee Change Temporary Table
+RLTDLOG|TABLE|(no comments)
+RLTUMPN|TABLE|Direct Loan Unmatched MPN Table
+RNPFM27_QTAB|TABLE|(no comments)
+RNPFM27_RTN_QTAB|TABLE|(no comments)
+RNPIM27_QTAB|TABLE|(no comments)
+RNPIM27_RTN_QTAB|TABLE|(no comments)
+RNRACMT|TABLE|Financial Aid Application Comments
+RNRGLBL|TABLE|INAS Global Policy Options Table
+RNROCMT|TABLE|Financial Aid Application Override Comments
+RNROVR2|TABLE|Applicant Need Analysis Override Table.
+RNROVRD|TABLE|Applicant Need Analysis Override Table
+RNRTMNT|TABLE|NSLDS Transfer Monitoring Process Table
+RNRVRFY|TABLE|Needs Analysis Verification Table
+ROALOGD|TABLE|Archive Data Log Activity Detail Table
+ROALOGM|TABLE|Archive Data Log Activity Master Table
+ROBACYR|TABLE|Academic Year Base Table.
+ROBALOG|TABLE|Audit Log Table
+ROBAPRD|TABLE|Aid Period Base Table
+ROBAUDG|TABLE|Financial Aid Audit Grouping Table.
+ROBBBAY|TABLE|Borrower-Based Academic Year Base Table
+ROBCDAY|TABLE|Customer Defined Aid Year Control Table
+ROBDFPS|TABLE|Default College Financing Plan Setup table.
+ROBEXTR|TABLE|Report Extract Base Table
+ROBFSAP|TABLE|FISAP report interim processing table. Records created during and deleted after execution of FISAP report.
+ROBINST|TABLE|Financial Aid Institution Table
+ROBLOGC|TABLE|Logging Control Base Table
+ROBNYUD|TABLE|Applicant Non Year User-Defined Data Table
+ROBPRDS|TABLE|Period Base Table
+ROBSAYR|TABLE|Scheduled Academic Year Base Table
+ROBUSDF|TABLE|Applicant User-Defined Data Table
+RORACYR|TABLE|Academic Year Rule Table.
+RORALGO|TABLE|General Algorithmic Rules Table.
+RORALGS|TABLE|Algorithmic Support Table
+RORAPEL|TABLE|Pell Grant Alternate Schedule Table.
+RORARCH|TABLE|Applicant Archive Table
+RORATBT|TABLE|Ability-to-Benefit Test COD Rules Table.
+RORATND|TABLE|Financial Aid Enrollment Attending Hours Table
+RORAUDT|TABLE|Audit Grading Mode Table
+RORBAYD|TABLE|BBAY Scheduled Disbursement Table
+RORBBAY|TABLE|Borrower-Based Academic Year Rules Table
+RORCAMP|TABLE|Financial Aid Campus Table
+RORCGFM|TABLE|California aid program CalGrant program code to local fund code cross reference.
+RORCGIC|TABLE|California Student Aid Commission supplied CalGrant max income and asset amounts.
+RORCGPD|TABLE|California aid program CalGrant aid year season mapping to local school period.
+RORCLVE|TABLE|Course Level Exclusion Table
+RORCMPL|TABLE|Selection Identifier Compiled Statements
+RORCODI|TABLE|COD Entity ID Rules Table.
+RORCOLS|TABLE|All Financial Aid columns Table
+RORCRHR|TABLE|Credit Hours Table
+RORDATA|TABLE|Data Dictionary Table
+RORDSUP|TABLE|Supplemental Log Data
+RORDVAL|TABLE|Audit Log Form/Data Code Table
+RORELTF|TABLE|E-Mail Letter Format Rules Table
+RORELTR|TABLE|E-Mail Letter Rules Table
+RORENRL|TABLE|Financial Aid Enrollment Table
+RORENRR|TABLE|Enrollment Rules Table.
+RORGDAT|TABLE|Group Selection Rules Base Table
+RORGLOS|TABLE|Global Option Set Rules Table
+RORGSQL|TABLE|Generated SQL Selection Identifier Table
+RORHOLD|TABLE|Applicant Holds Table
+RORHSDT|TABLE|Applicant High School and Admission Data Table
+RORINID|TABLE|Financial Aid College Codes Table
+RORINTR|TABLE|RORINTR: Financial Aid Integration Rules.
+RORLEXM|TABLE|Local Exit Mapping Table
+RORLOAD|TABLE|Project specific setup for dataload processing.
+RORLOGC|TABLE|Logging Control Repeating Table
+RORLOGD|TABLE|Data Log Activity Detail Table
+RORLOGM|TABLE|Data Log Activity Master Table
+RORMESG|TABLE|Financial Aid Messages
+RORMPRM|TABLE|Miscellaneous Parameter Table
+RORMVAL|TABLE|Miscellaneous Validation Rules Table
+RORNYVD|TABLE|Non Year User-Defined Variables Description Table
+RORPARM|TABLE|Project specific parameter configuration table.
+RORPELL|TABLE|PELL Grant Payment Schedule Table
+RORPOST|TABLE|Batch Posting Rules Table
+RORPRDS|TABLE|Period Rules Table.
+RORPRST|TABLE|Applicant Period Status Table.
+RORRPCX|TABLE|Financial Aid Repeat Course Exclusion Table
+RORSAPO|TABLE|Satisfactory Academic Progress Grade Options
+RORSAPR|TABLE|Satisfactory Academic Progress Rules Table
+RORSAYD|TABLE|SAY Scheduled Disbursement Table
+RORSAYR|TABLE|Scheduled Academic Year Rules Table
+RORSECT|TABLE|Course Sections Unavailable for Aid Table
+RORSLOG|TABLE|Audit Log Supplemental Data Table
+RORSREQ|TABLE|Applicant Saved Requirements Table
+RORSTAT|TABLE|Applicant Status Table
+RORSTRF|TABLE|SAP Translation Rules Table
+RORSYMB|TABLE|Letter Generation Variable Table
+RORTADM|TABLE|Ability-to-Benefit Test Administrator Rules Table.
+RORTAER|TABLE|Term Attendance for Enrollment Rule Table
+RORTENR|TABLE|Term Hours For Enrollment Rule Table
+RORTESC|TABLE|Ability-to-Benefit Test Score Rules Table.
+RORTMPL|TABLE|Data element template master table.
+RORTPRD|TABLE|Aid Period/Enrollment Period Table
+RORUSER|TABLE|User-Defined Variables Description Table
+RORVIEW|TABLE|View Selection Table
+RORWBQA|TABLE|Web Question Answers Rules Table
+RORWEBA|TABLE|Web Accept Tracking Rules Table
+RORWEBQ|TABLE|Web Questions Rules Table
+RORWEBR|TABLE|Web Rules Table
+RORWKST|TABLE|Campus/Verification Worksheet Table
+RORWSPA|TABLE|Web Snapshot Pane Definition table
+RORWSQL|TABLE|Web Text SQL Rules Table
+RORWSUL|TABLE|Web Snapshot User Layout Table
+RORWTAB|TABLE|Web Tab Rules Table
+RORWTXT|TABLE|Web Text Rules Table
+RORWVAR|TABLE|Web Variable Table
+ROTADDR|TABLE|Finaid Temporary SPRADDR Table
+ROTEMAL|TABLE|Temporary E-Mail Address Table
+ROTENRL|TABLE|Temporary FISAP Enrollment Table
+ROTFSAP|TABLE|Temporary Table for FISAP
+ROTIDEN|TABLE|Finaid Temporary SPRIDEN Table
+ROTPERS|TABLE|Finaid Temporary SPBPERS Table
+ROTSAPR|TABLE|Temporary Satisfactory Academic Progress Rules Table
+ROTSREG|TABLE|Temporary Student Registration Table.
+ROTSTAT|TABLE|Temporary Applicant Status Table
+ROTSTTS|TABLE|Packaging Simulation Applicant Status Table
+ROTWFAE|TABLE|Web for Executives - Financial Aid Extract.
+ROVA227|VIEW|2026-2027 Admissions Application View including students without admissions decisions
+ROVAD27|VIEW|2026-2027 Admissions Application View
+ROVAM27|VIEW|2026-2027 Admissions Applications View - Current Year Only
+ROVAY27|VIEW|2026-2027 Admissions Applications View - Current Year Only Including Students without Decision
+ROVSA27|VIEW|2026-2027 Max Term SAP Status View
+ROVST27|VIEW|2026-2027 Basic Student View
+RPBLNDA|TABLE|Lenders and Disbursing Agents Base Table
+RPBLNDR|TABLE|Lender Base Data Table
+RPBLOPT|TABLE|Loan Options Table
+RPBLPRD|TABLE|Loan Period Base Data Table
+RPBOPTS|TABLE|Packaging Options Table
+RPBSTAB|TABLE|Short-Term Credit Account Base Table
+RPRADS2|TABLE|Applicant Award Disbursement Table. No longer used after the 2025-2026 aid year.
+RPRADSB|TABLE|Applicant Award Disbursement Table
+RPRALGR|TABLE|Algorithmic Packaging Rules Table
+RPRARSC|TABLE|Applicant Resource Table
+RPRASTC|TABLE|Applicant Short-Term Credit Comments
+RPRASTD|TABLE|Applicant Short-Term Credit Table
+RPRATRM|TABLE|Applicant Award Schedule Table
+RPRAUTH|TABLE|Financial Aid Authorization Table
+RPRAWRD|TABLE|Applicant Award Table
+RPRBAKO|TABLE|Backout Award Table
+RPRBBAY|TABLE|Applicant Borrower-Based Academic Year Table
+RPRCASH|TABLE|Direct Lending Cash Detail
+RPRCIPC|TABLE|Financial Aid CIP Code Table
+RPRCLSS|TABLE|Class Code Translation Table
+RPRCLVL|TABLE|Campus Undergraduate Level Code Rules Table
+RPRCNCL|TABLE|Award Cancellation Process Table
+RPRCOLR|TABLE|Packaging Collector Table
+RPRCONT|TABLE|Third Party Contract Rules Table
+RPRCRSS|TABLE|This table is no longer used by Banner.
+RPRDATE|TABLE|Enrollment Options by Enrollment Period Table
+RPRDEFE|TABLE|Default Equity Packaging Rules Table
+RPRDEFG|TABLE|Default Gap Packaging Rules Table
+RPRDEFS|TABLE|Default Self-Help Packaging Rules Table
+RPRDEGR|TABLE|Financial Aid Degree Rules
+RPRDLAS|TABLE|Direct Loan Account Statement Table
+RPRDLSU|TABLE|Direct Loan Subsidized Usage Table
+RPRDSAS|TABLE|Direct Lending School Account Statement Summary Record
+RPREFTD|TABLE|EFT Disbursement Table
+RPREPMT|TABLE|Electronic Payment Receipt
+RPREXPT|TABLE|Exemption Rules Table
+RPRFCAT|TABLE|Packaging Group Fund Category Maximums Rules Table
+RPRFEDR|TABLE|Federal Rules Table
+RPRFSRC|TABLE|Maximum Amount Per Fund Source
+RPRFUND|TABLE|Packaging Fund Total Table
+RPRGEQY|TABLE|Packaging Group Equity Packaging Rules Table
+RPRGFND|TABLE|Packaging Group/Fund Rules Table
+RPRGGAP|TABLE|Packaging Group Gap Packaging Rules Table
+RPRGRNT|TABLE|Grant Rules Table
+RPRGSHP|TABLE|Packaging Group Self-Help Packaging Rules Table
+RPRINFO|TABLE|Self-Service Student Supplied Information Table
+RPRLADB|TABLE|Loan Disbursement Schedule Table
+RPRLAPP|TABLE|Loan Application Table
+RPRLARF|TABLE|Loan Application Reference Table
+RPRLATR|TABLE|Loan Schedule Table
+RPRLCRT|TABLE|Loan Certification Table
+RPRLDSB|TABLE|Loan Period / Disbursement Schedule Rules Table
+RPRLECS|TABLE|Electronic Counseling Table
+RPRLNDP|TABLE|Lender Participation Table
+RPRLPAP|TABLE|Loan Period / Aid Period Rules Table
+RPRLTRM|TABLE|Loan Period / Loan Schedule Rules Table
+RPRMAJR|TABLE|Financial Aid Major Rules Table
+RPRRECN|TABLE|Direct Lending Cash Reconciliation Summary
+RPRRFND|TABLE|Direct Loan Refund Table
+RPRRSLT|TABLE|Disbursement Message Table
+RPRSADS|TABLE|DL Statement of Account Disbursement Summary.
+RPRSAHP|TABLE|ACG Rigorous High School Program Code Table.
+RPRSLND|TABLE|Student Lender History Table
+RPRSSAB|TABLE|College Financing Plan Aid Year Budget Setup.
+RPRSSCS|TABLE|College Financing Plan Campus Specific Setup.
+RPRSSFS|TABLE|College Financing Plan Fund Setup.
+RPRSSPB|TABLE|College Financing Plan Period Budget Setup.
+RPRSSUM|TABLE|Scholarship Summary Table
+RPRSTAC|TABLE|Short-Term Credit Account Comments
+RPRSULA|TABLE|Student Subsidized Usage Limit Table
+RPRTATS|TABLE|TEACH Grant Agreement to Serve Table
+RPRTIIV|TABLE|Return of Title IV Funds Table
+RPRTKEN|TABLE|Temporary table to hold a unique token to validate access to FM CAL servlet.
+RPRVRST|TABLE|Online Validation Results Table
+RPTAWRD|TABLE|Temporary Applicant Award Table
+RPTCONT|TABLE|Temporary Recruiting Contact Table
+RPTNEED|TABLE|Temporary Packaging Need Table
+RPTUAPP|TABLE|Direct Loan Unmatched Application Temporary Table.
+RPTUECS|TABLE|Unmatched Electronic Counseling Temporary Table.
+RRRAREQ|TABLE|Applicant Requirements Table
+RRRGREQ|TABLE|Tracking Group/Requirements Rules Table
+RRRTMSG|TABLE|Tracking Requirement Message Rules Table
+RTVAATP|TABLE|Athletic Aid Type Validation Table
+RTVABRC|TABLE|Algorithmic Budgeting Rule Validation Table
+RTVADTPE|TABLE|Ethos financial aid academic progress types Table
+RTVALGO|TABLE|General Algorithmic Rule Validation Table.
+RTVALGR|TABLE|Algorithmic Packaging Rule Code Validation Table
+RTVAPRD|TABLE|Aid Period Validation Table
+RTVARSC|TABLE|Financial Aid Resource Codes
+RTVAUST|TABLE|Employment Authorization Status Validation Table
+RTVAWST|TABLE|Award Status Validation Table
+RTVBBTP|TABLE|Borrower-Based Academic Year Type Validation Table
+RTVBCAT|TABLE|Budget Component Category Validation Table
+RTVBGRP|TABLE|Budget Group Validation Table
+RTVBTYP|TABLE|Budget Type Validation Table
+RTVCCOE|TABLE|CSS Country Coefficient and Crosswalk Validation Table.
+RTVCCOM|TABLE|Comment Category Code Validation Table
+RTVCDAY|TABLE|Customer Defined Aid Year Validation Table
+RTVCDNT|TABLE|COD Nation Code Rules Table
+RTVCDST|TABLE|COD State Code Rules Table
+RTVCINT|TABLE|Certification Initials Validation Table
+RTVCOMP|TABLE|Budget Component Validation Table
+RTVDLBT|TABLE|Batch Type Validation Table defines the batch types that are available in Direct Lending, one type for each kind of record sent to or received by the servicer.
+RTVELTM|TABLE|E-Mail Letter Module Validation Table
+RTVENRR|TABLE|Enrollment Rules Validation Table.
+RTVFASP|TABLE|Financial Aid Sport Validation Table
+RTVFCAT|TABLE|Fund Category Validation Table
+RTVFSRC|TABLE|Fund Source Validation Table
+RTVFTYP|TABLE|Fund Type Validation Table
+RTVGRDD|TABLE|Grades to Donor Validation Table
+RTVHOLD|TABLE|Financial Aid Hold Type Validation Table
+RTVICMT|TABLE|ISIR Comment Code Text Validation Table
+RTVINFC|TABLE|Source Code Validation Table
+RTVINTL|TABLE|International Translation Rules
+RTVLNST|TABLE|Loan Status Validation Table
+RTVMESG|TABLE|Message Validation Table
+RTVPBCP|TABLE|Period Budget Component Validation Table
+RTVPBGP|TABLE|Period Budget Group Validation Table
+RTVPBTP|TABLE|Period Budget Type Validation Table
+RTVPGRP|TABLE|Packaging Group Validation Table
+RTVPHAS|TABLE|CommonLine Loan Application Phase Code Validation Table
+RTVPRCD|TABLE|Program Code validation table for NSLDS
+RTVPTYP|TABLE|Batch Posting Type Validation Table
+RTVREVW|TABLE|Reviewed Validation Table
+RTVRFST|TABLE|Referral Status Validation Table
+RTVRJCT|TABLE|Reject Validation Table
+RTVRPSR|TABLE|Repayment Source Validation Table
+RTVRULO|TABLE|Selection Rules Schema Owners Table
+RTVSAPR|TABLE|Satisfactory Academic Progress Validation Table
+RTVSAYR|TABLE|Scheduled Academic Year Validation Table
+RTVSSRC|TABLE|Scholarship Source Validation Table
+RTVTGRP|TABLE|Tracking Group Validation Table
+RTVTREQ|TABLE|Tracking Requirements Validation Table
+RTVTRST|TABLE|Tracking Requirements Status Validation Table
+RTVTYLT|TABLE|Thank You Letter Validation Table
+RTVUSER|TABLE|This table is no longer used by Banner. It has been replaced by the RORUSER table.
+RTVWEBQ|TABLE|Web Questions Validation Table
+RTVWTXT|TABLE|Web Text Rule Code Validation Table
+RTVWVAR|TABLE|Web Variable Validation Table
+RTVYICD|TABLE|Year in College Description Table
+RURVERS|TABLE|Financial Aid Version Tracking Table
+RVBBOGW|TABLE|CALIFORNIA FINAID : BOGW Control Base Table.
+RVBEXMC|TABLE|CALIFORNIA FINAID : BOGW Exemption Processing Eligibility Codes Base Table.
+RVBPYMT|TABLE|CALIFORNIA FINAID : BOGW Processing Options for Payments Table.
+RVRAMSG|TABLE|CALIFORNIA FINAID : BOGW Student Awards Messages Table.
+RVRAPRD|TABLE|CALIFORNIA FINAID : BOGW Periods for Awards Processing Rule Table.
+RVRASPS|TABLE|CALIFORNIA FINAID : BOGW Academic Standing Probation Standing Table
+RVRASTS|TABLE|CALIFORNIA FINAID : BOGW Student Award Eligibility and Processing Status Table.
+RVRCMFW|TABLE|CCPG Methods Fee Waiver Table.
+RVRCSPS|TABLE|CALIFORNIA FINAID : BOGW Combined Academic Standing Probation Standing Table
+RVREIND|TABLE|CALIFORNIA FINAID : BOGW Student Processing Information for Not Eligible Messages Table.
+RVREMSG|TABLE|CALIFORNIA FINAID : BOGW Student Exemption Messages Table.
+RVRESTS|TABLE|CALIFORNIA FINAID : BOGW Student Exemption Eligibility and Processing Status Table.
+RVRETRM|TABLE|CALIFORNIA FINAID : BOGW Terms for Exemption Processing Table.
+RVREXMC|TABLE|CALIFORNIA FINAID : BOGW Exemption Codes per Eligibility for Exemption Processing Rule Table.
+RVRFAMC|TABLE|CALIFORNIA FINAID : BOGW Award Processing Eligibility Codes Base Table.
+RVRGINC|TABLE|CALIFORNIA FINAID : BOGW Income by Household Size Rule Table.
+RVRISIR|TABLE|CALIFORNIA FINAID : BOGW Student ISIR Data Table.
+RVRMISA|TABLE|CALIFORNIA FINAID : MIS Reporting Rules by Non-Disbursable Fund Awards Table.
+RVRMISD|TABLE|CALIFORNIA FINAID : MIS Reporting Rules by Detail Codes Table.
+RVRMISO|TABLE|CALIFORNIA FINAID : MIS Reporting Rules by Other Resources Table.
+RVRPEPS|TABLE|CALIFORNIA FINAID : BOGW Progress Evaluation Probation Standing Table
+RVRREQD|TABLE|CALIFORNIA FINAID : BOGW Documentation Required Table.
+RVRRMSG|TABLE|CALIFORNIA FINAID : BOGW Student Other Resource Messages Table.
+RVRRSMC|TABLE|CALIFORNIA FINAID : BOGW Other Resource Processing Eligibility Codes Base Table.
+RVRRSTS|TABLE|CALIFORNIA FINAID : BOGW Student Other Resource Eligibility and Processing Status Table.
+RVRRTRM|TABLE|CALIFORNIA FINAID : BOGW Terms for Other Resources Processing Rule Table.
+RVRSAAP|TABLE|CALIFORNIA FINAID : BOGW Student State Aid Maintenance and Manual Application Table.
+RVRTTRM|TABLE|CALIFORNIA FINAID : MIS Processing Temporary BOGW Award Terms Table.
+RVVBMTL|TABLE|CALIFORNIA FINAID : BOGW Marital Status Validation Table.
+RVVELIG|TABLE|CALIFORNIA FINAID : BOGW Eligibility Type Validation Table.
+RVVFAAC|TABLE|CALIFORNIA FINAID : MIS FA Report Award Validation Table.
+RWBISLG|TABLE|(no comments)
+RWPBKUL_LOG|TABLE|(no comments)
+RZADSBWSS|TABLE|(no comments)
+RZATRMWSS|TABLE|(no comments)
+RZAWRDWSS|TABLE|(no comments)
+S2VTPAH|VIEW|This view lists 3-Peat history for each student.
+S2VTPDP|VIEW|This view is for 3-peat drop penalty process.
+S2VUNPD|VIEW|TEXAS STUDENT: This view is for the unpaid student processes.
+SARAGNS|TABLE|EUROPE INTERNATIONAL: Applicant Agent Summary Table.
+SARULMD|TABLE|EUROPE UCAS Link Data Monitoring Point ID details.
+SARULML|TABLE|EUROPE UCAS Link Data Monitoring Point links.
+SARULMU|TABLE|EUROPE UCAS Link Data Monitoring Point url.
+SARULPS|TABLE|EUROPE UCAS Link Personal Statement Data.
+SCBCTRL|TABLE|Course Catalog Control
+SCRCARL|TABLE|Course Alias Usage Rules
+SCRCLKH|TABLE|Course Clock Hours
+SCRCLTR|TABLE|Course Clock Hour Term Control
+SFRRACL_BKP|TABLE|(no comments)
+SFRUFEE|TABLE|ASIA PACIFIC TCSI: Student Fee information for TCSI reporting.
+SFTREGS_BKP|TABLE|(no comments)
+SHRTADI|TABLE|Transfer Course Additional Information
+SHRTRML|TABLE|Transcript Request Multiple Levels.
+SORAGNT|TABLE|EUROPE INTERNATIONAL: Agent Details Table.
+SORAGNY|TABLE|EUROPE INTERNATIONAL: Agency Details Table
+SORAPRC|TABLE|EUROPE INTERNATIONAL: Agency Primary Contact Details Table.
+SORENPQ|TABLE|EUROPE HESA: Qualifications held by the Student on entry to their engagement at post graduate level.
+SORENPS|TABLE|EUROPE HESA: Subjects associated with an entry qualification for a student at post graduate level.
+SORPFOE|TABLE|ASIA PACIFIC GENERIC: Program Field of Education Detail.
+SORPSPL|TABLE|ASIA PACIFIC GENERIC: Program Special Interest Course Detail.
+SORSTLE|TABLE|Student Learning Entitlement
+SPBPERS_CVW|VIEW|(no comments)
+SPRTHLD|TABLE|Person Related Term Based Hold Repeating Table.
+SPRTHLEA|TABLE|Extended table for Term Based Holds to store the unsupported properties of person-holds.
+STVAGNY|TABLE|EUROPE INTERNATIONAL: Agency Code Validation Table.
+SVQ_ADVISEE_LIST|VIEW|Advisee List View.
+SVQ_SFRSTCA_GUID|VIEW|Student Course Registration Audit GUID Readonly view for registration-audits BPAPI.
+SVQ_SFRSTCA_GUID1|VIEW|Student Course Registration Audit GUID Readonly view for registration-audits BPAPI.
+SVQ_SPRTHLD_TERM_HOLD|VIEW|Term hold with guid detail view
+SVQ_STUDENT_APAC_LOAN_AMOUNT|VIEW|Student Details for Help Loan View
+SVQ_STUDENT_APAC_SSAF|VIEW|Student Details for Student Services and Amenities Fees View
+SVQ_WDSP_SOBPTRM|VIEW|View to list part of term codes and descriptions against web display customizations for lookups.
+SVRSYFC|TABLE|SCHEDULE BIBLIOGRAPHY: Information related to the content taught.
+SVRSYPC|TABLE|SCHEDULE BIBLIOGRAPHY: The course syllabus outlines the required readings and texts for the course.
+TBBABDS|TABLE|Aid year-Based Designator Rules Table.
+TBBACCT|TABLE|Account Header Table
+TBBCCLR|TABLE|Collector Table Used For Various Cashiering Operations
+TBBCCTX|TABLE|Contract Text Table by Contract Number and Term
+TBBCONT|TABLE|Contract Header Table
+TBBCPRF|TABLE|Customer Profile Attributes Table.
+TBBCSHR|TABLE|Cashier Session Table
+TBBCSTT|TABLE|Contract Student Text Table
+TBBCSTU|TABLE|Contract Student Authorization Table
+TBBCTRL|TABLE|Accounts Receivable Billing Control Table.
+TBBDEPC|TABLE|Deposit Detail Definition Table
+TBBDEPX|TABLE|Deposit Code Crosswalk Table.
+TBBDETC|TABLE|Detail Charge/Payment Code Definition Table
+TBBDETX|TABLE|Student Centric Processing Detail Code table
+TBBDEXC|TABLE|Student Centric Processing Detail Code table
+TBBEABD|TABLE|Effective Dated Aid Year-Based Designator Definition Base Table.
+TBBEACT|TABLE|Effective Dated Detail Code Account Definition Base Table.
+TBBESTU|TABLE|Exemption Student Authorization Table
+TBBETBD|TABLE|Effective Dated Term-Based Designator Definition Base Table.
+TBBEXPT|TABLE|Exemption Header Table
+TBBFEDH|TABLE|Accounting Feed Detail History table
+TBBIAAC|TABLE|Base Plan/Term record for Automated Installment Plan assignment rules.
+TBBIPLN|TABLE|Base Plan/Term record for Automated Installment Plan calculation rules.
+TBBISTC|TABLE|Installment Plan Definition Table
+TBBMISC|TABLE|Miscellaneous Transaction Receipt Header Table
+TBBPIDM|TABLE|Pidm Collector Table for TBVAPPL view and various collector processes.
+TBBRETC|TABLE|Returned Check Code Definition Table
+TBBRQST|TABLE|Reapplication of Payment Request Table.
+TBBRWRC|TABLE|Web Renegotiation Control Settings.
+TBBSBRL|TABLE|Schedule/Bill Rules Table
+TBBSTMT|TABLE|Statements Produced Table
+TBBTBDS|TABLE|Term-Based Designator Rules Table
+TBBTERM|TABLE|Accounts Receivable Term Control
+TBBTPRL|TABLE|Third Party Billing Rules Definition Table
+TBBUPRF|TABLE|Accounts Receivable Userid Profile table
+TBBWPYH|TABLE|Web Payment Processing header table used to record rules used in Banner Self Service.
+TBRACCD|TABLE|Account Charge/Payment Detail Table
+TBRACCDM|TABLE|Ethos Account Charge/Payment Detail Table.
+TBRACCM|TABLE|Multicurrency and Multitax detail transaction table.
+TBRACCT|TABLE|Detail Code Account Definition Table
+TBRACDT|TABLE|Account Charge/Payment Detail Text Table
+TBRAPPH|TABLE|Application of Payments Archive History Table
+TBRAPPL|TABLE|Detail Application of Payment Table
+TBRAPPM|TABLE|Multicurrency and Multitax detail application of payment table.
+TBRCACC|TABLE|Contract Account Level Authorization Definition Table
+TBRCASN|TABLE|Cashier Assignment Table
+TBRCBRQ|TABLE|Collector Table Used For Recursive Invoice Processing
+TBRCCAT|TABLE|Contract Detail Category Level Authorization Definition Table
+TBRCCRC|TABLE|Collector table used by the TBVRCPT view
+TBRCCSI|TABLE|Contract Detail Category Level Authorization Source Definition Table
+TBRCDET|TABLE|Contract Detail Level Authorization Definition Table
+TBRCDSI|TABLE|Contract Detail Level Authorization Source Definition Table
+TBRCHLD|TABLE|Collector Table Used For Auto Hold Report Processing.
+TBRCISP|TABLE|Automated Installment Plan collector table.
+TBRCLCT|TABLE|Collector File Used In Credit Calculations
+TBRCMIS|TABLE|Collector Table Used For Recursive Miscellaneous Receipt Printing
+TBRCMNT|TABLE|Comment Table
+TBRCOAR|TABLE|Contract Assignment Rules.
+TBRCOLC|TABLE|Account Collection Repeating Table
+TBRCOLR|TABLE|Cashiering Collector Table
+TBRCPDT|TABLE|Third Party Contract Payment Detail.
+TBRCRCP|TABLE|Collector Table Used For Recursive Receipt Printing
+TBRCREQ|TABLE|Contracts Course Requirements Table.
+TBRCSUM|TABLE|Collector Table Used For Recursive Student Summary Report Processing
+TBRCTEX|TABLE|Intermediate File Containing Credit Amounts
+TBRDCTX|TABLE|Detail Codes associated with a Tax Profile and History table.
+TBRDCUR|TABLE|Detail Code associated to its Currency table.
+TBRDDRL|TABLE|BILLING DUE DATE RULES: Configuration for due date calculation based on Part of Term, Section, Charge/Payment Categories.
+TBRDEPO|TABLE|Deposit Table
+TBRDISP|TABLE|Billing Statement in progress table used to format data prior to loading statements to the Binary Object Storage Table.
+TBREACC|TABLE|Exemption Account Level Authorization Definition Table
+TBREACD|TABLE|Elevate transactions for 1098T in addition to TBRACCD
+TBREACDM|TABLE|Extended table to store the unsupported properties of student charges and student payments API.
+TBREACDS|TABLE|Extended table to store the unsupported properties of student charges and student payments API.
+TBRECAT|TABLE|Exemption Detail Category Level Authorization Definition Table
+TBRECSI|TABLE|Exemption Detail Category Level Authorization Source Definition Table
+TBREDET|TABLE|Exemption Detail Level Authorization Definition Table
+TBREDSI|TABLE|Exemption Detail Level Authorization Source Definition Table
+TBREREQ|TABLE|Exemptions Course Requirements Table.
+TBRERFD|TABLE|Refund Status Table
+TBRIACL|TABLE|Installment Assignment Rules for College
+TBRIACM|TABLE|Installment Assignment Rules for Campus
+TBRIADG|TABLE|Installment Assignment Rules for Degree
+TBRIALV|TABLE|Installment Assignment Rules for Level
+TBRIAMJ|TABLE|Installment Assignment Rules for Major
+TBRIART|TABLE|Installment Assignment Rules for Rate
+TBRICBA|TABLE|Automated Installment Plan dynamic calculation reported on TSRCBIL
+TBRIDCT|TABLE|Installment Calculation Include Category Code
+TBRIDET|TABLE|Installment Calculation Include Detail Code
+TBRIDTX|TABLE|Installment Calculation Exclude Detail Code
+TBRISTL|TABLE|Installment Plan Table
+TBRISTP|TABLE|Define Installment Plan by dates and percentages
+TBRLBOX|TABLE|Lock Box Intermediate Table
+TBRMEMO|TABLE|Charge/Payment Detail Memo Table
+TBRMESG|TABLE|Billing Message Table
+TBRMISD|TABLE|Miscellaneous Transaction Charge/Payment Detail Table
+TBRNECM|TABLE|Comments Table to store ADMIN and STUDENTS Comments for Negotiation Plan.
+TBRPYTR|TABLE|Multi-Part Transaction Paid.
+TBRRRAS|TABLE|Recurring Receivables Assignment Table
+TBRRWRD|TABLE|Web Renegotiation Dates.
+TBRRWRE|TABLE|Boleto payment type status.
+TBRRWRH|TABLE|Self-Service display control for the renegotiation plan to the student In renegotiation.
+TBRRWRL|TABLE|Self-Service renegotiation display rules for Boleto location.
+TBRRWRP|TABLE|Renegotiation Plan self-service availability rules.
+TBRRWRS|TABLE|Self-service renegotiation plan student curriculum rules.
+TBRSBEP|TABLE|Schedule Bill Enrollment Period rules
+TBRSBMS|TABLE|Schedule/Bill Message Table
+TBRSBRL|TABLE|Schedule/Bill Collector Table
+TBRUPRF|TABLE|Accounts Receivable User Restrictions Table
+TBRWPYD|TABLE|Web Payment Processing Detail Rules.
+TBRWPYM|TABLE|Web Payment Processing Matching Rules.
+TBTDTLC|TABLE|Global Temporary Table for AR Detail processing
+TBTFADB|TABLE|Fin. Aid Intermediate Disbursement Table
+TGRCLR2|TABLE|Collector table used by tgrrcon to store summary information which is later used to produce the reconciliation report.
+TGRCLR3|TABLE|Collector table used to store the parameter entered chart of accounts.
+TGRCOLR|TABLE|Collector table used by tgrrcon to produce the reconciliation report.
+TOTACCT|TABLE|Web for Executives Accounts Receivable Account Hierarchy Extract
+TOTFUND|TABLE|Web for Executives Accounts Receivable Fund Hierarchy Extract
+TOTORGN|TABLE|Web for Executives Accounts Receivable Organization Hierarchy Extract
+TOTPROG|TABLE|Web for Executives Accounts Receivable Program Hierarchy Extract
+TOTWARE|TABLE|Web for Executives Accounts Receivable Extract
+TPRRHLD|TABLE|Auto Hold/Release Rules Table.
+TRRACCD|TABLE|Research Accounting Account Detail Table
+TRRAGTC|TABLE|Research Accounting Aging Report Collector Table
+TRRAPPL|TABLE|Research Accounting Application of Payment Table
+TRRCOLL|TABLE|Grant Billing Collection Repeating Table
+TRVCOLL|TABLE|Collection Code Table
+TSRCTPB|TABLE|Collector Table Used For TSRTBIL Report Processing.
+TSRTERM|TABLE|Voice Response Accounts Receivable Term Table
+TSRTGID|TABLE|Student Charges GUID : Store the GUIDs for each student-charge
+TTB1098|TABLE|1098-T Tax Information Form.
+TTBIRSC|TABLE|Collector Table for IRS 1220 data.
+TTBIRSX|TABLE|Collector Table for IRS 1220 correction data.
+TTBPROC|TABLE|Collector table for tsp1098 process.
+TTBTAXN|TABLE|Tax notification table for student. This is similar to the IRS 1098T form. This form enables students to apply for tax relief for qualified fees.
+TTBTSPC|TABLE|Collector Table for tsp1098 process.
+TTBTXRN|TABLE|Tax Report Code for Student Notification. This table enables to maintain students report code with the total amount for a single report code.
+TTBXSMC|TABLE|Collector table for the ttvxsum view.
+TTRDTLC|TABLE|This collector table holds the student report code details with the total amount for a single report code.
+TTRTAXR|TABLE|Rules table for terms and dates.
+TTRTAXT|TABLE|TRA Term Code Rule Table
+TTRTXCD|TABLE|Rule table for Detail code and Category Code.
+TTRTXEX|TABLE|Rule table for Excluded Detail codes.
+TTRTXPR|TABLE|Tax Report Proration Table
+TTTTAXC|TABLE|Global Temporary Table used in calculating reportable amounts for 1098-T
+TTVABDS|TABLE|Aid Year-Based Designator Validation Table.
+TTVAIDY|TABLE|Aid Year Validation Table.
+TTVBILL|TABLE|Bill Code Validation Table
+TTVCCRD|TABLE|Voice Response Credit Card Type Table
+TTVCMNT|TABLE|Comment type codes.
+TTVDCAT|TABLE|Detail Charge/Payment Category Code Validation Table
+TTVDELI|TABLE|Delinquency Code Validation Table.
+TTVDTYP|TABLE|Deposit Type Validation Table
+TTVECAT|TABLE|Entity Category Code Validation Table.
+TTVNEGS|TABLE|Renegotiation Status.
+TTVPAYT|TABLE|Detail Code Payment Type Validation Table
+TTVPTYP|TABLE|Multi-Part Payment Validation Table.
+TTVREPT|TABLE|Tax Report Code Validation Table.
+TTVRHLD|TABLE|Auto Hold/Release Rules Code Validation Table
+TTVSBRC|TABLE|Schedule/Bill Rules Code Validation Table
+TTVSRCE|TABLE|Billing Detail Source Validation Table
+TTVTAXT|TABLE|Tax Code Validation Table
+TTVTBDS|TABLE|Term-Based Designator Validation Table
+TTVTEXT|TABLE|Text codes.
+TTVTPRC|TABLE|Third Party Billing Rules Code Validation Table.
+TURFED2|TABLE|Complement Transaction Input Table.
+TURVERS|TABLE|Accounts Receivable Version Tracking Table.
+TVBACTR|TABLE|Automatic Currency Transfer configuration base table.
+TVBAIPR|TABLE|Accounting Interface by Program Rules
+TVBBHDR|TABLE|Boleto Header Table.
+TVBCOLR|TABLE|LATIN AMERICA ACCOUNT RECEIVABLES SALES DOCUMENT: Collector table to store Pidm / transactions of the document to print.
+TVBSDCT|TABLE|Sales Documents General Control Table.
+TVBSDIV|TABLE|LATIN AMERICA PAYMENT ORDER: Supplemental Data Integration Values Base Table.
+TVBSDOC|TABLE|Sales Documents Header Table.
+TVQ_STUDENT_ACTIVITY_DELI_CODES|VIEW|This view is to retreive the students with activity with specific deliquent codes.
+TVRACLR|TABLE|LATIN AMERICA PAYMENT ORDER: Auto Cancellation Table.
+TVRADAD|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Authorization Discount Automatic Details.
+TVRADAP|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Authorization Discount Automatic Plan.
+TVRADCH|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Audit Discount History.
+TVRAIPA|TABLE|Accounting Interface by Program or Account.
+TVRAUPR|TABLE|LATIN AMERICA PAYMENT ORDER: Automatic payment rules table.
+TVRAUTH|TABLE|Title IV Authorization Maintenance Table.
+TVRBACP|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Bank account for coupon table.
+TVRBDSC|TABLE|Applicable discount rules in the Boleto.
+TVRBDTL|TABLE|Boleto Detail Table
+TVRBRDC|TABLE|Detail codes that will compose the discount in the Boleto.
+TVRCISP|TABLE|Automated Installment Plan collector table.
+TVRCOHG|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Coupon Order Number Historical Generation Table
+TVRCREQ|TABLE|Title IV Requirement to Authorization Collector Table.
+TVRCSRC|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Cashier Rules Configuration.
+TVRDGEN|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Digital Signature of Documents Table.
+TVRDINT|TABLE|Configuration of Interest and fines by detail code Table.
+TVRDSTO|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Table of student types for document generation.
+TVRDTTH|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Document types per student type with e-signature flag.
+TVRDVCT|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Table of student types by institution for document generation.
+TVREIND|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Exemption of Interest Details.
+TVREINH|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Exemption of Interest Header.
+TVRENRD|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Changes History Table of Enrollment Rules by Student, Term Code, Enrollment Rule, Program and Level.
+TVRENRL|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Enrollment Rules by Student, Term Code, Enrollment Rule, Program and Level.
+TVRENRS|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Term Schedule Registration Process Table.
+TVREROL|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Enrollment Roll Table.
+TVRERTM|TABLE|LATIN AMERICA PAYMENT ORDER: List of PIDMs with accounts containing a charge.
+TVREULG|TABLE|Table to store logs of exemptions imported by file.
+TVREXAR|TABLE|Exemption Assignment Rules Table.
+TVREXHC|TABLE|Holiday Exclusion Rules by Campus table.
+TVREXHE|TABLE|Holds all the information about the exclusions of scholarships table.
+TVREXHL|TABLE|Holiday Exclusion Rules Table.
+TVREXRL|TABLE|LATIN AMERICA PAYMENT ORDER: Expiration Rules Table.
+TVRFWTX|TABLE|Forward tax detail transactions table.
+TVRHDGN|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: History of Digital Signature Table.
+TVRHENR|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Changes History Table of Enrollment Rules by Student, Term Code, Enrollment Rule, Program and Level
+TVRISSP|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Installment Plan Table with Study Path.
+TVRMLCB|TABLE|LATIN AMERICA ACCOUNT RECEIVABLES SALES DOCUMENT: Store fine, interest and charges.
+TVRMLTA|TABLE|LATIN AMERICA ACCOUNT RECEIVABLES SALES DOCUMENT: Store fines by belated day.
+TVRPADH|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Partial Discount History Table.
+TVRPCOC|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Setup for payment and coupon online table.
+TVRPFRG|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Details For Payments Registration Table.
+TVRPOFH|TABLE|LATIN AMERICA PAYMENT ORDER: Historical Payment Order.
+TVRPOFI|TABLE|LATIN AMERICA PAYMENT ORDER: Generated payment orders for students.
+TVRPXSL|TABLE|LATIN AMERICA ACCOUNT RECEIVABLES SALES DOCUMENT: Stores the information related to the XSL, using it to generate PDF report.
+TVRRSAC|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Recalculation Student Account Table.
+TVRRSST|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Registration Student Step Table
+TVRSBOL|TABLE|Base Sending Transactions Table.
+TVRSCHR|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Term Schedule Registration Table.
+TVRSDAI|TABLE|LATIN AMERICA PAYMENT ORDER: The Supplemental Data Additional Integration Values for integration with FICA.
+TVRSDCA|TABLE|Categories of Detail Codes for Sales Documents Table.
+TVRSDDC|TABLE|Sales Documents Detail Code Table.
+TVRSDOC|TABLE|LATIN AMERICA ACCOUNT RECEIVABLES SALES DOCUMENT: Stores the document number generated by extending a ticket or invoice.
+TVRSDSQ|TABLE|Configuration of folios for Sales Document Table.
+TVRSIMU|TABLE|Simulation information table.
+TVRTACD|TABLE|Account Detail for the simulation process temporary table.
+TVRTAXD|TABLE|Backward tax detail transactions table.
+TVRTDTS|TABLE|Transaction Dates Definition
+TVRTPDC|TABLE|Taxes Profiles/Details Code Repetition Table.
+TVRTRDP|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Term Relationship Discount Plan Table.
+TVRTRDT|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Term Relationship Discount Terms Table.
+TVRTXPR|TABLE|Taxes Profile Repeating Table.
+TVRVBOL|TABLE|Voucher to Boleto Status configuration table.
+TVVABCT|TABLE|ARBRA Control Code Validation.
+TVVAUTH|TABLE|Title IV Authorization Validation Table.
+TVVBNFT|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Benefit codes definition.
+TVVCTCR|TABLE|Cost Centers Validation Table
+TVVDLOC|TABLE|Table to store the Document Location.
+TVVENRC|TABLE|ADMISSION TO ENROLLMENT STUDENT ACCOUNT: Enrollment Code Rule catalog.
+TVVNEGP|TABLE|Negotiation Plan Validation table
+TVVPFTP|TABLE|Payment type Table
+TVVSDOC|TABLE|Sales Documents Validation Table.
+TVVTSTA|TABLE|Table to store Transaction Status Information.
+TVVTXPR|TABLE|Taxes Profile Validation Table.
+TWVACCS_TEMP|TABLE|(no comments)
+TZRCISP|TABLE|LATIN AMERICA ACCOUNT RECEIVABLES SALES DOCUMENT: Automated Installment Plan collector.
+TZRMLCB|TABLE|LATIN AMERICA ACCOUNT RECEIVABLES SALES DOCUMENT: Store fine, interest and charges for renegotiation.
+TZRSIMU|TABLE|LATIN AMERICA ACCOUNT RECEIVABLES SALES DOCUMENT: Store the session simulation information.

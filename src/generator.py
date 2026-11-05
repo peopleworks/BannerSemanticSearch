@@ -10,18 +10,20 @@ from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader
 
+from src import public_scrub
 from src.relationships import serialize_relationships
 
 
 _REPORT_HEADER_RE = re.compile(r'^--\s*([A-Z_]+):\s*(.+?)\s*$')
 
 
-def parse_reports(reports_dir: Path) -> list:
+def parse_reports(reports_dir: Path, transform=None) -> list:
     """
     Parse report .sql files with metadata in leading -- KEY: VALUE comments.
     Recognized keys: REPORT_ID, TITLE, CATEGORY, TABLES, SEVERITY,
                      DESCRIPTION, WHEN_TO_USE, CAVEATS.
     The SQL body is everything after the header block.
+    transform(filename, text), when given, rewrites each file's text first.
     """
     if not reports_dir.exists():
         return []
@@ -29,6 +31,8 @@ def parse_reports(reports_dir: Path) -> list:
     reports = []
     for sql_file in sorted(reports_dir.glob('*.sql')):
         text = sql_file.read_text(encoding='utf-8', errors='replace')
+        if transform:
+            text = transform(sql_file.name, text)
         meta = {
             'id': '', 'title': '', 'category': 'Uncategorized',
             'tables': [], 'severity': 'INFO',
@@ -143,9 +147,13 @@ def generate_site(
     relationships: dict,
     template_dir: str,
     output_dir: str,
+    internal: bool = False,
 ):
     """
     Generate the static site with embedded data.
+
+    internal=False (the default) builds the PUBLIC site: no measured column traps.
+    Public is the default on purpose, so that forgetting the flag leaks nothing.
     """
     output_path = Path(output_dir)
     output_path.mkdir(parents=True, exist_ok=True)
@@ -169,7 +177,9 @@ def generate_site(
         if not cases_file.exists():
             continue
         loaded = 0
-        for line in cases_file.read_text(encoding='utf-8', errors='replace').splitlines():
+        cases_text = cases_file.read_text(encoding='utf-8', errors='replace')
+        cases_text = public_scrub.cases(cases_filename, cases_text, internal)
+        for line in cases_text.splitlines():
             if line.startswith('CASE_ID') or not line.strip():
                 continue
             parts = line.split('|')
@@ -180,12 +190,41 @@ def generate_site(
                     'title': parts[2].strip(),
                     'tables': [t.strip().upper() for t in parts[3].split(',')],
                     'description': parts[5].strip(),
+                    #  The SQL_HINT was being dropped on the floor. Every "never do X"
+                    #  we ever wrote lives in this field, and the AI never saw one of
+                    #  them. Found by the 2026-07-13 user test.
+                    'hint': parts[6].strip(),
                 })
                 loaded += 1
         print(f"       Loaded {loaded} cases from {cases_filename}")
 
+    #  Column traps: columns that EXIST but are always (or almost always) NULL.
+    #  A join on one matches nothing; a CASE on one collapses to its ELSE branch.
+    #  Schema context cannot express this -- "exists" and "always empty" look
+    #  identical in a column list -- so we carry it as its own fact.
+    #  Built by data/extract_column_facts.py from Oracle optimizer statistics:
+    #  zero table rows read, zero people revealed. Gitignored: a null profile is
+    #  an institutional fingerprint and this repo publishes to a public site.
+    column_traps = {}
+    traps_file = data_dir / 'column_facts.txt'
+    if not internal:
+        print('       PUBLIC build: column traps NOT embedded (measured data stays local)')
+    elif traps_file.exists():
+        for line in traps_file.read_text(encoding='utf-8', errors='replace').splitlines():
+            if line.startswith('TABLE|') or not line.strip():
+                continue
+            p = line.split('|')
+            if len(p) >= 4 and p[3].strip() in ('TRAP', 'HOLLOW'):
+                column_traps.setdefault(p[0].strip().upper(), []).append(
+                    [p[1].strip().upper(), float(p[2]), p[3].strip()])
+        print(f"       Loaded column traps for {len(column_traps)} tables "
+              f"({sum(len(v) for v in column_traps.values())} columns)")
+    elif internal:
+        print("       No data/column_facts.txt -- run data/extract_column_facts.py first")
+
     # Load security reports (one .sql per report under data/reports/)
-    reports = parse_reports(data_dir / 'reports')
+    reports = parse_reports(data_dir / 'reports',
+                            lambda name, text: public_scrub.report(name, text, internal))
     if reports:
         print(f"       Loaded {len(reports)} templated reports")
 
@@ -194,17 +233,23 @@ def generate_site(
         loader=FileSystemLoader(template_dir),
         autoescape=False,
     )
-    template = env.get_template('index.html')
+    #  The template source is public text; the internal build puts the institution's text back.
+    source = (Path(template_dir) / 'index.html').read_text(encoding='utf-8')
+    template = env.from_string(public_scrub.template(source, internal))
 
     html = template.render(
         schema_json=json.dumps(schema_data, separators=(',', ':')),
         index_json=json.dumps(search_index, separators=(',', ':')),
         rels_json=json.dumps(rels_data, separators=(',', ':')),
         business_cases_json=json.dumps(business_cases, separators=(',', ':')),
+        column_traps_json=json.dumps(column_traps, separators=(',', ':')),
         reports_json=json.dumps(reports, separators=(',', ':')),
         build_time=schema_data['stats']['built'],
         stats=schema_data['stats'],
     )
+
+    if not internal:
+        public_scrub.guard(html)
 
     output_file = output_path / 'index.html'
     output_file.write_text(html, encoding='utf-8')

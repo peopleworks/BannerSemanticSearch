@@ -43,7 +43,28 @@ def main():
         default=str(PROJECT_ROOT / 'docs'),
         help='Output directory for generated site'
     )
+    #  docs/ IS the public site (bss.peopleworksservices.com). The column-trap file
+    #  is a null profile of this college's real data: not PII, but an institutional
+    #  fingerprint, and it has no business on a public page. The TECHNIQUE ships in
+    #  data/security_cases.txt; the MEASUREMENTS stay home. Public is the default so
+    #  that forgetting the flag leaks nothing.
+    parser.add_argument(
+        '--internal',
+        action='store_true',
+        help='Embed measured column traps (data/column_facts.txt). Internal builds ONLY '
+             '- never for the published site.'
+    )
     args = parser.parse_args()
+
+    #  The one command that would leak everything: --internal aimed at docs/, which IS
+    #  the published site. Refuse it. There is no legitimate reason to do this, and the
+    #  gitignore cannot save us here because docs/ is tracked on purpose.
+    if args.internal and Path(args.output).resolve() == (PROJECT_ROOT / 'docs').resolve():
+        print('\n  REFUSED: --internal writes measured institutional data (null profiles), and\n'
+              '           docs/ is the PUBLIC site (bss.peopleworksservices.com).\n\n'
+              '           For the internal build:  python build_internal.py\n'
+              '           For the public site:     python build.py\n')
+        raise SystemExit(2)
 
     print('=' * 60)
     print('  Banner Schema Search - Build')
@@ -54,6 +75,10 @@ def main():
     # Step 1: Parse data files
     print(f'\n[1/4] Parsing data files from: {args.data}')
     tables = parse_all(args.data)
+    #  Before indexing, so the search index follows: the public build leaves local objects out,
+    #  the internal build restores the institution's column comments.
+    from src import public_scrub
+    public_scrub.schema(tables, internal=args.internal)
     total_cols = sum(len(t.columns) for t in tables.values())
     print(f'       Found {len(tables)} tables/views with {total_cols:,} columns')
 
@@ -90,6 +115,7 @@ def main():
     # Step 6: Generate site
     template_dir = str(PROJECT_ROOT / 'templates')
     print(f'\n[6/6] Generating site to: {args.output}')
+    print(f'       Build type: {"INTERNAL (embeds measured column traps)" if args.internal else "PUBLIC (no measured data)"}')
     output_file = generate_site(
         tables=tables,
         module_summary=module_summary,
@@ -97,6 +123,7 @@ def main():
         relationships=relationships,
         template_dir=template_dir,
         output_dir=args.output,
+        internal=args.internal,
     )
 
     elapsed = time.time() - start_time

@@ -5,7 +5,7 @@
 -- SEVERITY: HIGH
 -- DESCRIPTION: Every user with effective access to Banner objects that read or maintain SPBPERS-sourced data — SSN, birth date, gender, marital status, citizenship. These are FERPA/PII-critical accesses that should be restricted to HR, Registrar, Financial Aid, Payroll, and certified admins. Anyone else on this list merits a conversation.
 -- WHEN_TO_USE: Annually for FERPA compliance evidence. Also run before/after any Banner upgrade in case new class assignments granted broader access than expected. Share filtered output (by user name) with HR/Registrar to validate that each access is justified by job role.
--- CAVEATS: The object list is the canonical PII surface for Waubonsee — adjust if you have custom forms that touch SPBPERS. Seeing a user with many PII objects isn't automatically a finding — Registrar staff need SPAIDEN+SOAIDEN to do their job. Seeing an IT user with full PII access IS a finding unless they're on the privileged admin roster. Cross-reference with PEBEMPL_JOBS to see if the person's job title matches the access.
+-- CAVEATS: The object list is a typical PII surface: adjust if you have custom forms that touch SPBPERS. Seeing a user with many PII objects isn't automatically a finding — Registrar staff need SPAIDEN+SOAIDEN to do their job. Seeing an IT user with full PII access IS a finding unless they're on the privileged admin roster. Cross-reference with PEBEMPL_JOBS to see if the person's job title matches the access.
 
 SELECT
     gu.guvuacc_user                                      AS username,

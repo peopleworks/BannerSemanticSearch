@@ -2,10 +2,10 @@
 Headless smoke test for the Treasury / Accounts-Receivable collections SQL
 (uses TBRACCD, TBBDETC, SOBPTRM, SPRIDEN, SPBPERS). Confirms:
 
-  1. TBRACCD and TBBDETC — which are NOT in our schema bundle because the
-     BANSECR account doesn't see TAISMGR base tables — are downgraded from
-     ERROR ("Table not found") to WARNING ("matches Banner's 7-character
-     naming convention but isn't in this schema bundle").
+  1. TBRACCD and TBBDETC are recognized as known tables. They were missing
+     from the schema bundle until 2026-11-04 (the original extract could not see
+     TAISMGR); data/extract_schema_gaps.py added them. The 7-character naming
+     heuristic still covers base tables that are not in the bundle.
   2. The Expand button is present on the editor and toggling it adds the
      .expanded class to .sql-editor.
 """
@@ -125,17 +125,17 @@ def main():
         for phrase in bad_phrases:
             assert phrase not in lower, f"Hard error still fires: {phrase!r} found in results"
 
-        # The new warning copy should be present
-        assert "7-character naming convention" in results_text, \
-            "Expected 7-character naming convention warning copy not found"
+        # Every table in this SQL is in the bundle now, so the not-in-bundle
+        # heuristic must not fire for them.
+        assert "7-character naming convention" not in results_text, \
+            "Not-in-bundle warning fired for a table that is in the bundle"
 
-        # SPRIDEN, SPBPERS, SOBPTRM should pass — they ARE in the bundle
-        # (we just check no hard "not found" error fires for them)
-        for known in ['SPRIDEN', 'SPBPERS', 'SOBPTRM']:
+        # All five tables are known (no hard "not found" error for any of them)
+        for known in ['TBRACCD', 'TBBDETC', 'SPRIDEN', 'SPBPERS', 'SOBPTRM']:
             phrase = f"table '{known.lower()}' not found"
             assert phrase not in lower, f"{known} should be recognized as a known table"
 
-        print("[OK] TBRACCD / TBBDETC downgraded to warning (Banner-naming heuristic)")
+        print("[OK] TBRACCD / TBBDETC recognized (schema gap filled)")
         print("[OK] Known tables (SPRIDEN, SPBPERS, SOBPTRM) still recognized")
 
         # Count buckets for visibility

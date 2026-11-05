@@ -25,7 +25,7 @@ SELECT
     gc.guracls_comments             AS notes
 FROM        bansecr.guracls gc
 LEFT JOIN   bansecr.gtvclas tc ON tc.gtvclas_class_code = gc.guracls_class_code
-WHERE       gc.guracls_audit_time >= SYSDATE - 30
+WHERE       gc.guracls_audit_time >= CURRENT_DATE - 30
 ORDER BY    gc.guracls_audit_time DESC;
 
 
@@ -45,5 +45,5 @@ SELECT
     gu.gurauob_role                 AS role,
     gu.gurauob_user_id              AS changed_by
 FROM        bansecr.gurauob gu
-WHERE       gu.gurauob_audit_time >= SYSDATE - 30
+WHERE       gu.gurauob_audit_time >= CURRENT_DATE - 30
 ORDER BY    gu.gurauob_audit_time DESC;

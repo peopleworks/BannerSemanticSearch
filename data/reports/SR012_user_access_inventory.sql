@@ -1,7 +1,7 @@
 -- REPORT_ID: SR012
 -- TITLE: Banner User Access Inventory — Finance Module (with friendly names)
 -- CATEGORY: Inventory
--- TABLES: GUVUACC, GURAOBJ, GUBOBJS (GENERAL), GUBROLE, GOBEACC, SPRIDEN, PEBEMPL
+-- TABLES: GUVUACC, GURAOBJ, GUBOBJS, GUBROLE, GOBEACC, SPRIDEN, PEBEMPL
 -- SEVERITY: INFO
 -- DESCRIPTION: For every Banner user who has been granted access to a Finance-module form, lists the user, the form (with its human-readable description from GUBOBJS), the role (with its human-readable comments from GUBROLE), HOW the access was granted, and whether that role carries write permission. Two-part output: (1) detail row per (user, form, role), (2) summary row per user with a comma-delimited list of all Finance forms they can reach.
 -- WHEN_TO_USE: Business-office access reviews ('who can run our POs?'). Manager requests of the form 'tell me which screens my team can see' — now readable because every form code is paired with its plain-English description. Building Argos datablocks where a Finance supervisor self-filters by form or by role. To switch modules, change guraobj_sysi_code = 'F' to 'S' (Student), 'P' (HR/Payroll), 'A' (Advancement), 'R' (Financial Aid), 'T' (AR), 'G' (General).
@@ -27,7 +27,7 @@ SELECT
         WHEN gu.guvuacc_role LIKE '%\_U' ESCAPE '\' THEN 'Update (write)'
         ELSE 'Other / custom role — review'
     END                                                  AS access_description,
-    NVL(ro.gubrole_mod_access_ind, 'N')                  AS can_write_flag,
+    COALESCE(ro.gubrole_mod_access_ind, 'N')                  AS can_write_flag,
     gu.guvuacc_type                                      AS access_via,
     gu.guvuacc_class                                     AS via_class
 FROM        bansecr.guvuacc gu
@@ -52,12 +52,12 @@ SELECT
     COUNT(DISTINCT gu.guvuacc_object)                    AS finance_form_count,
     COUNT(CASE WHEN gu.guvuacc_role LIKE '%\_M' ESCAPE '\' THEN 1 END) AS maintenance_count,
     COUNT(CASE WHEN gu.guvuacc_role LIKE '%\_Q' ESCAPE '\' THEN 1 END) AS query_count,
-    COUNT(CASE WHEN NVL(ro.gubrole_mod_access_ind,'N')='Y' THEN 1 END) AS write_capable_count,
+    COUNT(CASE WHEN COALESCE(ro.gubrole_mod_access_ind,'N')='Y' THEN 1 END) AS write_capable_count,
     COUNT(CASE WHEN gu.guvuacc_type = 'Class'  THEN 1 END) AS via_class_count,
     COUNT(CASE WHEN gu.guvuacc_type = 'Direct' THEN 1 END) AS via_direct_count,
     LISTAGG(DISTINCT gu.guvuacc_object, ', ' ON OVERFLOW TRUNCATE '...' WITH COUNT)
         WITHIN GROUP (ORDER BY gu.guvuacc_object)        AS finance_forms,
-    LISTAGG(DISTINCT gu.guvuacc_object || ' — ' || NVL(fo.gubobjs_desc,'(no description)'),
+    LISTAGG(DISTINCT gu.guvuacc_object || ' — ' || COALESCE(fo.gubobjs_desc,'(no description)'),
             ' | ' ON OVERFLOW TRUNCATE '...' WITH COUNT)
         WITHIN GROUP (ORDER BY gu.guvuacc_object)        AS finance_forms_with_descriptions,
     MAX(pe.pebempl_term_date)                            AS employee_term_date

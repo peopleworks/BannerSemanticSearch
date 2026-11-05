@@ -8,7 +8,7 @@
 -- CAVEATS: GTVSYSI lives in the GENERAL schema (not BANSECR). Objects with a NULL GURAOBJ_SYSI_CODE are counted as '(unassigned)' — typically custom forms, non-Banner objects, or data from GURUOBJ rows whose object was never registered in GURAOBJ. Some sites use non-standard sysi codes (e.g. 'L' for Location Management) — the report lists whatever codes you actually have, not a hard-coded catalog. Canonical Ellucian codes: F=Finance, S=Student, P=HR/Payroll, A=Advancement, R=Financial Aid, T=Accounts Receivable, G=General, N=Position Control.
 
 SELECT
-    NVL(ao.guraobj_sysi_code, '(unassigned)')             AS module_code,
+    COALESCE(ao.guraobj_sysi_code, '(unassigned)')             AS module_code,
     sy.gtvsysi_desc                                       AS module_name,
     COUNT(DISTINCT ao.guraobj_object)                     AS form_count,
     COUNT(DISTINCT gu.guvuacc_user)                       AS distinct_users,
