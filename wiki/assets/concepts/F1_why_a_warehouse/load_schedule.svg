@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Overnight ETL from Banner to the warehouse</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="340" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="44" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">The ETL pipeline — a scheduled freight train, not a live mirror</text>
+  <text x="40" y="64" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">extract from Banner overnight, transform, load — zero impact on business hours</text>
+  <rect x="40" y="92" width="640" height="36" rx="18" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="40" y="92" width="371.2" height="36" rx="18" fill="#dde2ea" stroke="#dde2ea" stroke-width="0"/>
+  <text x="225.6" y="115" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="600">business hours — Banner serves students</text>
+  <rect x="411.2" y="92" width="268.8" height="36" rx="18" fill="#f9dfe8" stroke="#f9dfe8" stroke-width="0"/>
+  <text x="545.6" y="115" font-size="11" fill="#e64a7a" text-anchor="middle" font-weight="700">ETL window — 2 AM to 5 AM</text>
+  <rect x="40" y="92" width="640" height="36" rx="18" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="630" y="78" font-size="14" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="40" y="172" width="90" height="52" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="2"/>
+  <text x="85.0" y="200.6" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Banner</text>
+  <text x="85.0" y="214.64" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400">OLTP</text>
+  <rect x="146" y="172" width="108" height="52" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="200.0" y="194" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="800">Extract</text>
+  <text x="200.0" y="212" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400">read changed rows</text>
+  <text x="200.0" y="226" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400">from Banner tables</text>
+  <line x1="254" y1="198.0" x2="270" y2="198.0" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="270" y="172" width="108" height="52" rx="12" fill="#e64a7a" stroke="#e64a7a" stroke-width="2.2"/>
+  <text x="324.0" y="194" font-size="13" fill="#fdf6ec" text-anchor="middle" font-weight="800">Transform</text>
+  <text x="324.0" y="212" font-size="10" fill="#fdf6ec" text-anchor="middle" font-weight="400">reshape into</text>
+  <text x="324.0" y="226" font-size="10" fill="#fdf6ec" text-anchor="middle" font-weight="400">dimensional form</text>
+  <line x1="378" y1="198.0" x2="394" y2="198.0" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="394" y="172" width="108" height="52" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="448.0" y="194" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="800">Load</text>
+  <text x="448.0" y="212" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400">write into</text>
+  <text x="448.0" y="226" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400">warehouse tables</text>
+  <line x1="130" y1="198.0" x2="146" y2="198.0" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="518" y="172" width="92" height="52" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="2.2"/>
+  <text x="564.0" y="200.6" font-size="13" fill="#e64a7a" text-anchor="middle" font-weight="800">Warehouse</text>
+  <text x="564.0" y="214.64" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400">OLAP</text>
+  <line x1="502" y1="198.0" x2="518" y2="198.0" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="40" y="260" width="640" height="48" rx="12" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="360.0" y="278" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700">Warehouse data is recent, not real-time.</text>
+  <text x="360.0" y="298" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="400">Yesterday's transactions are there. Today's are not — and that is by design.</text>
+  <line x1="40" y1="315" x2="680" y2="315" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360.0" y="331" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.5">ETL runs on a schedule so the warehouse never competes with live transactions</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 420" width="880" height="420" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Two-step bearer auth flow</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="880" height="420" rx="16" fill="#fdf6ec"/>
+  <rect x="40" y="110" width="210" height="166" rx="16" fill="#dde2ea" stroke="#1e293b" stroke-width="1.6"/>
+  <path d="M82,157 v-16 q0,-25 25,-25 q25,0 25,25 v16" fill="none" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+  <rect x="75" y="151" width="80" height="58" rx="10" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="145" y="152" font-size="18" fill="#1e293b" text-anchor="middle" font-weight="800">API key</text>
+  <text x="145" y="176" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="800">(passport)</text>
+  <text x="114" y="208" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="700">long-lived</text>
+  <text x="114" y="227" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="700">portal-issued</text>
+  <text x="114" y="246" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="700">kept secret</text>
+  <text x="72" y="261" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">ABC123...DEF</text>
+  <rect x="320" y="100" width="200" height="186" rx="18" fill="#f9dfe8" stroke="#e64a7a" stroke-width="2.0"/>
+  <text x="420" y="152" font-size="23" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">POST /auth</text>
+  <text x="420" y="186" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="800">exchange</text>
+  <text x="420" y="211" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="700">no JSON envelope</text>
+  <text x="420" y="234" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="700">raw JWT in body</text>
+  <rect x="590" y="80" width="250" height="226" rx="18" fill="#fbe9c9" stroke="#f59e0b" stroke-width="2.0"/>
+  <rect x="738.0" y="65.0" width="88" height="26" rx="13.0" fill="#fffdf8" stroke="#f59e0b" stroke-width="2.0"/>
+  <text x="782" y="81.57" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="700">~5 min TTL</text>
+  <text x="715" y="146" font-size="22" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">/api/* calls</text>
+  <text x="715" y="182" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="800">many calls reuse</text>
+  <text x="715" y="209" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Bearer ${JWT}</text>
+  <text x="715" y="240" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="700">until the token expires</text>
+  <line x1="258" y1="193" x2="312" y2="193" stroke="#e64a7a" stroke-width="2.8" marker-end="url(#ah-coral)"/>
+  <text x="285" y="176" font-size="11.5" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">API key</text>
+  <line x1="528" y1="193" x2="582" y2="193" stroke="#f59e0b" stroke-width="2.8" marker-end="url(#ah-amber)"/>
+  <text x="558" y="176" font-size="12.5" fill="#8a5208" text-anchor="middle" font-weight="900">JWT</text>
+  <text x="558" y="212" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="400" font-style="italic">(boarding pass)</text>
+  <path d="M750,72 Q594.0,-3.0 438,94" fill="none" stroke="#f59e0b" stroke-width="2.0" stroke-dasharray="6 5" marker-end="url(#ah-amber)"/>
+  <text x="560" y="58" font-size="11.5" fill="#8a5208" text-anchor="middle" font-weight="800">401 on expired -&gt; re-call /auth</text>
+</svg>

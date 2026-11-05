@@ -1,0 +1,7 @@
+# Banner & Argos Feynman Wiki - build requirements.
+#
+# The output is one self-contained HTML file, zero server. The build stays
+# deliberately small: figures.py uses only the standard library; build.py
+# needs just a YAML parser for the article frontmatter.
+
+pyyaml>=6.0

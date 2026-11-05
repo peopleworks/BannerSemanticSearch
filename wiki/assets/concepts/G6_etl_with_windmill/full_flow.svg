@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 900" width="720" height="900" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Full Windmill flow for load_fct_position_budget</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="900" rx="16" fill="#fdf6ec"/>
+  <rect x="28" y="24" width="664" height="112" rx="18" fill="#fffdf8" stroke="#dde2ea" stroke-width="1.8"/>
+  <rect x="36" y="32" width="174" height="92" rx="16" fill="#fdf6ec" stroke="#f9dfe8" stroke-width="1.4"/>
+  <rect x="238" y="43" width="244" height="56" rx="16" fill="#fdf6ec" stroke="#dde2ea" stroke-width="1.3"/>
+  <rect x="510" y="32" width="174" height="92" rx="16" fill="#fdf6ec" stroke="#dde2ea" stroke-width="1.4"/>
+  <rect x="188" y="146" width="500" height="652" rx="18" fill="none" stroke="#dde2ea" stroke-width="2.0"/>
+  <rect x="36" y="360" width="132" height="82" rx="14" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.8"/>
+  <rect x="34" y="826" width="652" height="44" rx="14" fill="#fffdf8" stroke="#dde2ea" stroke-width="1.5"/>
+  <rect x="58" y="45" width="48" height="48" rx="24" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="82" y="73" font-size="9.2" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <text x="123" y="62" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900">schedule</text>
+  <text x="123" y="83" font-size="10.2" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">0 2 2 * *</text>
+  <text x="123" y="105" font-size="7.8" fill="#6b7280" text-anchor="middle" font-weight="700">monthly - campus time zone</text>
+  <text x="123" y="117" font-size="7.8" fill="#6b7280" text-anchor="middle" font-weight="700">catch_up off</text>
+  <text x="360" y="67" font-size="16.2" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">load_fct_position_budget</text>
+  <text x="360" y="88" font-size="9.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">Windmill OpenFlow YAML rendered as execution graph</text>
+  <text x="597" y="49" font-size="9.8" fill="#1e293b" text-anchor="middle" font-weight="900">resources</text>
+  <rect x="522.0" y="59.0" width="150" height="26" rx="13.0" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="597" y="74.754" font-size="8.1" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">banner_oracle_readonly</text>
+  <rect x="517.0" y="88.0" width="160" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="597" y="103.754" font-size="8.1" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">warehouse_postgres_writer</text>
+  <rect x="212" y="160" width="452" height="84" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.9"/>
+  <rect x="212" y="160" width="8" height="84" rx="4" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <rect x="230" y="178" width="28" height="28" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="244" y="197" font-size="14" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">a</text>
+  <text x="274" y="189" font-size="11.6" fill="#1e293b" text-anchor="start" font-weight="900">read_watermarks</text>
+  <text x="274" y="206" font-size="9.6" fill="#6b7280" text-anchor="start" font-weight="650" font-style="italic">loads current watermark state + computes snapshot date</text>
+  <rect x="274.0" y="217.0" width="78" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="313.0" y="232.652" font-size="7.8" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">warehouse_pg</text>
+  <rect x="212" y="274" width="452" height="104" rx="14" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.9"/>
+  <rect x="212" y="274" width="8" height="104" rx="4" fill="#f59e0b" stroke="#f59e0b" stroke-width="0"/>
+  <rect x="230" y="292" width="28" height="28" rx="9" fill="#fdf6ec" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="244" y="311" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">b</text>
+  <text x="274" y="303" font-size="11.6" fill="#1e293b" text-anchor="start" font-weight="900">extract_from_banner</text>
+  <text x="274" y="320" font-size="9.6" fill="#6b7280" text-anchor="start" font-weight="650" font-style="italic">Banner SELECT with watermark filter; writes staging table</text>
+  <rect x="274.0" y="351.0" width="84" height="26" rx="13.0" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="316.0" y="366.652" font-size="7.8" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">banner_oracle</text>
+  <rect x="366.0" y="351.0" width="78" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="405.0" y="366.652" font-size="7.8" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">warehouse_pg</text>
+  <rect x="540" y="328" width="108" height="28" rx="14" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="594" y="340" font-size="7.9" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">retry: 3x</text>
+  <text x="594" y="352" font-size="7.6" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">60s delay</text>
+  <rect x="212" y="402" width="452" height="84" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.9"/>
+  <rect x="212" y="402" width="8" height="84" rx="4" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <rect x="230" y="420" width="28" height="28" rx="9" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="244" y="439" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">c</text>
+  <text x="274" y="431" font-size="11.6" fill="#1e293b" text-anchor="start" font-weight="900">transform_resolve_keys</text>
+  <text x="274" y="448" font-size="9.6" fill="#6b7280" text-anchor="start" font-weight="650" font-style="italic">SCD-aware surrogate-key lookups; writes transformed staging</text>
+  <rect x="274.0" y="459.0" width="70" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="309.0" y="474.652" font-size="7.8" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">in_memory</text>
+  <rect x="352.0" y="459.0" width="58" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="381.0" y="474.652" font-size="7.8" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim keys</text>
+  <rect x="212" y="520" width="452" height="84" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.9"/>
+  <rect x="212" y="520" width="8" height="84" rx="4" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <rect x="230" y="538" width="28" height="28" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="244" y="557" font-size="14" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">d</text>
+  <text x="274" y="549" font-size="11.6" fill="#1e293b" text-anchor="start" font-weight="900">load_fact</text>
+  <text x="274" y="566" font-size="9.6" fill="#6b7280" text-anchor="start" font-weight="650" font-style="italic">UPSERT into fct_position_budget (idempotent)</text>
+  <rect x="274.0" y="577.0" width="78" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="313.0" y="592.652" font-size="7.8" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">warehouse_pg</text>
+  <rect x="360.0" y="577.0" width="50" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="385.0" y="592.652" font-size="7.8" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">upsert</text>
+  <rect x="212" y="674" width="218" height="92" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.9"/>
+  <rect x="212" y="674" width="8" height="92" rx="4" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <rect x="230" y="692" width="28" height="28" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="244" y="711" font-size="14" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">e</text>
+  <text x="274" y="703" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900">advance_watermarks</text>
+  <text x="274" y="720" font-size="8.6" fill="#6b7280" text-anchor="start" font-weight="650" font-style="italic">moves etl_watermark forward</text>
+  <rect x="274.0" y="739.0" width="78" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="313.0" y="754.652" font-size="7.8" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">warehouse_pg</text>
+  <rect x="446" y="674" width="218" height="92" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.9"/>
+  <rect x="446" y="674" width="8" height="92" rx="4" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <rect x="464" y="692" width="28" height="28" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="478" y="711" font-size="14" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">f</text>
+  <text x="508" y="703" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900">notify_completion</text>
+  <text x="508" y="720" font-size="8.6" fill="#6b7280" text-anchor="start" font-weight="650" font-style="italic">posts Slack row count + watermark</text>
+  <rect x="508.0" y="739.0" width="86" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="551.0" y="754.652" font-size="7.8" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">slack_webhook</text>
+  <text x="102" y="389" font-size="10.8" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">failure_module</text>
+  <text x="102" y="411" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="800">on retries exhausted</text>
+  <text x="102" y="426" font-size="8.8" fill="#6b7280" text-anchor="middle" font-weight="750">page on-call via Slack</text>
+  <line x1="648" y1="247" x2="648" y2="268" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <line x1="648" y1="381" x2="648" y2="396" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <line x1="648" y1="489" x2="648" y2="514" stroke="#1e293b" stroke-width="2.2" marker-end="url(#ah-ink)"/>
+  <line x1="438.0" y1="607" x2="438.0" y2="646" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <path d="M438.0,646 Q379.5,643.0 321.0,668" fill="none" stroke="#e64a7a" stroke-width="2.0" marker-end="url(#ah-coral)"/>
+  <path d="M438.0,646 Q496.5,643.0 555.0,668" fill="none" stroke="#e64a7a" stroke-width="2.0" marker-end="url(#ah-coral)"/>
+  <path d="M188,184 Q178.0,319.5 168,399" fill="none" stroke="#f59e0b" stroke-width="1.9" stroke-dasharray="6 5" marker-end="url(#ah-amber)"/>
+  <rect x="271.0" y="250" width="304" height="18" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="0.9"/>
+  <text x="423" y="262.1" font-size="7.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">watermark_nbbposn, watermark_nbrplbd, snapshot_date</text>
+  <rect x="349.0" y="381" width="162" height="18" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="0.9"/>
+  <text x="430" y="393.1" font-size="7.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">staging_table, snapshot_date</text>
+  <rect x="374.0" y="499" width="116" height="18" rx="9" fill="#fdf6ec" stroke="#1e293b" stroke-width="0.9"/>
+  <text x="432" y="511.1" font-size="7.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">transformed_table</text>
+  <rect x="207.0" y="631" width="158" height="18" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="0.9"/>
+  <text x="286" y="643.1" font-size="7.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">max_activity via flow input</text>
+  <rect x="569.0" y="631" width="82" height="18" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="0.9"/>
+  <text x="610" y="643.1" font-size="7.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">rows_loaded</text>
+  <rect x="52" y="848" width="12" height="12" rx="2" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="72" y="858" font-size="9.2" fill="#1e293b" text-anchor="start" font-weight="800">warehouse write</text>
+  <rect x="196" y="848" width="12" height="12" rx="2" fill="#f59e0b" stroke="#f59e0b" stroke-width="0"/>
+  <text x="216" y="858" font-size="9.2" fill="#1e293b" text-anchor="start" font-weight="800">Banner read (external)</text>
+  <rect x="398" y="848" width="12" height="12" rx="2" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="418" y="858" font-size="9.2" fill="#1e293b" text-anchor="start" font-weight="800">in-memory transform</text>
+  <line x1="560" y1="854" x2="596" y2="854" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#ah-amber)"/>
+  <text x="606" y="858" font-size="9.2" fill="#1e293b" text-anchor="start" font-weight="800">failure handler</text>
+</svg>

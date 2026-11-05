@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Soft-delete flags in Banner tables</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="400" rx="16" fill="#fdf6ec"/>
+  <text x="38" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Soft-delete rows stay in the table</text>
+  <text x="38" y="53" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">live rows are coral; rows to exclude are amber and struck out</text>
+  <rect x="24" y="82" width="210" height="270" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="129.0" y="108" font-size="13.5" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">SFRSTCR</text>
+  <text x="129.0" y="126" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">registrations</text>
+  <line x1="38" y1="138" x2="220" y2="138" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="38" y="156" width="182" height="58" rx="10" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="48" y="177" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">crn=12345</text>
+  <text x="48" y="195" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">rsts_code='RE'</text>
+  <text x="210" y="208" font-size="8.8" fill="#1e293b" text-anchor="end" font-weight="800" font-style="italic">registered</text>
+  <rect x="38" y="228" width="182" height="58" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="48" y="249" font-size="10.2" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">crn=12345</text>
+  <text x="48" y="267" font-size="10.2" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">rsts_code='DD'</text>
+  <text x="210" y="280" font-size="8.8" fill="#8a5208" text-anchor="end" font-weight="800" font-style="italic">dropped, no grade</text>
+  <line x1="46" y1="257" x2="212" y2="257" stroke="#8a5208" stroke-width="1.7"/>
+  <rect x="38" y="306" width="182" height="34" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="129.0" y="321" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">AND rsts_code NOT IN</text>
+  <text x="129.0" y="335" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">('DD','DW')</text>
+  <rect x="255" y="82" width="210" height="270" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="360.0" y="108" font-size="13.5" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">SGBSTDN</text>
+  <text x="360.0" y="126" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">student status</text>
+  <line x1="269" y1="138" x2="451" y2="138" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="269" y="156" width="182" height="58" rx="10" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="279" y="177" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">pidm=38201</text>
+  <text x="279" y="195" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">stst_code='AS'</text>
+  <text x="441" y="208" font-size="8.8" fill="#1e293b" text-anchor="end" font-weight="800" font-style="italic">active student</text>
+  <rect x="269" y="228" width="182" height="58" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="279" y="249" font-size="10.2" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">pidm=47828</text>
+  <text x="279" y="267" font-size="10.2" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">stst_code='WD'</text>
+  <text x="441" y="280" font-size="8.8" fill="#8a5208" text-anchor="end" font-weight="800" font-style="italic">withdrawn</text>
+  <line x1="277" y1="257" x2="443" y2="257" stroke="#8a5208" stroke-width="1.7"/>
+  <rect x="269" y="306" width="182" height="34" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="360.0" y="321" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">AND stst_code NOT IN</text>
+  <text x="360.0" y="335" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">('WD','LA')</text>
+  <rect x="486" y="82" width="210" height="270" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="591.0" y="108" font-size="13.5" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GUBALOG</text>
+  <text x="591.0" y="126" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">audit log</text>
+  <line x1="500" y1="138" x2="682" y2="138" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="500" y="156" width="182" height="58" rx="10" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="510" y="177" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">audit_action='I'</text>
+  <text x="510" y="195" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">role added</text>
+  <text x="672" y="208" font-size="8.8" fill="#1e293b" text-anchor="end" font-weight="800" font-style="italic">insert</text>
+  <rect x="500" y="228" width="182" height="58" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="510" y="249" font-size="10.2" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">audit_action='D'</text>
+  <text x="510" y="267" font-size="10.2" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">role removed</text>
+  <text x="672" y="280" font-size="8.8" fill="#8a5208" text-anchor="end" font-weight="800" font-style="italic">delete</text>
+  <line x1="508" y1="257" x2="674" y2="257" stroke="#8a5208" stroke-width="1.7"/>
+  <rect x="500" y="306" width="182" height="34" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="591.0" y="321" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">AND audit_action &lt;&gt; 'D'</text>
+</svg>

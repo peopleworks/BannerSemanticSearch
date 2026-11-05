@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Weighted similarity score anatomy</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="480" rx="16" fill="#fdf6ec"/>
+  <rect x="28" y="24" width="664" height="82" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <rect x="28" y="24" width="156" height="24" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="40" y="40" font-size="8.7" fill="#e64a7a" text-anchor="start" font-weight="900" letter-spacing="0.3">SQL TOKEN JACCARD</text>
+  <text x="192" y="40" font-size="8.5" fill="#6b7280" text-anchor="start" font-weight="800" font-style="italic">40% weight</text>
+  <text x="56" y="66" font-size="8.2" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">set A</text>
+  <text x="328" y="66" font-size="8.2" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">set B</text>
+  <rect x="86.0" y="58.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="113.5" y="73.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">select</text>
+  <rect x="147.0" y="58.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="174.5" y="73.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">from</text>
+  <rect x="208.0" y="58.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="235.5" y="73.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">where</text>
+  <rect x="269.0" y="58.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="296.5" y="73.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">sfrstcr</text>
+  <rect x="86.0" y="83.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="113.5" y="98.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">spriden</text>
+  <rect x="147.0" y="83.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="174.5" y="98.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">pidm</text>
+  <rect x="208.0" y="83.0" width="55" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="235.5" y="98.516" font-size="7.4" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">term</text>
+  <rect x="269.0" y="83.0" width="55" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="296.5" y="98.516" font-size="7.4" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">code</text>
+  <rect x="358.0" y="58.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="385.5" y="73.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">select</text>
+  <rect x="419.0" y="58.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="446.5" y="73.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">from</text>
+  <rect x="480.0" y="58.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="507.5" y="73.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">where</text>
+  <rect x="541.0" y="58.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="568.5" y="73.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">sfrstcr</text>
+  <rect x="358.0" y="83.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="385.5" y="98.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">spriden</text>
+  <rect x="419.0" y="83.0" width="55" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="446.5" y="98.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">pidm</text>
+  <rect x="480.0" y="83.0" width="55" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="507.5" y="98.516" font-size="7.4" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">major</text>
+  <rect x="541.0" y="83.0" width="55" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="568.5" y="98.516" font-size="7.4" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">level</text>
+  <rect x="616" y="52" width="54" height="26" rx="13" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="643" y="69" font-size="9.8" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">x 0.40</text>
+  <text x="643" y="91" font-size="8.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">0.75</text>
+  <rect x="28" y="114" width="664" height="82" rx="12" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="28" y="114" width="156" height="24" rx="12" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.0"/>
+  <text x="40" y="130" font-size="8.7" fill="#f59e0b" text-anchor="start" font-weight="900" letter-spacing="0.3">TABLE JACCARD</text>
+  <text x="192" y="130" font-size="8.5" fill="#6b7280" text-anchor="start" font-weight="800" font-style="italic">30% weight</text>
+  <text x="56" y="156" font-size="8.2" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">set A</text>
+  <text x="328" y="156" font-size="8.2" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">set B</text>
+  <rect x="86.0" y="156.0" width="80" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="126.0" y="171.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">spriden</text>
+  <rect x="172.0" y="156.0" width="80" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="212.0" y="171.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">sgbstdn</text>
+  <rect x="258.0" y="156.0" width="80" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="298.0" y="171.516" font-size="7.4" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">sfrstcr</text>
+  <rect x="358.0" y="156.0" width="80" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="398.0" y="171.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">spriden</text>
+  <rect x="444.0" y="156.0" width="80" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="484.0" y="171.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">sgbstdn</text>
+  <rect x="530.0" y="156.0" width="80" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="570.0" y="171.516" font-size="7.4" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">shrgrde</text>
+  <rect x="616" y="142" width="54" height="26" rx="13" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="643" y="159" font-size="9.8" fill="#f59e0b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">x 0.30</text>
+  <text x="643" y="181" font-size="8.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">0.67</text>
+  <rect x="28" y="204" width="664" height="82" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="28" y="204" width="156" height="24" rx="12" fill="#dde2ea" stroke="#1e293b" stroke-width="1.0"/>
+  <text x="40" y="220" font-size="8.7" fill="#1e293b" text-anchor="start" font-weight="900" letter-spacing="0.3">FIELD JACCARD</text>
+  <text x="192" y="220" font-size="8.5" fill="#6b7280" text-anchor="start" font-weight="800" font-style="italic">20% weight</text>
+  <text x="56" y="246" font-size="8.2" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">set A</text>
+  <text x="328" y="246" font-size="8.2" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">set B</text>
+  <rect x="86.0" y="246.0" width="80" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="126.0" y="261.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">student_id</text>
+  <rect x="172.0" y="246.0" width="80" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="212.0" y="261.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">last_name</text>
+  <rect x="258.0" y="246.0" width="80" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="298.0" y="261.516" font-size="7.4" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">major</text>
+  <rect x="358.0" y="246.0" width="80" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="398.0" y="261.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">student_id</text>
+  <rect x="444.0" y="246.0" width="80" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="484.0" y="261.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">last_name</text>
+  <rect x="530.0" y="246.0" width="80" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="570.0" y="261.516" font-size="7.4" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">crn</text>
+  <rect x="616" y="232" width="54" height="26" rx="13" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="643" y="249" font-size="9.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">x 0.20</text>
+  <text x="643" y="271" font-size="8.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">0.67</text>
+  <rect x="28" y="294" width="664" height="82" rx="12" fill="#fffdf8" stroke="#6b7280" stroke-width="1.6"/>
+  <rect x="28" y="294" width="156" height="24" rx="12" fill="#eef1f5" stroke="#6b7280" stroke-width="1.0"/>
+  <text x="40" y="310" font-size="8.7" fill="#1e293b" text-anchor="start" font-weight="900" letter-spacing="0.3">PARAM JACCARD</text>
+  <text x="192" y="310" font-size="8.5" fill="#6b7280" text-anchor="start" font-weight="800" font-style="italic">10% weight</text>
+  <text x="56" y="336" font-size="8.2" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">set A</text>
+  <text x="328" y="336" font-size="8.2" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">set B</text>
+  <rect x="86.0" y="336.0" width="116" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="144.0" y="351.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">:main_DD_term</text>
+  <rect x="358.0" y="336.0" width="116" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="416.0" y="351.516" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">:main_DD_term</text>
+  <rect x="616" y="322" width="54" height="26" rx="13" fill="#eef1f5" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="643" y="339" font-size="9.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">x 0.10</text>
+  <text x="643" y="361" font-size="8.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">1.00</text>
+  <rect x="38" y="398" width="644" height="56" rx="16" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="360.0" y="419" font-size="10.3" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">weighted sum = 0.40 x sql + 0.30 x tbl + 0.20 x fld + 0.10 x par</text>
+  <text x="360.0" y="439" font-size="10.0" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">= 0.75 x 0.40 + 0.67 x 0.30 + 0.67 x 0.20 + 1.00 x 0.10 = 0.73</text>
+</svg>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" width="720" height="490" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Anatomy of one dim_date row</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="490" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="44" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">One row of dim_date - three calendars side by side</text>
+  <text x="40" y="64" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">example: 2025-08-15 (mid-August, a real production date)</text>
+  <rect x="40" y="150" width="640" height="22" rx="10" fill="#dde2ea" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="360.0" y="166" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" letter-spacing="0.6">CALENDAR</text>
+  <rect x="40.0" y="180" width="155.5" height="62" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="117.75" y="201" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">full_date</text>
+  <text x="117.75" y="224" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">2025-08-15</text>
+  <rect x="201.5" y="180" width="155.5" height="62" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="279.25" y="201" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">day_name</text>
+  <text x="279.25" y="224" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Friday</text>
+  <rect x="363.0" y="180" width="155.5" height="62" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="440.75" y="201" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">month_name</text>
+  <text x="440.75" y="224" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">August</text>
+  <rect x="524.5" y="180" width="155.5" height="62" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="602.25" y="201" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">year</text>
+  <text x="602.25" y="224" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">2025</text>
+  <rect x="40" y="262" width="310" height="22" rx="10" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="195.0" y="278" font-size="11" fill="#e64a7a" text-anchor="middle" font-weight="800" letter-spacing="0.6">ACADEMIC</text>
+  <rect x="40.0" y="292" width="99.33333333333333" height="62" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="89.66666666666666" y="313" font-size="9.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">term_code</text>
+  <text x="89.66666666666666" y="336" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">202580</text>
+  <rect x="145.33333333333331" y="292" width="99.33333333333333" height="62" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="194.99999999999997" y="313" font-size="9.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">term_type</text>
+  <text x="194.99999999999997" y="336" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">FALL</text>
+  <rect x="250.66666666666666" y="292" width="99.33333333333333" height="62" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="300.3333333333333" y="313" font-size="9.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">in_term</text>
+  <text x="300.3333333333333" y="336" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">TRUE</text>
+  <rect x="370" y="262" width="310" height="22" rx="10" fill="#fbe9c9" stroke="#8a5208" stroke-width="1.6"/>
+  <text x="525.0" y="278" font-size="11" fill="#8a5208" text-anchor="middle" font-weight="800" letter-spacing="0.6">FISCAL</text>
+  <rect x="370.0" y="292" width="99.33333333333333" height="62" rx="10" fill="#fffdf8" stroke="#8a5208" stroke-width="1.6"/>
+  <text x="419.6666666666667" y="313" font-size="9.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">fiscal_year</text>
+  <text x="419.6666666666667" y="336" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">2026</text>
+  <rect x="475.3333333333333" y="292" width="99.33333333333333" height="62" rx="10" fill="#fffdf8" stroke="#8a5208" stroke-width="1.6"/>
+  <text x="525.0" y="313" font-size="9.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">period_no</text>
+  <text x="525.0" y="336" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">2</text>
+  <rect x="580.6666666666666" y="292" width="99.33333333333333" height="62" rx="10" fill="#fffdf8" stroke="#8a5208" stroke-width="1.6"/>
+  <text x="630.3333333333333" y="313" font-size="9.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">quarter</text>
+  <text x="630.3333333333333" y="336" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">1</text>
+  <rect x="40" y="90" width="280" height="36" rx="10" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="54" y="113" font-size="12" fill="#fdf6ec" text-anchor="start" font-weight="700">date_key (PK):</text>
+  <text x="160" y="113" font-size="14" fill="#fdf6ec" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">20250815</text>
+  <text x="238" y="113" font-size="10.5" fill="#fdf6ec" text-anchor="start" font-weight="400" font-style="italic">(YYYYMMDD)</text>
+  <line x1="180" y1="126" x2="180" y2="136" stroke="#1e293b" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#ah-ink)"/>
+  <line x1="40" y1="382" x2="680" y2="382" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="404" font-size="11" fill="#6b7280" text-anchor="start" font-weight="800" letter-spacing="0.6">FLAGS:</text>
+  <text x="116" y="404" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">weekend</text>
+  <text x="218" y="404" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">FALSE</text>
+  <text x="250" y="404" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">business_day</text>
+  <text x="352" y="404" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">TRUE</text>
+  <text x="400" y="404" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">holiday</text>
+  <text x="502" y="404" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">FALSE</text>
+  <text x="116" y="434" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">first_month</text>
+  <text x="218" y="434" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">FALSE</text>
+  <text x="286" y="434" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">last_month</text>
+  <text x="388" y="434" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">FALSE</text>
+  <text x="360.0" y="472" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic" letter-spacing="0.4">one row, three calendars, no joins needed</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 508" width="720" height="508" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>How a LEFT JOIN keeps every left-hand row</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="508" rx="16" fill="#fdf6ec"/>
+  <rect x="40" y="44" width="296" height="150" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="2.5"/>
+  <text x="62" y="73" font-size="15" fill="#1e293b" text-anchor="start" font-weight="700">students</text>
+  <text x="62" y="91" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400">left table - kept no matter what</text>
+  <line x1="62" y1="103" x2="314" y2="103" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="62" y="130" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="400">Student 1</text>
+  <text x="62" y="155" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="400">Student 2</text>
+  <text x="62" y="180" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="400">Student 3</text>
+  <rect x="384" y="44" width="296" height="150" rx="14" fill="#fffdf8" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="406" y="73" font-size="15" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">sfrstcr</text>
+  <text x="406" y="91" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400">right table - course registration</text>
+  <line x1="406" y1="103" x2="658" y2="103" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="406" y="130" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="400">Student 1</text>
+  <rect x="574.0" y="113.0" width="92" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="620" y="130.25" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">CRN 10421</text>
+  <text x="406" y="155" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="400">Student 2</text>
+  <rect x="574.0" y="138.0" width="92" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="620" y="155.25" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">CRN 10580</text>
+  <text x="406" y="180" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">Student 3 - no row</text>
+  <path d="M188,194 Q255.0,227.0 322,232" fill="none" stroke="#1e293b" stroke-width="2.2" marker-end="url(#ah-ink)"/>
+  <path d="M532,194 Q465.0,227.0 398,232" fill="none" stroke="#1e293b" stroke-width="2.2" marker-end="url(#ah-ink)"/>
+  <rect x="300" y="230" width="120" height="40" rx="20" fill="#e64a7a" stroke="#e64a7a" stroke-width="2"/>
+  <text x="360" y="255" font-size="13.5" fill="#fdf6ec" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">LEFT JOIN</text>
+  <line x1="360" y1="270" x2="360" y2="300" stroke="#1e293b" stroke-width="2.4" marker-end="url(#ah-ink)"/>
+  <rect x="132" y="304" width="456" height="180" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="2"/>
+  <text x="154" y="334" font-size="14" fill="#1e293b" text-anchor="start" font-weight="700">result of the LEFT JOIN</text>
+  <text x="154" y="352" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400">all three students survive</text>
+  <line x1="154" y1="363" x2="566" y2="363" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="176" y="384" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700" letter-spacing="0.6">STUDENT</text>
+  <text x="458" y="384" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.6">REGISTRATION</text>
+  <text x="176" y="412" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="400">Student 1</text>
+  <rect x="410.0" y="395.0" width="96" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="458" y="412.25" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">CRN 10421</text>
+  <text x="176" y="442" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="400">Student 2</text>
+  <rect x="410.0" y="425.0" width="96" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="458" y="442.25" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">CRN 10580</text>
+  <text x="176" y="472" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="400">Student 3</text>
+  <rect x="410.0" y="455.0" width="96" height="26" rx="13.0" fill="#fdf6ec" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="4 3"/>
+  <text x="458" y="472.25" font-size="12.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">NULL</text>
+</svg>

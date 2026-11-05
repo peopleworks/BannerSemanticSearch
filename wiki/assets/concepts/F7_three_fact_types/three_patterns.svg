@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Three fact table patterns for one applicant</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="360" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="34" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Same applicant - three fact table patterns</text>
+  <text x="40" y="55" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">Maria, applicant 38201, modeled at three different grains</text>
+  <rect x="17" y="80" width="220" height="230" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="127.0" y="105" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="900" letter-spacing="0.4">TRANSACTION</text>
+  <rect x="33" y="132" width="188" height="24" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="127.0" y="148" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">2026-03-15 09:12 inquiry</text>
+  <rect x="33" y="164" width="188" height="24" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="127.0" y="180" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">2026-04-02 14:31 visit</text>
+  <rect x="33" y="196" width="188" height="24" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="127.0" y="212" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">2026-05-18 11:08 submit</text>
+  <rect x="33" y="228" width="188" height="24" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="127.0" y="244" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">2026-06-30 16:05 decision</text>
+  <text x="127.0" y="276" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">one row per event,</text>
+  <text x="127.0" y="293" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">append-only.</text>
+  <rect x="250" y="80" width="220" height="230" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="360.0" y="105" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="900" letter-spacing="0.4">PERIODIC SNAPSHOT</text>
+  <rect x="260" y="130" width="200" height="25" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="264" y="135" width="78" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="303.0" y="147" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">entity=38201</text>
+  <rect x="347" y="135" width="60" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="377.0" y="147" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">month=Jan</text>
+  <rect x="412" y="135" width="44" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="434.0" y="147" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">$58400</text>
+  <rect x="260" y="160" width="200" height="25" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="264" y="165" width="78" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="303.0" y="177" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">entity=38201</text>
+  <rect x="347" y="165" width="60" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="377.0" y="177" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">month=Feb</text>
+  <rect x="412" y="165" width="44" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="434.0" y="177" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">$58400</text>
+  <rect x="260" y="190" width="200" height="25" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="264" y="195" width="78" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="303.0" y="207" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">entity=38201</text>
+  <rect x="347" y="195" width="60" height="15" rx="4" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.9"/>
+  <text x="377.0" y="207" font-size="9.5" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">month=Mar</text>
+  <rect x="412" y="195" width="44" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="434.0" y="207" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">$58400</text>
+  <rect x="260" y="220" width="200" height="25" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="264" y="225" width="78" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="303.0" y="237" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">entity=38201</text>
+  <rect x="347" y="225" width="60" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="377.0" y="237" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">month=Apr</text>
+  <rect x="412" y="225" width="44" height="15" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.9"/>
+  <text x="434.0" y="237" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">$58400</text>
+  <text x="360.0" y="270" font-size="9.7" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">one row per (entity x period),</text>
+  <text x="360.0" y="288" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">taken on schedule.</text>
+  <rect x="483" y="80" width="220" height="230" rx="14" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="593.0" y="105" font-size="12" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.4">ACCUMULATING SNAPSHOT</text>
+  <rect x="497" y="134" width="192" height="92" rx="9" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="593.0" y="153" font-size="10" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">one applicant row</text>
+  <rect x="505" y="165" width="62" height="25" rx="5" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="536.0" y="175" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">inquiry_dt:</text>
+  <text x="536.0" y="184" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Mar 15</text>
+  <rect x="572" y="165" width="48" height="25" rx="5" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="596.0" y="175" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">app_dt:</text>
+  <text x="596.0" y="184" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">May 18</text>
+  <rect x="625" y="165" width="62" height="25" rx="5" fill="#fffdf8" stroke="#6b7280" stroke-width="1.1"/>
+  <text x="656.0" y="175" font-size="7.4" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">decision_dt:</text>
+  <text x="656.0" y="184" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">___</text>
+  <rect x="505" y="196" width="62" height="25" rx="5" fill="#fffdf8" stroke="#6b7280" stroke-width="1.1"/>
+  <text x="536.0" y="206" font-size="7.4" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">enrolled_dt:</text>
+  <text x="536.0" y="215" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">___</text>
+  <rect x="572" y="196" width="48" height="25" rx="5" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="596.0" y="206" font-size="7.4" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">count:</text>
+  <text x="596.0" y="215" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">1</text>
+  <text x="593.0" y="266" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="800" font-style="italic">one row per entity,</text>
+  <text x="593.0" y="283" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-style="italic">REVISITED as milestones happen.</text>
+  <line x1="40" y1="332" x2="680" y2="332" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360.0" y="349" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.5">transaction rows append; snapshots either repeat on schedule or revisit one row</text>
+</svg>

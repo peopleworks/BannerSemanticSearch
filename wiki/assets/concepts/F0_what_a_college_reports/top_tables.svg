@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Top Banner objects by Argos report count</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="470" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="44" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Top Banner objects by Argos report count</text>
+  <text x="40" y="64" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">from argos_catalog.json - 191 DataBlocks scanned</text>
+  <text x="40" y="110.2" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">spriden</text>
+  <rect x="162" y="95" width="470" height="20" rx="10.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="162" y="95" width="470.0" height="20" rx="10.0" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="640.0" y="110.72" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">203</text>
+  <text x="40" y="144.2" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">pwvempl</text>
+  <rect x="162" y="129" width="470" height="20" rx="10.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="162" y="129" width="256.9950738916256" height="20" rx="10.0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="426.9950738916256" y="144.72" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">111</text>
+  <text x="40" y="178.2" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">sfrstcr</text>
+  <rect x="162" y="163" width="470" height="20" rx="10.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="162" y="163" width="171.33004926108373" height="20" rx="10.0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="341.33004926108373" y="178.72" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">74</text>
+  <text x="40" y="212.2" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">ftvorgn</text>
+  <rect x="162" y="197" width="470" height="20" rx="10.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="162" y="197" width="159.75369458128077" height="20" rx="10.0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="329.7536945812808" y="212.72" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">69</text>
+  <text x="40" y="246.2" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">pebempl</text>
+  <rect x="162" y="231" width="470" height="20" rx="10.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="162" y="231" width="155.1231527093596" height="20" rx="10.0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="325.1231527093596" y="246.72" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">67</text>
+  <text x="40" y="280.2" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">nbbposn</text>
+  <rect x="162" y="265" width="470" height="20" rx="10.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="162" y="265" width="127.33990147783251" height="20" rx="10.0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="297.33990147783254" y="280.72" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">55</text>
+  <text x="40" y="314.2" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">spbpers</text>
+  <rect x="162" y="299" width="470" height="20" rx="10.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="162" y="299" width="125.02463054187193" height="20" rx="10.0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="295.02463054187194" y="314.72" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">54</text>
+  <text x="40" y="348.2" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">tbraccd</text>
+  <rect x="162" y="333" width="470" height="20" rx="10.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="162" y="333" width="108.81773399014779" height="20" rx="10.0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="278.81773399014776" y="348.72" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">47</text>
+  <text x="40" y="382.2" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">govsdav</text>
+  <rect x="162" y="367" width="470" height="20" rx="10.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="162" y="367" width="101.87192118226602" height="20" rx="10.0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="271.871921182266" y="382.72" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">44</text>
+  <text x="40" y="416.2" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">spraddr</text>
+  <rect x="162" y="401" width="470" height="20" rx="10.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="162" y="401" width="78.7192118226601" height="20" rx="10.0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="248.7192118226601" y="416.72" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">34</text>
+  <line x1="40" y1="434" x2="680" y2="434" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="40" y="452" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">longer bar = more reports touch this table</text>
+</svg>

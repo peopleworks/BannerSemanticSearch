@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>UNION ALL DataBlock layout anatomy</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="480" rx="16" fill="#fdf6ec"/>
+  <text x="38" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">One DataBlock, three layouts, three reports</text>
+  <text x="38" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">each SELECT branch stamps a layout value before UNION ALL</text>
+  <text x="360.0" y="142" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace" letter-spacing="0.5">UNION ALL</text>
+  <text x="360.0" y="222" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace" letter-spacing="0.5">UNION ALL</text>
+  <rect x="130" y="74" width="460" height="56" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="146" y="96" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">SELECT</text>
+  <rect x="216" y="82" width="96" height="22" rx="7" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.4"/>
+  <text x="264.0" y="97" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">'SUMMARY'</text>
+  <text x="322" y="97" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">AS layout, ...</text>
+  <text x="146" y="117" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">FROM shared_source</text>
+  <rect x="130" y="154" width="460" height="56" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="146" y="176" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">SELECT</text>
+  <rect x="216" y="162" width="96" height="22" rx="7" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="264.0" y="177" font-size="10.5" fill="#f59e0b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">'DETAIL'</text>
+  <text x="322" y="177" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">AS layout, ...</text>
+  <text x="146" y="197" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">FROM shared_source</text>
+  <rect x="130" y="234" width="460" height="56" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="146" y="256" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">SELECT</text>
+  <rect x="216" y="242" width="96" height="22" rx="7" fill="#dde2ea" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="264.0" y="257" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">'EXCEPTION'</text>
+  <text x="322" y="257" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">AS layout, ...</text>
+  <text x="146" y="277" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">FROM shared_source</text>
+  <line x1="360.0" y1="308" x2="360.0" y2="324" stroke="#e64a7a" stroke-width="2.4" marker-end="url(#ah-coral)"/>
+  <rect x="276.0" y="323.0" width="168" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="360.0" y="339.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700">one DataBlock output</text>
+  <rect x="40" y="376" width="200" height="8" rx="4" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <rect x="40" y="376" width="200" height="80" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="140.0" y="408" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="900">Report A</text>
+  <text x="140.0" y="432" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">WHERE layout =</text>
+  <text x="140.0" y="446" font-size="11" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">'SUMMARY'</text>
+  <rect x="260" y="376" width="200" height="8" rx="4" fill="#f59e0b" stroke="#f59e0b" stroke-width="0"/>
+  <rect x="260" y="376" width="200" height="80" rx="10" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="360.0" y="408" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="900">Report B</text>
+  <text x="360.0" y="432" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">WHERE layout =</text>
+  <text x="360.0" y="446" font-size="11" fill="#f59e0b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">'DETAIL'</text>
+  <rect x="480" y="376" width="200" height="8" rx="4" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <rect x="480" y="376" width="200" height="80" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="580.0" y="408" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="900">Report C</text>
+  <text x="580.0" y="432" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">WHERE layout =</text>
+  <text x="580.0" y="446" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">'EXCEPTION'</text>
+  <text x="360.0" y="468" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-style="italic">branch literal color = consumer report border color</text>
+</svg>

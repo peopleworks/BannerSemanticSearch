@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Argos optional filters assembled into a WHERE clause</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="400" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="31" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Three filters - three substitution behaviors</text>
+  <text x="40" y="51" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">filled values are inlined; empty input is short-circuited</text>
+  <rect x="30" y="72" width="212" height="92" rx="13" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.7"/>
+  <text x="44" y="95" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">Term Code</text>
+  <text x="44" y="116" font-size="11.2" fill="#e64a7a" text-anchor="start" font-weight="800">'Fall 2026' selected</text>
+  <text x="44" y="135" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="700">maps to</text>
+  <text x="100" y="135" font-size="9.5" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:main_DD_term_code</text>
+  <text x="44" y="153" font-size="9.5" fill="#e64a7a" text-anchor="start" font-weight="700" font-style="italic">required - user filled</text>
+  <rect x="254" y="72" width="212" height="92" rx="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.7"/>
+  <text x="268" y="95" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">Employee Class</text>
+  <text x="268" y="115" font-size="10.5" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">[x] Faculty (F)</text>
+  <text x="268" y="130" font-size="10.5" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">[x] Part-time (P)</text>
+  <text x="268" y="145" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">[ ] Staff (S)</text>
+  <text x="378" y="130" font-size="9.5" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:main_MC_ecls</text>
+  <text x="378" y="148" font-size="9.5" fill="#e64a7a" text-anchor="start" font-weight="700" font-style="italic">checked 2 of 3</text>
+  <rect x="478" y="72" width="212" height="92" rx="13" fill="#fffdf8" stroke="#6b7280" stroke-width="1.7"/>
+  <text x="492" y="95" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">Hire Date Range</text>
+  <text x="492" y="116" font-size="11.2" fill="#6b7280" text-anchor="start" font-weight="800">(no dates picked)</text>
+  <text x="492" y="135" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="700">maps to</text>
+  <text x="548" y="135" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:main_DR_hire_date</text>
+  <text x="492" y="153" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="700" font-style="italic">empty - user left blank</text>
+  <line x1="136.0" y1="166" x2="136.0" y2="184" stroke="#e64a7a" stroke-width="1.7" marker-end="url(#ah-coral)"/>
+  <line x1="360.0" y1="166" x2="360.0" y2="184" stroke="#e64a7a" stroke-width="1.7" marker-end="url(#ah-coral)"/>
+  <line x1="584.0" y1="166" x2="584.0" y2="184" stroke="#6b7280" stroke-width="1.7" stroke-dasharray="6 5" marker-end="url(#ah-ink)"/>
+  <rect x="40" y="186" width="640" height="88" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="58" y="208" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="900" letter-spacing="0.6">SUBSTITUTION BEHAVIOR</text>
+  <text x="58" y="230" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">r.sfrstcr_term_code = </text>
+  <rect x="203.83999999999997" y="213.0" width="58" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="232.83999999999997" y="229.332" font-size="9.8" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">'202610'</text>
+  <text x="460" y="230" font-size="10.5" fill="#e64a7a" text-anchor="start" font-weight="800" font-style="italic">substituted</text>
+  <text x="58" y="252" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">pe.pebempl_ecls_code IN (</text>
+  <rect x="224.0" y="235.0" width="58" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="253.0" y="251.196" font-size="9.4" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">'F', 'P'</text>
+  <text x="286.0" y="252" font-size="11.2" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">)</text>
+  <text x="460" y="252" font-size="10.5" fill="#e64a7a" text-anchor="start" font-weight="800" font-style="italic">expanded to CSV</text>
+  <text x="58" y="270" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace" font-style="italic">(skipped - empty input)</text>
+  <text x="300" y="270" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700" font-style="italic">template short-circuited the predicate</text>
+  <rect x="50" y="302" width="620" height="74" rx="14" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="68" y="325" font-size="10.5" fill="#e64a7a" text-anchor="start" font-weight="900" letter-spacing="0.6">FINAL WHERE Oracle receives</text>
+  <text x="72" y="349" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">WHERE r.sfrstcr_term_code = </text>
+  <text x="288.0" y="349" font-size="12" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">'202610'</text>
+  <text x="72" y="367" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">  AND pe.pebempl_ecls_code IN </text>
+  <text x="302.4" y="367" font-size="12" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">('F', 'P')</text>
+  <text x="650" y="367" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="800" font-style="italic">no date predicate</text>
+</svg>

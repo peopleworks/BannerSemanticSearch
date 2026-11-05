@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Argos string substitution before Oracle sees SQL</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="280" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="33" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Argos substitution - template plus value becomes SQL</text>
+  <text x="40" y="53" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the colon token is replaced before the statement reaches Oracle</text>
+  <rect x="25" y="86" width="275" height="108" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="162.5" y="111" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="900" letter-spacing="0.6">TEMPLATE</text>
+  <text x="41" y="133" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700">WHERE clause in the DataBlock</text>
+  <text x="39" y="154" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">WHERE r.sfrstcr_term_code = </text>
+  <rect x="188.2" y="141" width="101.19999999999999" height="18" rx="5" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="190.2" y="154" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:main_DD_term_code</text>
+  <rect x="327" y="102" width="115" height="76" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="384.5" y="129" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.5">PARAMETER</text>
+  <text x="384.5" y="146" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">user input</text>
+  <rect x="345.5" y="157.0" width="78" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.4"/>
+  <text x="384.5" y="173.91" font-size="11.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">'202610'</text>
+  <rect x="465" y="86" width="230" height="108" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="580.0" y="111" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="900" letter-spacing="0.6">ORACLE RECEIVES</text>
+  <text x="481" y="133" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700">the concrete SQL text</text>
+  <text x="479" y="154" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">WHERE r.sfrstcr_term_code = </text>
+  <rect x="628.2" y="141" width="47.199999999999996" height="18" rx="5" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="630.2" y="154" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">'202610'</text>
+  <line x1="303" y1="140" x2="321" y2="140" stroke="#e64a7a" stroke-width="2.3" marker-end="url(#ah-coral)"/>
+  <rect x="299.0" y="110.0" width="28" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.4"/>
+  <text x="313" y="127.42" font-size="13" fill="#e64a7a" text-anchor="middle" font-weight="700">+</text>
+  <line x1="446" y1="140" x2="459" y2="140" stroke="#e64a7a" stroke-width="2.3" marker-end="url(#ah-coral)"/>
+  <rect x="440.0" y="110.0" width="28" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.4"/>
+  <text x="454" y="127.42" font-size="13" fill="#e64a7a" text-anchor="middle" font-weight="700">=</text>
+  <rect x="52" y="220" width="616" height="40" rx="12" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="360.0" y="238" font-size="11.5" fill="#8a5208" text-anchor="middle" font-weight="800" font-style="italic">String substitution, not bind variable. Oracle sees '202610',</text>
+  <text x="360.0" y="254" font-size="11.5" fill="#8a5208" text-anchor="middle" font-weight="800" font-style="italic">never sees :main_DD_term_code.</text>
+</svg>

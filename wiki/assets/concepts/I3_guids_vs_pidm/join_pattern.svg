@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 640" width="880" height="640" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Ethos GUID to Banner PIDM join pattern</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="880" height="640" rx="16" fill="#fdf6ec"/>
+  <rect x="150" y="48" width="580" height="126" rx="16" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="174" y="79" font-size="16" fill="#8a5208" text-anchor="start" font-weight="800">Ethos JSON payload</text>
+  <text x="192" y="109" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">{</text>
+  <text x="212" y="132" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">"id": "c2a8e5f3-9d7e-...",</text>
+  <text x="212" y="155" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">"names": [...]</text>
+  <text x="192" y="175" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">}</text>
+  <line x1="440.0" y1="184" x2="440.0" y2="236" stroke="#1e293b" stroke-width="2.3" marker-end="url(#ah-ink)"/>
+  <text x="468.0" y="210" font-size="12" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">filter LDM_NAME='persons'</text>
+  <rect x="150" y="250" width="580" height="126" rx="16" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="174" y="281" font-size="16" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">general.GORGUID</text>
+  <rect x="189.0" y="303.0" width="330" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="2.0"/>
+  <text x="354" y="319.468" font-size="10.2" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GORGUID_GUID = '&lt;the GUID from payload&gt;'</text>
+  <rect x="225.0" y="338.0" width="258" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="2.0"/>
+  <text x="354" y="354.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GORGUID_LDM_NAME = 'persons'</text>
+  <line x1="738" y1="324" x2="815" y2="324" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <text x="820" y="329" font-size="11.5" fill="#e64a7a" text-anchor="end" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">DOMAIN_KEY = '50321'</text>
+  <line x1="440.0" y1="386" x2="440.0" y2="444" stroke="#1e293b" stroke-width="2.3" marker-end="url(#ah-ink)"/>
+  <text x="468.0" y="418" font-size="12" fill="#6b7280" text-anchor="start" font-weight="800">TO_NUMBER cast + CHANGE_IND filter</text>
+  <rect x="150" y="458" width="580" height="144" rx="16" fill="#dde2ea" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="174" y="489" font-size="16" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">saturn.SPRIDEN</text>
+  <text x="192" y="522" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">JOIN spriden s</text>
+  <text x="192" y="546" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">  ON s.spriden_pidm = TO_NUMBER(g.gorguid_domain_key)</text>
+  <text x="192" y="570" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace"> AND s.spriden_change_ind IS NULL</text>
+</svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>One full-detail fct_admissions_pipeline row</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="460" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="34" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">One fct_admissions_pipeline row at full detail</text>
+  <text x="40" y="55" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">one applicant row; milestones start unknown, then the same row is updated</text>
+  <rect x="32" y="80" width="656" height="270" rx="16" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="360.0" y="106" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">fct_admissions_pipeline</text>
+  <line x1="50" y1="122" x2="670" y2="122" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="42" y="138" width="126" height="24" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="105.0" y="154" font-size="8.8" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.5">GRAIN</text>
+  <rect x="176" y="138" width="234" height="24" rx="8" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="293.0" y="154" font-size="8.8" fill="#f59e0b" text-anchor="middle" font-weight="900" letter-spacing="0.5">MILESTONE DATE KEYS</text>
+  <rect x="418" y="138" width="176" height="24" rx="8" fill="#dde2ea" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="506.0" y="154" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="900" letter-spacing="0.5">DIMENSIONS + LAGS</text>
+  <rect x="602" y="138" width="76" height="24" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="640.0" y="149" font-size="7.2" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.5">ARTIFACT</text>
+  <text x="640.0" y="158" font-size="7.2" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.5">COUNTS</text>
+  <rect x="52" y="178" width="106" height="42" rx="7" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="105.0" y="193" font-size="6.8" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">applicant_key</text>
+  <text x="105.0" y="209" font-size="9.0" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">47821</text>
+  <rect x="52" y="232" width="106" height="42" rx="7" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="105.0" y="247" font-size="6.8" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">admit_term_key</text>
+  <text x="105.0" y="263" font-size="9.0" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">20261001</text>
+  <rect x="186" y="178" width="100" height="42" rx="7" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="236.0" y="193" font-size="6.5" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">inquiry_date_key</text>
+  <text x="236.0" y="209" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">20260315</text>
+  <rect x="294" y="178" width="100" height="42" rx="7" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="344.0" y="193" font-size="6.5" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">application_date_key</text>
+  <text x="344.0" y="209" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">20260518</text>
+  <rect x="186" y="232" width="100" height="42" rx="7" fill="#dde2ea" stroke="#6b7280" stroke-width="1.1"/>
+  <text x="236.0" y="247" font-size="6.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">interview_date_key</text>
+  <text x="236.0" y="263" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">-1</text>
+  <rect x="294" y="232" width="100" height="42" rx="7" fill="#dde2ea" stroke="#6b7280" stroke-width="1.1"/>
+  <text x="344.0" y="247" font-size="6.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">decision_date_key</text>
+  <text x="344.0" y="263" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">-1</text>
+  <rect x="186" y="286" width="100" height="42" rx="7" fill="#dde2ea" stroke="#6b7280" stroke-width="1.1"/>
+  <text x="236.0" y="301" font-size="6.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">accepted_date_key</text>
+  <text x="236.0" y="317" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">-1</text>
+  <rect x="294" y="286" width="100" height="42" rx="7" fill="#dde2ea" stroke="#6b7280" stroke-width="1.1"/>
+  <text x="344.0" y="301" font-size="6.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">enrolled_date_key</text>
+  <text x="344.0" y="317" font-size="8.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">-1</text>
+  <rect x="428" y="178" width="156" height="42" rx="7" fill="#dde2ea" stroke="#6b7280" stroke-width="1.1"/>
+  <text x="506.0" y="193" font-size="6.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">admissions_decision_key</text>
+  <text x="506.0" y="209" font-size="8.5" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">-1</text>
+  <rect x="428" y="222" width="156" height="42" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="506.0" y="237" font-size="6.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">inquiry_to_application_lag</text>
+  <text x="506.0" y="253" font-size="8.5" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">64</text>
+  <rect x="428" y="266" width="156" height="42" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="506.0" y="281" font-size="6.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">application_to_decision_lag</text>
+  <text x="506.0" y="297" font-size="8.5" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">NULL</text>
+  <rect x="428" y="310" width="156" height="42" rx="7" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="506.0" y="325" font-size="6.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">decision_to_enrolled_lag</text>
+  <text x="506.0" y="341" font-size="8.5" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">NULL</text>
+  <rect x="609" y="178" width="62" height="42" rx="7" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="640.0" y="193" font-size="5.2" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">application_count</text>
+  <text x="640.0" y="209" font-size="9.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">1</text>
+  <rect x="609" y="232" width="62" height="42" rx="7" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="640.0" y="247" font-size="5.2" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">accepted_count</text>
+  <text x="640.0" y="263" font-size="9.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">0</text>
+  <rect x="609" y="286" width="62" height="42" rx="7" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="640.0" y="301" font-size="5.2" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">enrolled_count</text>
+  <text x="640.0" y="317" font-size="9.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">0</text>
+  <rect x="44" y="374" width="632" height="54" rx="14" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.7"/>
+  <text x="360.0" y="396" font-size="11.2" fill="#e64a7a" text-anchor="middle" font-weight="900">Same row will be UPDATED (not re-inserted) as milestones occur.</text>
+  <text x="360.0" y="414" font-size="10.4" fill="#1e293b" text-anchor="middle" font-weight="800">Most date_keys start at -1: the Unknown / Not Yet Occurred dim_date sentinel.</text>
+</svg>

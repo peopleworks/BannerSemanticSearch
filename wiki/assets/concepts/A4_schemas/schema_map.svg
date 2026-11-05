@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 440" width="720" height="440" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Banner schemas, cross-schema joins, and synonyms</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="440" rx="16" fill="#fdf6ec"/>
+  <text x="36" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Tables live in schemas; joins can cross them</text>
+  <text x="36" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the schema prefix names the owner, not a different kind of table</text>
+  <rect x="36" y="76" width="282" height="128" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="52" y="102" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">SATURN</text>
+  <line x1="52" y1="114" x2="302" y2="114" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="220" y="128" width="82" height="26" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="261.0" y="145" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">SPRIDEN</text>
+  <rect x="52" y="128" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="93.0" y="145" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">SGBSTDN</text>
+  <rect x="52" y="164" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="93.0" y="181" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">SFRSTCR</text>
+  <rect x="144" y="164" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="185.0" y="181" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">SCBCRSE</text>
+  <rect x="402" y="76" width="282" height="128" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="418" y="102" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GENERAL</text>
+  <line x1="418" y1="114" x2="668" y2="114" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="418" y="128" width="82" height="26" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="459.0" y="145" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GOBEACC</text>
+  <rect x="510" y="128" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="551.0" y="145" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GUBALOG</text>
+  <rect x="418" y="164" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="459.0" y="181" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GOREMAL</text>
+  <rect x="36" y="236" width="198" height="96" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="52" y="262" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">PAYROLL</text>
+  <line x1="52" y1="274" x2="218" y2="274" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="52" y="288" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="93.0" y="305" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">PHRHIST</text>
+  <rect x="144" y="288" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="185.0" y="305" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">PEBEMPL</text>
+  <rect x="262" y="236" width="198" height="96" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="278" y="262" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">FIMSMGR</text>
+  <line x1="278" y1="274" x2="444" y2="274" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="278" y="288" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="319.0" y="305" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">FOBAPPD</text>
+  <rect x="370" y="288" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="411.0" y="305" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">FTVORGN</text>
+  <rect x="486" y="236" width="198" height="96" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="502" y="262" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">TAISMGR</text>
+  <line x1="502" y1="274" x2="668" y2="274" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="502" y="288" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="543.0" y="305" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">TBRACCD</text>
+  <rect x="594" y="288" width="82" height="26" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="635.0" y="305" font-size="10.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">TBBDETC</text>
+  <line x1="326" y1="140" x2="394" y2="140" stroke="#e64a7a" stroke-width="2.2" stroke-dasharray="6 5" marker-end="url(#ah-coral)"/>
+  <rect x="320" y="112" width="80" height="21" rx="10" fill="#fdf6ec" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="360" y="127" font-size="9.5" fill="#e64a7a" text-anchor="middle" font-weight="900">JOIN PIDM</text>
+  <rect x="110" y="368" width="500" height="30" rx="15" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="128" y="388" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">PUBLIC SYNONYM gobeacc -&gt; general.gobeacc</text>
+  <text x="360.0" y="420" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">synonyms let you write SELECT * FROM gobeacc without the schema prefix</text>
+</svg>

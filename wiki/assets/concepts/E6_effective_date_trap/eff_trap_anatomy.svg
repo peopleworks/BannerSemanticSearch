@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Effective-date trap: target date changes the row</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="380" rx="16" fill="#fdf6ec"/>
+  <text x="38" y="35" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Same SGBSTDN stack - two target dates - two majors</text>
+  <text x="38" y="55" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the MAX row must be bounded to the report period</text>
+  <text x="34" y="68" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">PIDM 38201</text>
+  <rect x="34" y="84" width="464" height="54" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="2.4"/>
+  <text x="48" y="117" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">PIDM 38201</text>
+  <text x="138" y="117" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">term_eff='202410'</text>
+  <text x="282" y="117" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">major='Health Sciences'</text>
+  <rect x="34" y="148" width="464" height="54" rx="12" fill="#fbe9c9" stroke="#f59e0b" stroke-width="2.4"/>
+  <text x="48" y="181" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">PIDM 38201</text>
+  <text x="138" y="181" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">term_eff='202210'</text>
+  <text x="282" y="181" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">major='Nursing'</text>
+  <rect x="34" y="212" width="464" height="54" rx="12" fill="#dde2ea" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="48" y="245" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">PIDM 38201</text>
+  <text x="138" y="245" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">term_eff='202010'</text>
+  <text x="282" y="245" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">major='Biology'</text>
+  <rect x="526" y="80.0" width="158" height="62" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="605.0" y="102.0" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">target='today'</text>
+  <text x="605.0" y="121.0" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">MAX returns top row</text>
+  <line x1="526" y1="111.0" x2="502" y2="111.0" stroke="#e64a7a" stroke-width="2.4" marker-end="url(#ah-coral)"/>
+  <rect x="526" y="144.0" width="158" height="62" rx="12" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="605.0" y="161.0" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">target='202210'</text>
+  <text x="605.0" y="178.0" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="900">(Fall 2022)</text>
+  <text x="605.0" y="196.0" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">MAX bounded</text>
+  <line x1="526" y1="175.0" x2="502" y2="175.0" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#ah-amber)"/>
+  <rect x="38" y="292" width="644" height="58" rx="12" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="360.0" y="315" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="800">Same student. Same stack. Two query bounds resolve to two different majors.</text>
+  <text x="360.0" y="335" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-style="italic">Choose the bound to match the report's PERIOD, not the run date.</text>
+</svg>

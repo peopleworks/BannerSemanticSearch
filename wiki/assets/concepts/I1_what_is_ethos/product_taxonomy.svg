@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 520" width="880" height="520" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Ethos product taxonomy</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="880" height="520" rx="16" fill="#fdf6ec"/>
+  <text x="60" y="42" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="800" letter-spacing="0.6">External systems</text>
+  <rect x="180" y="24" width="92" height="30" rx="15" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="226" y="44" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="700">CRM</text>
+  <rect x="298" y="24" width="92" height="30" rx="15" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="344" y="44" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="700">Slate</text>
+  <rect x="416" y="24" width="92" height="30" rx="15" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="462" y="44" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="700">Workday</text>
+  <rect x="534" y="24" width="92" height="30" rx="15" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="580" y="44" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="700">Argos</text>
+  <rect x="652" y="24" width="92" height="30" rx="15" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="698" y="44" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="700">partners</text>
+  <rect x="60" y="112" width="246" height="118" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="2.0"/>
+  <text x="183.0" y="146" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="800">Ethos Integration</text>
+  <text x="183.0" y="174" font-size="12.5" fill="#e64a7a" text-anchor="middle" font-weight="800">cargo terminal</text>
+  <text x="183.0" y="196" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="600">iPaaS</text>
+  <rect x="324" y="112" width="246" height="118" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="2.0"/>
+  <text x="447.0" y="146" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="800">Ethos Identity</text>
+  <text x="447.0" y="174" font-size="12.5" fill="#e64a7a" text-anchor="middle" font-weight="800">customs</text>
+  <text x="447.0" y="196" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="600">WSO2 federation</text>
+  <rect x="588" y="112" width="246" height="118" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="2.0"/>
+  <text x="711.0" y="146" font-size="16" fill="#1e293b" text-anchor="middle" font-weight="800">Ethos Data</text>
+  <text x="711.0" y="174" font-size="12.5" fill="#e64a7a" text-anchor="middle" font-weight="800">dashboard</text>
+  <text x="711.0" y="196" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="600">analytics warehouse</text>
+  <line x1="226" y1="62" x2="447.0" y2="108" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ah-ink)"/>
+  <line x1="344" y1="62" x2="183.0" y2="108" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ah-ink)"/>
+  <line x1="462" y1="62" x2="207.0" y2="108" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ah-ink)"/>
+  <line x1="580" y1="62" x2="465.0" y2="108" stroke="#1e293b" stroke-width="1.7" marker-end="url(#ah-ink)"/>
+  <line x1="60" y1="252" x2="820" y2="252" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="7 6"/>
+  <text x="820" y="246" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="400" font-style="italic">contract boundary</text>
+  <rect x="60" y="272" width="760" height="72" rx="14" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="440.0" y="301" font-size="18" fill="#8a5208" text-anchor="middle" font-weight="800">EEDM specification</text>
+  <text x="440.0" y="325" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="400" font-style="italic">Canonical JSON schemas - the data contract</text>
+  <rect x="60" y="382" width="760" height="78" rx="16" fill="#dde2ea" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="440.0" y="416" font-size="22" fill="#1e293b" text-anchor="middle" font-weight="800">Banner</text>
+  <text x="440.0" y="440" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600">Oracle schemas - PIDM - 7-letter tables</text>
+  <line x1="171.0" y1="234" x2="171.0" y2="374" stroke="#e64a7a" stroke-width="2.6" marker-end="url(#ah-coral)"/>
+  <line x1="199.0" y1="374" x2="199.0" y2="234" stroke="#e64a7a" stroke-width="2.6" marker-end="url(#ah-coral)"/>
+  <text x="215.0" y="321" font-size="12" fill="#e64a7a" text-anchor="start" font-weight="800">reads + writes</text>
+</svg>

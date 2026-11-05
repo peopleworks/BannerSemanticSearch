@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Join PIDM-bearing sources through SPRIDEN</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="380" rx="16" fill="#fdf6ec"/>
+  <rect x="42" y="52" width="190" height="84" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="56" y="75" font-size="12.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">SFRSTCR</text>
+  <line x1="54" y1="84" x2="220" y2="84" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="55" y="89" width="164" height="17" rx="5" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="65" y="101" font-size="9.8" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">pidm</text>
+  <text x="65" y="117" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">term_code</text>
+  <text x="65" y="133" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">crn</text>
+  <rect x="42" y="152" width="190" height="84" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="56" y="175" font-size="12.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">PHRHIST</text>
+  <line x1="54" y1="184" x2="220" y2="184" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="55" y="189" width="164" height="17" rx="5" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="65" y="201" font-size="9.8" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">pidm</text>
+  <text x="65" y="217" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">year</text>
+  <text x="65" y="233" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">gross</text>
+  <rect x="42" y="252" width="190" height="84" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="56" y="275" font-size="12.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GOBEACC</text>
+  <line x1="54" y1="284" x2="220" y2="284" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="55" y="289" width="164" height="17" rx="5" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="65" y="301" font-size="9.8" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">pidm</text>
+  <text x="65" y="317" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">userid</text>
+  <text x="65" y="333" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">status</text>
+  <rect x="498" y="62" width="180" height="132" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="512" y="85" font-size="12.2" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">SPRIDEN</text>
+  <line x1="510" y1="94" x2="666" y2="94" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="511" y="99" width="154" height="17" rx="5" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="521" y="111" font-size="9.8" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">pidm</text>
+  <text x="521" y="127" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">id</text>
+  <text x="521" y="143" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">last_name</text>
+  <text x="521" y="159" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">first_name</text>
+  <text x="521" y="175" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">change_ind</text>
+  <text x="521" y="191" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">entity_ind</text>
+  <path d="M236,97 Q364.5,92.0 493,107" fill="none" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <path d="M236,197 Q364.5,160.0 493,107" fill="none" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <path d="M236,297 Q364.5,228.0 493,107" fill="none" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <text x="252" y="58" font-size="7.6" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">ON source_pidm = spriden_pidm</text>
+  <text x="252" y="70" font-size="7.6" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">AND change_ind IS NULL AND entity_ind = 'P'</text>
+  <text x="252" y="202" font-size="7.6" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">ON source_pidm = spriden_pidm</text>
+  <text x="252" y="214" font-size="7.6" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">AND change_ind IS NULL AND entity_ind = 'P'</text>
+  <text x="252" y="298" font-size="7.6" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">ON source_pidm = spriden_pidm</text>
+  <text x="252" y="310" font-size="7.6" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">AND change_ind IS NULL AND entity_ind = 'P'</text>
+  <text x="360.0" y="362" font-size="11.2" fill="#8a5208" text-anchor="middle" font-weight="800" font-style="italic">ON pidm = pidm AND change_ind IS NULL AND entity_ind = 'P' - three conditions, every time.</text>
+</svg>

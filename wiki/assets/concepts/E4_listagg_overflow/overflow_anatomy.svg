@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>LISTAGG overflow anatomy</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="320" rx="16" fill="#fdf6ec"/>
+  <text x="38" y="31" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">LISTAGG roles against the 4000-byte SQL limit</text>
+  <text x="38" y="51" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">roles concatenate left-to-right until the string no longer fits</text>
+  <line x1="54" y1="92" x2="574" y2="92" stroke="#1e293b" stroke-width="2.0"/>
+  <rect x="53.0" y="83" width="2" height="18" rx="1" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="54.0" y="74" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">0</text>
+  <rect x="183.0" y="83" width="2" height="18" rx="1" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="184.0" y="74" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">1000</text>
+  <rect x="313.0" y="83" width="2" height="18" rx="1" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="314.0" y="74" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">2000</text>
+  <rect x="443.0" y="83" width="2" height="18" rx="1" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="444.0" y="74" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">3000</text>
+  <rect x="573.0" y="83" width="2" height="18" rx="1" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="574.0" y="74" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">4000</text>
+  <text x="574" y="120" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="900">VARCHAR2 SQL limit</text>
+  <rect x="54" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="62" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="70" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="78" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="86" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="94" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="102" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="110" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="118" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="126" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="134" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="142" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="150" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="158" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="166" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="174" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="182" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="190" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="198" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="206" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="214" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="222" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="230" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="238" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="246" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="254" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="262" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="270" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="278" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="286" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="294" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="302" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="310" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="318" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="326" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="334" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="342" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="350" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="358" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="366" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="374" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="382" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="390" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="398" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="406" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="414" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="422" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="430" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="438" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="446" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="454" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="462" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="470" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="478" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="486" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="494" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="502" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="510" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="518" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="526" y="128" width="6" height="17" rx="3" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.7"/>
+  <rect x="492" y="153" width="72" height="24" rx="8" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="528" y="169" font-size="10.5" fill="#fdf6ec" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">(15 more)</text>
+  <line x1="528" y1="153" x2="528" y2="147" stroke="#e64a7a" stroke-width="1.5" marker-end="url(#ah-coral)"/>
+  <rect x="584" y="128" width="6" height="17" rx="3" fill="#fbe9c9" stroke="#f59e0b" stroke-width="0.7"/>
+  <rect x="592" y="128" width="6" height="17" rx="3" fill="#fbe9c9" stroke="#f59e0b" stroke-width="0.7"/>
+  <rect x="600" y="128" width="6" height="17" rx="3" fill="#fbe9c9" stroke="#f59e0b" stroke-width="0.7"/>
+  <rect x="608" y="128" width="6" height="17" rx="3" fill="#fbe9c9" stroke="#f59e0b" stroke-width="0.7"/>
+  <rect x="616" y="128" width="6" height="17" rx="3" fill="#fbe9c9" stroke="#f59e0b" stroke-width="0.7"/>
+  <rect x="624" y="128" width="6" height="17" rx="3" fill="#fbe9c9" stroke="#f59e0b" stroke-width="0.7"/>
+  <rect x="632" y="128" width="6" height="17" rx="3" fill="#fbe9c9" stroke="#f59e0b" stroke-width="0.7"/>
+  <rect x="640" y="128" width="6" height="17" rx="3" fill="#fbe9c9" stroke="#f59e0b" stroke-width="0.7"/>
+  <rect x="648" y="128" width="6" height="17" rx="3" fill="#fbe9c9" stroke="#f59e0b" stroke-width="0.7"/>
+  <rect x="656" y="128" width="6" height="17" rx="3" fill="#dde2ea" stroke="#6b7280" stroke-width="0.7"/>
+  <rect x="664" y="128" width="6" height="17" rx="3" fill="#dde2ea" stroke="#6b7280" stroke-width="0.7"/>
+  <rect x="672" y="128" width="6" height="17" rx="3" fill="#dde2ea" stroke="#6b7280" stroke-width="0.7"/>
+  <rect x="680" y="128" width="6" height="17" rx="3" fill="#dde2ea" stroke="#6b7280" stroke-width="0.7"/>
+  <rect x="688" y="128" width="6" height="17" rx="3" fill="#dde2ea" stroke="#6b7280" stroke-width="0.7"/>
+  <rect x="696" y="128" width="6" height="17" rx="3" fill="#dde2ea" stroke="#6b7280" stroke-width="0.7"/>
+  <text x="644" y="170" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="800" font-style="italic">overflow roles</text>
+  <rect x="68" y="244" width="584" height="42" rx="12" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="360.0" y="262" font-size="11.5" fill="#8a5208" text-anchor="middle" font-weight="900" font-style="italic">Without ON OVERFLOW: silent truncation pre-12.2,</text>
+  <text x="360.0" y="280" font-size="11.5" fill="#8a5208" text-anchor="middle" font-weight="900" font-style="italic">ORA-01489 post-12.2.</text>
+</svg>

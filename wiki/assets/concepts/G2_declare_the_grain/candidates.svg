@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="720" height="480" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Five candidate grains for the Position-Budget fact</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="480" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="44" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Five candidate grains - and the one that wins</text>
+  <text x="40" y="64" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">row counts assume 600 active positions, 60 months of history</text>
+  <text x="48" y="112" font-size="11" fill="#6b7280" text-anchor="start" font-weight="700" letter-spacing="0.6">CANDIDATE GRAIN</text>
+  <text x="432.0" y="112" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.6">5-YEAR ROWS</text>
+  <text x="592.0" y="112" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.6">VERDICT</text>
+  <line x1="40" y1="122" x2="680" y2="122" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="134" width="640" height="50" rx="10" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="54" y="164.0" font-size="13" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">position x month</text>
+  <text x="432.0" y="164.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">~36k</text>
+  <rect x="518" y="145.0" width="148" height="28" rx="14" fill="#fffdf8" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="592.0" y="164.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="800" letter-spacing="0.4">rejected</text>
+  <rect x="40" y="192" width="640" height="50" rx="10" fill="#f9dfe8" stroke="#e64a7a" stroke-width="2.2"/>
+  <text x="54" y="222.0" font-size="13.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">position x fund x month</text>
+  <text x="432.0" y="222.0" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">~50k</text>
+  <rect x="518" y="203.0" width="148" height="28" rx="14" fill="#e64a7a" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="592.0" y="222.0" font-size="11.5" fill="#fdf6ec" text-anchor="middle" font-weight="800" letter-spacing="0.4">RECOMMENDED</text>
+  <rect x="40" y="250" width="640" height="50" rx="10" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="54" y="280.0" font-size="13" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">position x pay-period x fund</text>
+  <text x="432.0" y="280.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">~1.3M</text>
+  <rect x="518" y="261.0" width="148" height="28" rx="14" fill="#fffdf8" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="592.0" y="280.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="800" letter-spacing="0.4">later (fact #2)</text>
+  <rect x="40" y="308" width="640" height="50" rx="10" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="54" y="338.0" font-size="13" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">position x day x fund</text>
+  <text x="432.0" y="338.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">~15M</text>
+  <rect x="518" y="319.0" width="148" height="28" rx="14" fill="#fffdf8" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="592.0" y="338.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="800" letter-spacing="0.4">rejected</text>
+  <rect x="40" y="366" width="640" height="50" rx="10" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="54" y="396.0" font-size="13" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">position x employee x fund x month</text>
+  <text x="432.0" y="396.0" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">~75k</text>
+  <rect x="518" y="377.0" width="148" height="28" rx="14" fill="#fffdf8" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="592.0" y="396.0" font-size="11.5" fill="#6b7280" text-anchor="middle" font-weight="800" letter-spacing="0.4">rejected</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Argos parameters as three nested scopes</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="420" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="44" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Argos parameters - three nested scopes</text>
+  <rect x="30" y="68" width="660" height="340" rx="14" fill="#fbe9c9" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="7 5"/>
+  <text x="52" y="100" font-size="12.5" fill="#8a5208" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:dbn_term  -  set by user at runtime</text>
+  <rect x="90" y="118" width="540" height="240" rx="14" fill="#f9dfe8" stroke="#e64a7a" stroke-width="2.2"/>
+  <text x="112" y="150" font-size="12.5" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:lcl_dept  -  per-Report scope</text>
+  <rect x="150" y="168" width="420" height="140" rx="14" fill="#dde2ea" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="172" y="200" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:main_year  -  DataBlock-level, set once</text>
+  <text x="322" y="244" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">WHERE term_code = :dbn_term</text>
+  <text x="322" y="264" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">  AND dept_code = :lcl_dept</text>
+  <text x="322" y="284" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">  AND year      = :main_year</text>
+  <text x="360.0" y="396" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.5">:dbn wraps :lcl wraps :main, matching each parameter lifetime</text>
+</svg>

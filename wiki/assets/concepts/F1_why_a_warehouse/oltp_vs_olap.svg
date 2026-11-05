@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>OLTP vs OLAP comparison</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="500" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="44" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">OLTP vs OLAP — two databases, two optimizations</text>
+  <text x="40" y="64" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">every design choice that helps one hurts the other</text>
+  <rect x="40" y="82" width="294" height="44" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="2.2"/>
+  <text x="187.0" y="109.28" font-size="14.5" fill="#e64a7a" text-anchor="middle" font-weight="800">OLTP — Banner</text>
+  <rect x="386" y="82" width="294" height="44" rx="12" fill="#dde2ea" stroke="#1e293b" stroke-width="2.2"/>
+  <text x="533.0" y="109.28" font-size="14.5" fill="#1e293b" text-anchor="middle" font-weight="800">OLAP — Warehouse</text>
+  <text x="360" y="156" font-size="8.8" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.4">Purpose</text>
+  <rect x="40" y="136" width="294" height="52" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="56" y="156" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Run the college — register,</text>
+  <text x="56" y="172" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">post, charge, print</text>
+  <rect x="386" y="136" width="294" height="52" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="402" y="156" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Understand the college — trend,</text>
+  <text x="402" y="172" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">compare, aggregate, forecast</text>
+  <text x="360" y="214" font-size="8.8" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.4">Workload</text>
+  <rect x="40" y="194" width="294" height="52" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="56" y="214" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Thousands of small writes</text>
+  <text x="56" y="230" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">per second</text>
+  <rect x="386" y="194" width="294" height="52" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="402" y="214" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Dozens of large reads</text>
+  <text x="402" y="230" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">per hour</text>
+  <text x="360" y="272" font-size="8.8" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.4">Normal form</text>
+  <rect x="40" y="252" width="294" height="52" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="56" y="272" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">3NF — no redundancy,</text>
+  <text x="56" y="288" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">write once</text>
+  <rect x="386" y="252" width="294" height="52" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="402" y="272" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Denormalized — redundancy</text>
+  <text x="402" y="288" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">is fine, joins are cheap</text>
+  <text x="360" y="330" font-size="8.8" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.4">Indexes</text>
+  <rect x="40" y="310" width="294" height="52" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="56" y="330" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Narrow, few per table —</text>
+  <text x="56" y="346" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">fast single-row lookup</text>
+  <rect x="386" y="310" width="294" height="52" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="402" y="330" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Wide covering indexes —</text>
+  <text x="402" y="346" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">fast full-scan + GROUP BY</text>
+  <text x="360" y="388" font-size="8.8" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.4">Locks</text>
+  <rect x="40" y="368" width="294" height="52" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="56" y="388" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Row-level, held for</text>
+  <text x="56" y="404" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">milliseconds</text>
+  <rect x="386" y="368" width="294" height="52" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="402" y="388" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">No write locks —</text>
+  <text x="402" y="404" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">the warehouse is read-only</text>
+  <text x="360" y="446" font-size="8.8" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.4">Data age</text>
+  <rect x="40" y="426" width="294" height="52" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="56" y="446" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Real-time — this second</text>
+  <rect x="386" y="426" width="294" height="52" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="402" y="446" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Recent — last night's</text>
+  <text x="402" y="462" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">snapshot</text>
+  <line x1="40" y1="475" x2="680" y2="475" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360.0" y="491" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.5">two databases, two purposes — the warehouse does not replace Banner; it complements it</text>
+</svg>

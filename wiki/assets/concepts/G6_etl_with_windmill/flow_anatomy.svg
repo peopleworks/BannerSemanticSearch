@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 720" width="720" height="720" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Windmill six-step Position-Budget load flow</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="720" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Windmill flow - load_fct_position_budget</text>
+  <text x="40" y="53" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">six scripts; step 4 fans out to watermark advance and notification</text>
+  <line x1="40" y1="72" x2="680" y2="72" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="78" y="88" width="564" height="600" rx="18" fill="none" stroke="#dde2ea" stroke-width="2.0"/>
+  <rect x="182" y="96" width="356" height="28" rx="14" fill="#fffdf8" stroke="#dde2ea" stroke-width="1.4"/>
+  <text x="360" y="115" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">monthly at 02:00 - one ordered Windmill flow</text>
+  <rect x="150" y="138" width="420" height="58" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.7"/>
+  <circle cx="174" cy="158" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="174" y="163" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">1</text>
+  <text x="206" y="162" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">read_watermarks</text>
+  <text x="206" y="180" font-size="9.6" fill="#1e293b" text-anchor="start" font-weight="700">read last successful Banner change points</text>
+  <text x="552" y="180" font-size="8.3" fill="#6b7280" text-anchor="end" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">out: watermarks + snapshot</text>
+  <rect x="150" y="236" width="420" height="58" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.7"/>
+  <circle cx="174" cy="256" r="13" fill="#fffdf8" stroke="#1e293b" stroke-width="2"/>
+  <text x="174" y="261" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="800">2</text>
+  <text x="206" y="260" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">extract_from_banner</text>
+  <text x="206" y="278" font-size="9.6" fill="#1e293b" text-anchor="start" font-weight="700">query NBBPOSN and NBRPLBD deltas</text>
+  <text x="552" y="278" font-size="8.3" fill="#6b7280" text-anchor="end" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">out: staging_table_name</text>
+  <rect x="150" y="334" width="420" height="58" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.7"/>
+  <circle cx="174" cy="354" r="13" fill="#fffdf8" stroke="#1e293b" stroke-width="2"/>
+  <text x="174" y="359" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="800">3</text>
+  <text x="206" y="358" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">transform_resolve_keys</text>
+  <text x="206" y="376" font-size="9.6" fill="#1e293b" text-anchor="start" font-weight="700">join dimensions as of the snapshot</text>
+  <text x="552" y="376" font-size="8.3" fill="#6b7280" text-anchor="end" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">out: transformed_staging</text>
+  <rect x="150" y="432" width="420" height="58" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.7"/>
+  <circle cx="174" cy="452" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="174" y="457" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">4</text>
+  <text x="206" y="456" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">load_fact</text>
+  <text x="206" y="474" font-size="9.6" fill="#1e293b" text-anchor="start" font-weight="700">UPSERT the grain into the fact table</text>
+  <text x="552" y="474" font-size="8.3" fill="#6b7280" text-anchor="end" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">out: rows_loaded</text>
+  <rect x="150" y="530" width="420" height="58" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.7"/>
+  <circle cx="174" cy="550" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="174" y="555" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">5</text>
+  <text x="206" y="554" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">advance_watermarks</text>
+  <text x="206" y="572" font-size="9.6" fill="#1e293b" text-anchor="start" font-weight="700">write new successful high-water marks</text>
+  <text x="552" y="572" font-size="8.3" fill="#6b7280" text-anchor="end" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">out: load_status</text>
+  <rect x="150" y="628" width="420" height="58" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.7"/>
+  <circle cx="174" cy="648" r="13" fill="#fffdf8" stroke="#1e293b" stroke-width="2"/>
+  <text x="174" y="653" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="800">6</text>
+  <text x="206" y="652" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">notify_completion</text>
+  <text x="206" y="670" font-size="9.6" fill="#1e293b" text-anchor="start" font-weight="700">send run summary and row counts</text>
+  <text x="552" y="670" font-size="8.3" fill="#6b7280" text-anchor="end" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">out: no output</text>
+  <line x1="360.0" y1="201" x2="360.0" y2="230" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <rect x="294.35" y="203.0" width="131.3" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.15"/>
+  <text x="360.0" y="218.89" font-size="8.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">watermarks + snapshot</text>
+  <line x1="360.0" y1="299" x2="360.0" y2="328" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <rect x="302.3" y="301.0" width="115.39999999999999" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.15"/>
+  <text x="360.0" y="316.89" font-size="8.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">staging_table_name</text>
+  <line x1="360.0" y1="397" x2="360.0" y2="426" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <rect x="299.65" y="399.0" width="120.7" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.15"/>
+  <text x="360.0" y="414.89" font-size="8.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">transformed_staging</text>
+  <line x1="360.0" y1="495" x2="360.0" y2="524" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <rect x="316.0" y="497.0" width="88" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.15"/>
+  <text x="360.0" y="512.89" font-size="8.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">rows_loaded</text>
+  <line x1="360.0" y1="593" x2="360.0" y2="622" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <rect x="316.0" y="595.0" width="88" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.15"/>
+  <text x="360.0" y="610.89" font-size="8.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">load_status</text>
+  <line x1="40" y1="692" x2="680" y2="692" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360.0" y="710" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.5">steps 5 and 6 both fire after load_fact completes</text>
+</svg>

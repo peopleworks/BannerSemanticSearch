@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 600" width="880" height="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>The same task done two ways</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="880" height="600" rx="16" fill="#fdf6ec"/>
+  <rect x="40" y="48" width="390" height="284" rx="16" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="62" y="82" font-size="17" fill="#e64a7a" text-anchor="start" font-weight="900">Direct SQL</text>
+  <text x="64" y="124" font-size="10.0" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">SELECT s.sfrstcr_pidm, p.spriden_id, r.rprawrd_fund_code</text>
+  <text x="64" y="150" font-size="10.0" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">  FROM sfrstcr s</text>
+  <text x="64" y="176" font-size="10.0" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">  JOIN spriden p ON p.spriden_pidm = s.sfrstcr_pidm</text>
+  <text x="64" y="202" font-size="10.0" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">  JOIN rprawrd r ON r.rprawrd_pidm = s.sfrstcr_pidm</text>
+  <rect x="87.0" y="285.0" width="296" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="2.0"/>
+  <text x="235.0" y="301.468" font-size="10.2" fill="#e64a7a" text-anchor="middle" font-weight="700">~80 ms - 1 query - 6,900-table surface</text>
+  <rect x="450" y="48" width="390" height="284" rx="16" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="472" y="82" font-size="17" fill="#8a5208" text-anchor="start" font-weight="900">Ethos REST equivalent</text>
+  <circle cx="480" cy="118" r="13" fill="#fffdf8" stroke="#f59e0b" stroke-width="2"/>
+  <text x="480" y="123" font-size="15" fill="#f59e0b" text-anchor="middle" font-weight="800">1</text>
+  <text x="505" y="124" font-size="12.0" fill="#1e293b" text-anchor="start" font-weight="800">list /api/section-registrations, paginated</text>
+  <circle cx="480" cy="160" r="13" fill="#fffdf8" stroke="#f59e0b" stroke-width="2"/>
+  <text x="480" y="165" font-size="15" fill="#f59e0b" text-anchor="middle" font-weight="800">2</text>
+  <text x="505" y="166" font-size="12.0" fill="#1e293b" text-anchor="start" font-weight="800">list /api/financial-aid-awards, paginated</text>
+  <circle cx="480" cy="202" r="13" fill="#fffdf8" stroke="#f59e0b" stroke-width="2"/>
+  <text x="480" y="207" font-size="15" fill="#f59e0b" text-anchor="middle" font-weight="800">3</text>
+  <text x="505" y="208" font-size="12.0" fill="#1e293b" text-anchor="start" font-weight="800">intersect by GUID</text>
+  <circle cx="480" cy="244" r="13" fill="#fffdf8" stroke="#f59e0b" stroke-width="2"/>
+  <text x="480" y="249" font-size="15" fill="#f59e0b" text-anchor="middle" font-weight="800">4</text>
+  <text x="505" y="250" font-size="12.0" fill="#1e293b" text-anchor="start" font-weight="800">fetch /api/persons for names</text>
+  <rect x="486.0" y="285.0" width="318" height="26" rx="13.0" fill="#fffdf8" stroke="#f59e0b" stroke-width="2.0"/>
+  <text x="645.0" y="301.23" font-size="9.5" fill="#8a5208" text-anchor="middle" font-weight="700">3 round trips/page - 10-50 rows/sec - client join</text>
+  <rect x="40" y="382" width="800" height="134" rx="16" fill="#dde2ea" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="64" y="418" font-size="17" fill="#1e293b" text-anchor="start" font-weight="900">Real-time CRM sync</text>
+  <text x="64" y="448" font-size="15" fill="#1e293b" text-anchor="start" font-weight="800">Banner change -&gt; Salesforce in 5 minutes</text>
+  <text x="64" y="476" font-size="12.5" fill="#6b7280" text-anchor="start" font-weight="700">Ethos Subscription = the only viable path. Banner SaaS has no polling job to write.</text>
+  <rect x="567.0" y="405.0" width="222" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="2.0"/>
+  <text x="678" y="421.604" font-size="10.6" fill="#8a5208" text-anchor="middle" font-weight="700">no SQL alternative in SaaS</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 712" width="880" height="712" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>What happens when you type a question</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+</defs>
+  <rect width="880" height="712" rx="16" fill="#fdf6ec"/>
+  <text x="440.0" y="32" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.5">WHAT HAPPENS WHEN YOU TYPE A QUESTION</text>
+<g data-card="query-pill">
+  <rect x="330" y="48" width="220" height="44" rx="22" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="440.0" y="75" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">employee hire date</text>
+</g>
+<g data-card="stage-1" xml:space="preserve">
+  <rect x="28" y="112" width="380" height="142" rx="14" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="57" cy="141" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="57" y="146" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">1</text>
+  <text x="84" y="146" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Tokenize + stem</text>
+  <text x="46" y="176" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400">lowercase, split, drop stop words</text>
+  <text x="46" y="228" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">employee  hire  date</text>
+</g>
+<g data-card="stage-2" xml:space="preserve">
+  <rect x="472" y="112" width="380" height="142" rx="14" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="501" cy="141" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="501" y="146" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">2</text>
+  <text x="528" y="146" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Banner synonyms</text>
+  <text x="490" y="176" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400">81 Banner-aware entries, weight 0.4</text>
+  <text x="490" y="228" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">+empl  +emp  +pebempl</text>
+</g>
+<g data-card="stage-3" xml:space="preserve">
+  <rect x="28" y="298" width="380" height="142" rx="14" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="57" cy="327" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="57" y="332" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">3</text>
+  <text x="84" y="332" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">BM25 lookup</text>
+  <text x="46" y="362" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400">every table and every column is</text>
+  <text x="46" y="382" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400">a document (k1 1.5, b 0.75)</text>
+  <text x="46" y="414" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">FIRST_HIRE_DATE scores 13.8</text>
+</g>
+<g data-card="stage-4" xml:space="preserve">
+  <rect x="472" y="298" width="380" height="142" rx="14" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="501" cy="327" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="501" y="332" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">4</text>
+  <text x="528" y="332" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Name boosts</text>
+  <text x="490" y="362" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400">exact table or column name +15,</text>
+  <text x="490" y="382" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400">partial +3 to +4</text>
+  <text x="490" y="414" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">type SPRIDEN: it ranks first</text>
+</g>
+<g data-card="stage-5" xml:space="preserve">
+  <rect x="28" y="484" width="380" height="142" rx="14" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="57" cy="513" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="57" y="518" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">5</text>
+  <text x="84" y="518" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Fuzzy rescue</text>
+  <text x="46" y="548" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400">only for unknown words: trigram</text>
+  <text x="46" y="568" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400">similarity &gt; 0.25, half weight</text>
+  <text x="46" y="600" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">emplyee -&gt; employee</text>
+</g>
+<g data-card="stage-6" xml:space="preserve">
+  <rect x="472" y="484" width="380" height="142" rx="14" fill="#f9dfe8" stroke="#e64a7a" stroke-width="2"/>
+  <circle cx="501" cy="513" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="501" y="518" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">6</text>
+  <text x="528" y="518" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Rank</text>
+  <text x="490" y="548" font-size="13" fill="#1e293b" text-anchor="start" font-weight="400">tables and columns, best first</text>
+  <text x="490" y="600" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">PEBEMPL.PEBEMPL_FIRST_HIRE_DATE</text>
+</g>
+  <line x1="420" y1="183" x2="460" y2="183" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <line x1="420" y1="369" x2="460" y2="369" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <line x1="420" y1="555" x2="460" y2="555" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <path d="M662,260 V276 H218" fill="none" stroke="#e64a7a" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="218" y1="276" x2="218" y2="292" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <path d="M662,446 V462 H218" fill="none" stroke="#e64a7a" stroke-width="2.2" stroke-linejoin="round"/>
+  <line x1="218" y1="462" x2="218" y2="478" stroke="#e64a7a" stroke-width="2.2" marker-end="url(#ah-coral)"/>
+  <line x1="28" y1="662" x2="852" y2="662" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="440.0" y="687" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.5">All of it runs in the browser in milliseconds. No AI is involved unless you turn it on.</text>
+</svg>

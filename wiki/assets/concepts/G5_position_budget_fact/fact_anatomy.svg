@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>One full-detail fct_position_budget row</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="360" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="34" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">One full-detail row of fct_position_budget</text>
+  <text x="40" y="55" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the row is allowed to contain keys, measures, and provenance - nothing else</text>
+  <line x1="40" y1="70" x2="680" y2="70" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="10" y="84" width="251" height="22" rx="10" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="135.5" y="99" font-size="9.5" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.4">GRAIN PRIMARY KEY</text>
+  <rect x="264" y="84" width="154" height="22" rx="10" fill="#dde2ea" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="341.0" y="99" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="900" letter-spacing="0.4">INFORMATIONAL FKs</text>
+  <rect x="421" y="84" width="185" height="22" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="513.5" y="99" font-size="9.5" fill="#8a5208" text-anchor="middle" font-weight="900" letter-spacing="0.4">ADDITIVE MEASURES</text>
+  <rect x="609" y="84" width="100" height="22" rx="10" fill="#fffdf8" stroke="#6b7280" stroke-width="1.5"/>
+  <text x="659.0" y="99" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="900" letter-spacing="0.4">PROVENANCE</text>
+  <rect x="10" y="116" width="86" height="58" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="53.0" y="150" font-size="7.8" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">position_key=1087</text>
+  <rect x="99" y="116" width="73" height="58" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="135.5" y="150" font-size="7.8" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">fund_key=12001</text>
+  <rect x="175" y="116" width="86" height="58" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="218.0" y="150" font-size="7.8" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">date_key=20260930</text>
+  <rect x="264" y="116" width="91" height="58" rx="8" fill="#dde2ea" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="309.5" y="150" font-size="7.8" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">employee_key=38201</text>
+  <rect x="358" y="116" width="60" height="58" rx="8" fill="#dde2ea" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="388.0" y="150" font-size="7.8" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">org_key=410</text>
+  <rect x="421" y="116" width="96" height="58" rx="8" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="469.0" y="150" font-size="7.8" fill="#8a5208" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">budgeted_amt=$8,420</text>
+  <rect x="520" y="116" width="86" height="58" rx="8" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="563.0" y="150" font-size="7.8" fill="#8a5208" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">actual_amt=$8,420</text>
+  <rect x="609" y="116" width="100" height="58" rx="8" fill="#fffdf8" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="659.0" y="150" font-size="7.8" fill="#6b7280" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">source_loaded_at=...</text>
+  <line x1="53.0" y1="177" x2="53.0" y2="193" stroke="#e64a7a" stroke-width="1.4" marker-end="url(#ah-coral)"/>
+  <rect x="2.0" y="197.0" width="102" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="53.0" y="212.924" font-size="8.6" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim_position</text>
+  <line x1="135.5" y1="177" x2="135.5" y2="215" stroke="#e64a7a" stroke-width="1.4" marker-end="url(#ah-coral)"/>
+  <rect x="97.5" y="219.0" width="76" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="135.5" y="234.924" font-size="8.6" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim_fund</text>
+  <line x1="218.0" y1="177" x2="218.0" y2="193" stroke="#e64a7a" stroke-width="1.4" marker-end="url(#ah-coral)"/>
+  <rect x="180.0" y="197.0" width="76" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="218.0" y="212.924" font-size="8.6" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim_date</text>
+  <line x1="309.5" y1="177" x2="309.5" y2="215" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ah-ink)"/>
+  <rect x="257.5" y="219.0" width="104" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="309.5" y="234.924" font-size="8.6" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim_employee</text>
+  <line x1="388.0" y1="177" x2="388.0" y2="193" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ah-ink)"/>
+  <rect x="325.0" y="197.0" width="126" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="388.0" y="212.924" font-size="8.6" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim_organization</text>
+  <rect x="40" y="280" width="640" height="52" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="360.0" y="300" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="800">Composite PK on (position_key, fund_key, date_key) - the database refuses duplicate rows</text>
+  <text x="360.0" y="318" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">at the grain. The grain is enforced, not asked.</text>
+</svg>

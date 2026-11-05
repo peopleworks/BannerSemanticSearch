@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Three calendars overlaid on the same year</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="380" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="44" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Three calendars on the same year - and one date in all of them</text>
+  <text x="40" y="64" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the dimension stores all three contexts on every row</text>
+  <text x="40" y="125.08" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" letter-spacing="0.6">CALENDAR</text>
+  <rect x="128.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="151.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">J</text>
+  <rect x="174.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="197.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">F</text>
+  <rect x="220.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="243.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">M</text>
+  <rect x="266.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="289.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">A</text>
+  <rect x="312.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="335.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">M</text>
+  <rect x="358.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="381.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">J</text>
+  <rect x="404.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="427.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">J</text>
+  <rect x="450.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="473.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">A</text>
+  <rect x="496.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="519.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">S</text>
+  <rect x="542.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="565.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">O</text>
+  <rect x="588.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="611.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">N</text>
+  <rect x="634.0" y="100" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="657.0" y="125.08" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700">D</text>
+  <text x="40" y="173.08" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="800" letter-spacing="0.6">ACADEMIC</text>
+  <rect x="151.0" y="148" width="184.0" height="38" rx="8" fill="#e64a7a" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="243.0" y="173.08" font-size="11.5" fill="#fdf6ec" text-anchor="middle" font-weight="800" letter-spacing="0.5">SPRING</text>
+  <rect x="348.79999999999995" y="148" width="119.60000000000002" height="38" rx="8" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="408.59999999999997" y="173.08" font-size="11.5" fill="#fdf6ec" text-anchor="middle" font-weight="800" letter-spacing="0.5">SUMMER</text>
+  <rect x="482.2" y="148" width="174.79999999999998" height="38" rx="8" fill="#1e293b" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="569.6" y="173.08" font-size="11.5" fill="#fdf6ec" text-anchor="middle" font-weight="800" letter-spacing="0.5">FALL</text>
+  <text x="40" y="221.08" font-size="11" fill="#8a5208" text-anchor="start" font-weight="800" letter-spacing="0.6">FISCAL</text>
+  <rect x="128.0" y="196" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="151.0" y="221.08" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="700">7</text>
+  <rect x="174.0" y="196" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="197.0" y="221.08" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="700">8</text>
+  <rect x="220.0" y="196" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="243.0" y="221.08" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="700">9</text>
+  <rect x="266.0" y="196" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="289.0" y="221.08" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="700">10</text>
+  <rect x="312.0" y="196" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="335.0" y="221.08" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="700">11</text>
+  <rect x="358.0" y="196" width="45.0" height="38" rx="6" fill="#dde2ea" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="381.0" y="221.08" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="700">12</text>
+  <rect x="404.0" y="196" width="45.0" height="38" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="427.0" y="221.08" font-size="11" fill="#8a5208" text-anchor="middle" font-weight="700">1</text>
+  <rect x="450.0" y="196" width="45.0" height="38" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="473.0" y="221.08" font-size="11" fill="#8a5208" text-anchor="middle" font-weight="700">2</text>
+  <rect x="496.0" y="196" width="45.0" height="38" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="519.0" y="221.08" font-size="11" fill="#8a5208" text-anchor="middle" font-weight="700">3</text>
+  <rect x="542.0" y="196" width="45.0" height="38" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="565.0" y="221.08" font-size="11" fill="#8a5208" text-anchor="middle" font-weight="700">4</text>
+  <rect x="588.0" y="196" width="45.0" height="38" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="611.0" y="221.08" font-size="11" fill="#8a5208" text-anchor="middle" font-weight="700">5</text>
+  <rect x="634.0" y="196" width="45.0" height="38" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="657.0" y="221.08" font-size="11" fill="#8a5208" text-anchor="middle" font-weight="700">6</text>
+  <line x1="404.0" y1="94" x2="404.0" y2="240" stroke="#f59e0b" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <text x="408.0" y="90" font-size="10.5" fill="#8a5208" text-anchor="start" font-weight="700" font-style="italic">FY boundary (Jul 1)</text>
+  <text x="151.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Jan</text>
+  <text x="197.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Feb</text>
+  <text x="243.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Mar</text>
+  <text x="289.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Apr</text>
+  <text x="335.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">May</text>
+  <text x="381.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Jun</text>
+  <text x="427.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Jul</text>
+  <text x="473.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Aug</text>
+  <text x="519.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Sep</text>
+  <text x="565.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Oct</text>
+  <text x="611.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Nov</text>
+  <text x="657.0" y="252" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="600">Dec</text>
+  <line x1="473.0" y1="96" x2="473.0" y2="238" stroke="#e64a7a" stroke-width="2.8"/>
+  <circle cx="473.0" cy="88" r="6" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <rect x="440" y="288" width="240" height="56" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="2.0"/>
+  <text x="454" y="310" font-size="12.5" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Aug 15, 2025</text>
+  <text x="454" y="330" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">Calendar Aug + FALL term + FY26 P2</text>
+</svg>

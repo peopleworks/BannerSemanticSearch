@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>A year of Windmill monthly runs</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="320" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="31" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Monthly schedule - success advances the watermark</text>
+  <text x="40" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">twelve scheduled fires, two retry attempts, and one manual backfill</text>
+  <line x1="58" y1="84" x2="662" y2="84" stroke="#cbd5e1" stroke-width="1.8"/>
+  <rect x="57.0" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="58.0" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Jan</text>
+  <text x="58.0" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="111.9090909090909" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="112.9090909090909" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Feb</text>
+  <text x="112.9090909090909" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="166.8181818181818" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="167.8181818181818" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Mar</text>
+  <text x="167.8181818181818" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="221.72727272727272" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="222.72727272727272" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Apr</text>
+  <text x="222.72727272727272" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="276.6363636363636" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="277.6363636363636" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">May</text>
+  <text x="277.6363636363636" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="331.5454545454545" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="332.5454545454545" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Jun</text>
+  <text x="332.5454545454545" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="386.45454545454544" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="387.45454545454544" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Jul</text>
+  <text x="387.45454545454544" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="441.3636363636364" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="442.3636363636364" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Aug</text>
+  <text x="442.3636363636364" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="496.27272727272725" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="497.27272727272725" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Sep</text>
+  <text x="497.27272727272725" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="551.1818181818181" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="552.1818181818181" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Oct</text>
+  <text x="552.1818181818181" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="606.090909090909" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="607.090909090909" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Nov</text>
+  <text x="607.090909090909" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="661.0" y="77" width="2" height="14" rx="1" fill="#cbd5e1" stroke="#cbd5e1" stroke-width="0"/>
+  <text x="662.0" y="66" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Dec</text>
+  <text x="662.0" y="105" font-size="7.6" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">02:00</text>
+  <rect x="55.0" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="58.0" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="109.9090909090909" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="112.9090909090909" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="164.8181818181818" y="122" width="6" height="34" rx="3" fill="#f59e0b" stroke="#f59e0b" stroke-width="0"/>
+  <text x="167.8181818181818" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">x</text>
+  <rect x="219.72727272727272" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="222.72727272727272" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="274.6363636363636" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="277.6363636363636" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="329.5454545454545" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="332.5454545454545" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="384.45454545454544" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="387.45454545454544" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="439.3636363636364" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="442.3636363636364" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="494.27272727272725" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="497.27272727272725" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="549.1818181818181" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="552.1818181818181" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="604.090909090909" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="607.090909090909" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="659.0" y="122" width="6" height="34" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="662.0" y="143" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="179.0181818181818" y="126" width="5.6" height="30" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="181.8181818181818" y="143" font-size="10.5" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <rect x="192.0181818181818" y="126" width="5.6" height="30" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="194.8181818181818" y="143" font-size="10.5" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <text x="205.8181818181818" y="160" font-size="9.4" fill="#8a5208" text-anchor="start" font-weight="800">retry after</text>
+  <text x="205.8181818181818" y="174" font-size="9.4" fill="#8a5208" text-anchor="start" font-weight="800">transient failure</text>
+  <rect x="461.3636363636364" y="132" width="6" height="30" rx="3" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="464.3636363636364" y="147" font-size="11" fill="#fdf6ec" text-anchor="middle" font-weight="900">✓</text>
+  <text x="484.3636363636364" y="182" font-size="9.2" fill="#e64a7a" text-anchor="start" font-weight="800">manual run - backfill for</text>
+  <text x="484.3636363636364" y="196" font-size="9.2" fill="#e64a7a" text-anchor="start" font-weight="800">late-arriving NBBPOSN changes</text>
+  <text x="40" y="212" font-size="10.8" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">watermark track</text>
+  <line x1="58" y1="244" x2="662" y2="244" stroke="#cbd5e1" stroke-width="3.0"/>
+  <line x1="58.0" y1="232" x2="112.9090909090909" y2="232" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="111.4090909090909" y="226" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="112.9090909090909" y1="226" x2="167.8181818181818" y2="226" stroke="#e64a7a" stroke-width="3.0"/>
+  <line x1="167.8181818181818" y1="226" x2="194.8181818181818" y2="226" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="193.3181818181818" y="220" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="194.8181818181818" y1="220" x2="222.72727272727272" y2="220" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="221.22727272727272" y="214" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="222.72727272727272" y1="214" x2="277.6363636363636" y2="214" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="276.1363636363636" y="208" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="277.6363636363636" y1="208" x2="332.5454545454545" y2="208" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="331.0454545454545" y="202" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="332.5454545454545" y1="202" x2="387.45454545454544" y2="202" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="385.95454545454544" y="196" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="387.45454545454544" y1="196" x2="442.3636363636364" y2="196" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="440.8636363636364" y="190" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="442.3636363636364" y1="190" x2="464.3636363636364" y2="190" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="462.8636363636364" y="184" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="464.3636363636364" y1="184" x2="497.27272727272725" y2="184" stroke="#e64a7a" stroke-width="3.0"/>
+  <line x1="497.27272727272725" y1="184" x2="552.1818181818181" y2="184" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="550.6818181818181" y="178" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="552.1818181818181" y1="178" x2="607.090909090909" y2="178" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="605.590909090909" y="172" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="607.090909090909" y1="172" x2="662.0" y2="172" stroke="#e64a7a" stroke-width="3.0"/>
+  <rect x="660.5" y="166" width="3" height="6" rx="1.5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <line x1="662.0" y1="166" x2="662.0" y2="166" stroke="#e64a7a" stroke-width="3.0"/>
+  <path d="M167.8181818181818,158 Q172.8,212.0 177.8181818181818,226" fill="none" stroke="#f59e0b" stroke-width="1.7" marker-end="url(#ah-amber)"/>
+  <text x="209.8181818181818" y="214" font-size="9.4" fill="#8a5208" text-anchor="start" font-weight="800">no advance</text>
+  <line x1="40" y1="295" x2="680" y2="295" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="360.0" y="311" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.5">failed attempts do not move state; successful retries and manual runs do</text>
+</svg>

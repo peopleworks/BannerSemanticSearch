@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" width="900" height="260" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Argos reports by functional domain</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="900" height="260" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="46" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Argos reports by functional domain</text>
+  <text x="40" y="66" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">670 DataBlocks, classified by their dominant table prefix</text>
+  <rect x="40" y="92" width="820" height="40" rx="20.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="40" y="92" width="350.02985074626866" height="40" rx="0" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="215.01492537313433" y="116.8" font-size="13.5" fill="#ffffff" text-anchor="middle" font-weight="800">43%</text>
+  <rect x="390.02985074626866" y="92" width="178.6865671641791" height="40" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="479.3731343283582" y="116.8" font-size="13.5" fill="#ffffff" text-anchor="middle" font-weight="800">22%</text>
+  <rect x="568.7164179104477" y="92" width="151.76119402985074" height="40" rx="0" fill="#6b7280" stroke="#6b7280" stroke-width="0"/>
+  <text x="644.5970149253731" y="116.8" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="800">19%</text>
+  <rect x="720.4776119402984" y="92" width="85.67164179104478" height="40" rx="0" fill="#f59e0b" stroke="#f59e0b" stroke-width="0"/>
+  <text x="763.3134328358208" y="116.8" font-size="13.5" fill="#ffffff" text-anchor="middle" font-weight="800">10%</text>
+  <rect x="806.1492537313432" y="92" width="53.850746268656714" height="40" rx="0" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <rect x="40" y="92" width="820" height="40" rx="20.0" fill="none" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="40" y="154" width="16" height="16" rx="4" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="64" y="167" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700">Person / Other</text>
+  <text x="64" y="186" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400">286 reports</text>
+  <rect x="320" y="154" width="16" height="16" rx="4" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="344" y="167" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700">HR / Payroll</text>
+  <text x="344" y="186" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400">146 reports</text>
+  <rect x="600" y="154" width="16" height="16" rx="4" fill="#6b7280" stroke="#6b7280" stroke-width="0"/>
+  <text x="624" y="167" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700">Student Records</text>
+  <text x="624" y="186" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400">124 reports</text>
+  <rect x="40" y="204" width="16" height="16" rx="4" fill="#f59e0b" stroke="#f59e0b" stroke-width="0"/>
+  <text x="64" y="217" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700">Finance / GL</text>
+  <text x="64" y="236" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400">70 reports</text>
+  <rect x="320" y="204" width="16" height="16" rx="4" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="344" y="217" font-size="13" fill="#1e293b" text-anchor="start" font-weight="700">Position &amp; Budget</text>
+  <text x="344" y="236" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400">44 reports</text>
+</svg>

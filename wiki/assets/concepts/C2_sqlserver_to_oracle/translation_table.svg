@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>SQL Server to Oracle translation table</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="460" rx="16" fill="#fdf6ec"/>
+  <rect x="24" y="34" width="672" height="352" rx="12" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="24" y="34" width="150" height="32" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="99.0" y="55" font-size="11.8" fill="#fffdf8" text-anchor="middle" font-weight="900">Category</text>
+  <rect x="174" y="34" width="246" height="32" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="297.0" y="55" font-size="11.8" fill="#fffdf8" text-anchor="middle" font-weight="900">SQL Server</text>
+  <rect x="420" y="34" width="276" height="32" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="558.0" y="55" font-size="11.8" fill="#fffdf8" text-anchor="middle" font-weight="900">Oracle</text>
+  <rect x="24" y="66" width="150" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="36" y="86" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">current date/time</text>
+  <rect x="174" y="66" width="246" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="186" y="86" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">GETDATE()</text>
+  <rect x="420" y="66" width="276" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="432" y="86" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">SYSDATE</text>
+  <rect x="24" y="98" width="150" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="36" y="118" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">add months</text>
+  <rect x="174" y="98" width="246" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="186" y="118" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">DATEADD(month, n, d)</text>
+  <rect x="420" y="98" width="276" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="432" y="118" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">ADD_MONTHS(d, n)</text>
+  <rect x="24" y="130" width="150" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="36" y="150" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">year part</text>
+  <rect x="174" y="130" width="246" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="186" y="150" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">DATEPART(year, d)</text>
+  <rect x="420" y="130" width="276" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="432" y="150" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">EXTRACT(YEAR FROM d)</text>
+  <rect x="24" y="162" width="150" height="32" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="36" y="182" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">null replacement</text>
+  <rect x="174" y="162" width="246" height="32" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="186" y="182" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">ISNULL(a, b)</text>
+  <rect x="420" y="162" width="276" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="432" y="182" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">NVL(a, b)</text>
+  <rect x="24" y="194" width="150" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="36" y="214" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">concat</text>
+  <rect x="174" y="194" width="246" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="186" y="214" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">a + b</text>
+  <rect x="420" y="194" width="276" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="432" y="214" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">a || b</text>
+  <rect x="24" y="226" width="150" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="36" y="246" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">length</text>
+  <rect x="174" y="226" width="246" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="186" y="246" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">LEN(s)</text>
+  <rect x="420" y="226" width="276" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="432" y="246" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">LENGTH(s)</text>
+  <rect x="24" y="258" width="150" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="36" y="278" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">find substring</text>
+  <rect x="174" y="258" width="246" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="186" y="278" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">CHARINDEX(needle, hay)</text>
+  <rect x="420" y="258" width="276" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="432" y="278" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">INSTR(hay, needle)</text>
+  <rect x="24" y="290" width="150" height="32" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="36" y="310" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">top N rows</text>
+  <rect x="174" y="290" width="246" height="32" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="186" y="310" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">SELECT TOP 10 *</text>
+  <rect x="420" y="290" width="276" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="432" y="310" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">WHERE ROWNUM &lt;= 10</text>
+  <rect x="24" y="322" width="150" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="36" y="342" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">cast to string</text>
+  <rect x="174" y="322" width="246" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="186" y="342" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">CONVERT(varchar, d, 23)</text>
+  <rect x="420" y="322" width="276" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="432" y="342" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">TO_CHAR(d, 'YYYY-MM-DD')</text>
+  <rect x="24" y="354" width="150" height="32" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="36" y="374" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">quoted name</text>
+  <rect x="174" y="354" width="246" height="32" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="186" y="374" font-size="9.0" fill="#1e293b" text-anchor="start" font-weight="760" font-family="Consolas, Menlo, Monaco, monospace">[Square Brackets]</text>
+  <rect x="420" y="354" width="276" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="432" y="374" font-size="9.0" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">"Double Quotes"</text>
+  <rect x="42" y="424" width="636" height="26" rx="9" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="360.0" y="442" font-size="10.2" fill="#8a5208" text-anchor="middle" font-weight="850" font-style="italic">Most are mechanical - see C3 for semantic-difference gotchas.</text>
+</svg>

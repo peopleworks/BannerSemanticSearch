@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Safe consolidation migration phases</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="420" rx="16" fill="#fdf6ec"/>
+  <text x="360.0" y="34" font-size="13.5" fill="#1e293b" text-anchor="middle" font-weight="900">Every phase has a rollback path. No big-bang cutovers.</text>
+  <rect x="32" y="72" width="124" height="226" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <rect x="32" y="72" width="124" height="28" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0"/>
+  <text x="94.0" y="91" font-size="8.7" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.3">1 INVENTORY</text>
+  <rect x="168" y="72" width="124" height="226" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <rect x="168" y="72" width="124" height="28" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0"/>
+  <text x="230.0" y="91" font-size="8.7" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.3">2 SHADOW BUILD</text>
+  <rect x="304" y="72" width="124" height="226" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <rect x="304" y="72" width="124" height="28" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0"/>
+  <text x="366.0" y="91" font-size="8.7" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.3">3 VERIFY</text>
+  <rect x="440" y="72" width="124" height="226" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <rect x="440" y="72" width="124" height="28" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0"/>
+  <text x="502.0" y="91" font-size="8.7" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.3">4 CUTOVER</text>
+  <rect x="576" y="72" width="124" height="226" rx="12" fill="#fffdf8" stroke="#6b7280" stroke-width="1.6"/>
+  <rect x="576" y="72" width="124" height="28" rx="12" fill="#eef1f5" stroke="#6b7280" stroke-width="0"/>
+  <text x="638.0" y="91" font-size="8.7" fill="#6b7280" text-anchor="middle" font-weight="900" letter-spacing="0.3">5 DEPRECATION</text>
+  <line x1="158" y1="182" x2="164" y2="182" stroke="#e64a7a" stroke-width="1.8" marker-end="url(#ah-coral)"/>
+  <line x1="294" y1="182" x2="300" y2="182" stroke="#e64a7a" stroke-width="1.8" marker-end="url(#ah-coral)"/>
+  <line x1="430" y1="182" x2="436" y2="182" stroke="#e64a7a" stroke-width="1.8" marker-end="url(#ah-coral)"/>
+  <line x1="566" y1="182" x2="572" y2="182" stroke="#e64a7a" stroke-width="1.8" marker-end="url(#ah-coral)"/>
+  <rect x="60" y="126" width="68" height="78" rx="6" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.1"/>
+  <line x1="70" y1="146" x2="118" y2="146" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="70" y1="166" x2="118" y2="166" stroke="#cbd5e1" stroke-width="1.0"/>
+  <line x1="70" y1="186" x2="118" y2="186" stroke="#cbd5e1" stroke-width="1.0"/>
+  <rect x="72" y="139" width="8" height="8" rx="2" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.9"/>
+  <rect x="72" y="159" width="8" height="8" rx="2" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.9"/>
+  <rect x="72" y="179" width="8" height="8" rx="2" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.9"/>
+  <text x="94.0" y="238" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800">list every</text>
+  <text x="94.0" y="253" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800">consumer</text>
+  <text x="190" y="122" font-size="8" fill="#8a5208" text-anchor="start" font-weight="900">OLD</text>
+  <rect x="182" y="130" width="42" height="96" rx="7" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <rect x="188" y="137" width="30" height="12" rx="3" fill="#fffdf8" stroke="#f59e0b" stroke-width="0.7"/>
+  <text x="203" y="146" font-size="6.5" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">DB1</text>
+  <rect x="188" y="153" width="30" height="12" rx="3" fill="#fffdf8" stroke="#f59e0b" stroke-width="0.7"/>
+  <text x="203" y="162" font-size="6.5" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">DB2</text>
+  <rect x="188" y="169" width="30" height="12" rx="3" fill="#fffdf8" stroke="#f59e0b" stroke-width="0.7"/>
+  <text x="203" y="178" font-size="6.5" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">DB3</text>
+  <rect x="188" y="185" width="30" height="12" rx="3" fill="#fffdf8" stroke="#f59e0b" stroke-width="0.7"/>
+  <text x="203" y="194" font-size="6.5" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">DB4</text>
+  <rect x="188" y="201" width="30" height="12" rx="3" fill="#fffdf8" stroke="#f59e0b" stroke-width="0.7"/>
+  <text x="203" y="210" font-size="6.5" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">DB5</text>
+  <text x="244" y="122" font-size="8" fill="#e64a7a" text-anchor="start" font-weight="900">NEW</text>
+  <rect x="232" y="154" width="48" height="48" rx="7" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="256" y="173" font-size="7.2" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">consol.</text>
+  <text x="256" y="188" font-size="9" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">DB</text>
+  <text x="230.0" y="238" font-size="8.6" fill="#1e293b" text-anchor="middle" font-weight="800">old and new alive</text>
+  <text x="230.0" y="253" font-size="8.6" fill="#1e293b" text-anchor="middle" font-weight="800">in parallel</text>
+  <rect x="320" y="134" width="34" height="24" rx="5" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.0"/>
+  <text x="337" y="150" font-size="7.3" fill="#8a5208" text-anchor="middle" font-weight="900">OLD</text>
+  <rect x="320" y="184" width="34" height="24" rx="5" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="337" y="200" font-size="7.3" fill="#e64a7a" text-anchor="middle" font-weight="900">NEW</text>
+  <rect x="376" y="154" width="38" height="34" rx="6" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="395" y="174" font-size="7.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">DIFF</text>
+  <line x1="356" y1="146" x2="374" y2="165" stroke="#e64a7a" stroke-width="1.3" marker-end="url(#ah-coral)"/>
+  <line x1="356" y1="196" x2="374" y2="177" stroke="#e64a7a" stroke-width="1.3" marker-end="url(#ah-coral)"/>
+  <text x="366.0" y="238" font-size="8.9" fill="#1e293b" text-anchor="middle" font-weight="800">outputs must</text>
+  <text x="366.0" y="253" font-size="8.9" fill="#1e293b" text-anchor="middle" font-weight="800">be identical</text>
+  <rect x="458" y="126" width="38" height="34" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.0"/>
+  <text x="477" y="147" font-size="7.5" fill="#8a5208" text-anchor="middle" font-weight="900">OLD</text>
+  <rect x="512" y="126" width="38" height="34" rx="6" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="531" y="147" font-size="7.5" fill="#e64a7a" text-anchor="middle" font-weight="900">NEW</text>
+  <rect x="449" y="180" width="34" height="14" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="466" y="190" font-size="6.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">R1</text>
+  <line x1="484" y1="187" x2="516" y2="187" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6 5" marker-end="url(#ah-amber)"/>
+  <rect x="449" y="202" width="34" height="14" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="466" y="212" font-size="6.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">R2</text>
+  <line x1="484" y1="209" x2="516" y2="209" stroke="#e64a7a" stroke-width="1.2" marker-end="url(#ah-coral)"/>
+  <rect x="449" y="224" width="34" height="14" rx="4" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <text x="466" y="234" font-size="6.8" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">R3</text>
+  <line x1="484" y1="231" x2="516" y2="231" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="6 5" marker-end="url(#ah-amber)"/>
+  <text x="502.0" y="238" font-size="9.0" fill="#1e293b" text-anchor="middle" font-weight="800">one consumer</text>
+  <text x="502.0" y="253" font-size="9.0" fill="#1e293b" text-anchor="middle" font-weight="800">per week</text>
+  <rect x="604" y="142" width="56" height="34" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.0"/>
+  <text x="632" y="163" font-size="7.5" fill="#f59e0b" text-anchor="middle" font-weight="900">OLD</text>
+  <rect x="622" y="160" width="56" height="34" rx="6" fill="#eef1f5" stroke="#6b7280" stroke-width="1.0"/>
+  <text x="650" y="181" font-size="7.5" fill="#6b7280" text-anchor="middle" font-weight="900">OLD</text>
+  <rect x="640" y="178" width="56" height="34" rx="6" fill="#f3f4f6" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="668" y="199" font-size="7.5" fill="#6b7280" text-anchor="middle" font-weight="900">OLD</text>
+  <text x="638.0" y="238" font-size="8.6" fill="#1e293b" text-anchor="middle" font-weight="800">archive after</text>
+  <text x="638.0" y="253" font-size="8.6" fill="#1e293b" text-anchor="middle" font-weight="800">confidence window</text>
+  <line x1="58" y1="350" x2="662" y2="350" stroke="#e64a7a" stroke-width="3.0" marker-end="url(#ah-coral)"/>
+  <text x="360.0" y="378" font-size="11.5" fill="#e64a7a" text-anchor="middle" font-weight="900" font-style="italic">weeks to months - pace is per consumer, not per catalog</text>
+</svg>

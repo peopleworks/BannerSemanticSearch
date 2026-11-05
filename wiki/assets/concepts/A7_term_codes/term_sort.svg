@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>String sorting term codes matches chronological order</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="320" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="31" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">String sort equals time sort</text>
+  <text x="40" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the YYYYTT format makes ordinary ORDER BY line up with time</text>
+  <text x="40" y="83" font-size="11" fill="#1e293b" text-anchor="start" font-weight="900" letter-spacing="0.6">STRING SORT (ORDER BY term_code)</text>
+  <line x1="80" y1="110" x2="640" y2="110" stroke="#cbd5e1" stroke-width="1.6"/>
+  <rect x="57.0" y="97.0" width="96" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="105" y="114.08" font-size="12" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">'202510'</text>
+  <rect x="207.0" y="97.0" width="96" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="255" y="114.08" font-size="12" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">'202520'</text>
+  <rect x="357.0" y="97.0" width="96" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="405" y="114.08" font-size="12" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">'202530'</text>
+  <rect x="507.0" y="97.0" width="96" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="555" y="114.08" font-size="12" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">'202610'</text>
+  <line x1="105" y1="128" x2="105" y2="180" stroke="#e64a7a" stroke-width="1.8" marker-end="url(#ah-coral)"/>
+  <line x1="255" y1="128" x2="255" y2="180" stroke="#e64a7a" stroke-width="1.8" marker-end="url(#ah-coral)"/>
+  <line x1="405" y1="128" x2="405" y2="180" stroke="#e64a7a" stroke-width="1.8" marker-end="url(#ah-coral)"/>
+  <line x1="555" y1="128" x2="555" y2="180" stroke="#e64a7a" stroke-width="1.8" marker-end="url(#ah-coral)"/>
+  <rect x="132" y="148" width="456" height="32" rx="16" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="360.0" y="168" font-size="12.2" fill="#e64a7a" text-anchor="middle" font-weight="900">Lexicographic = chronological. The format does the work.</text>
+  <line x1="80" y1="222" x2="640" y2="222" stroke="#1e293b" stroke-width="2.0"/>
+  <rect x="100" y="217" width="10" height="10" rx="5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="105" y="250" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Aug 2025</text>
+  <text x="105" y="267" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700">Fall 25</text>
+  <rect x="250" y="217" width="10" height="10" rx="5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="255" y="250" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Jan 2026</text>
+  <text x="255" y="267" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700">Spring 26</text>
+  <rect x="400" y="217" width="10" height="10" rx="5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="405" y="250" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Jun 2026</text>
+  <text x="405" y="267" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700">Summer 26</text>
+  <rect x="550" y="217" width="10" height="10" rx="5" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
+  <text x="555" y="250" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800">Aug 2026</text>
+  <text x="555" y="267" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700">Fall 26</text>
+  <text x="360.0" y="296" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="900" letter-spacing="0.6">CHRONOLOGICAL ORDER (real-world time)</text>
+</svg>

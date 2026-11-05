@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Anatomy of one dim_position row</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="500" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="44" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">One row of dim_position - four attribute groups</text>
+  <text x="40" y="64" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">example: v2 of position 100123, current Oct 2024 -&gt; Mar 2025</text>
+  <rect x="40" y="100" width="640" height="22" rx="10" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="360.0" y="116" font-size="11" fill="#e64a7a" text-anchor="middle" font-weight="800" letter-spacing="0.6">SCD CONTROL</text>
+  <rect x="40.0" y="130" width="155.5" height="62" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="117.75" y="151" font-size="9" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">position_key</text>
+  <text x="117.75" y="174" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">1187</text>
+  <rect x="201.5" y="130" width="155.5" height="62" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="279.25" y="151" font-size="9" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">effective_start_date</text>
+  <text x="279.25" y="174" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">2024-10-01</text>
+  <rect x="363.0" y="130" width="155.5" height="62" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="440.75" y="151" font-size="9" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">effective_end_date</text>
+  <text x="440.75" y="174" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">2025-02-28</text>
+  <rect x="524.5" y="130" width="155.5" height="62" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="602.25" y="151" font-size="9" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">current_flag</text>
+  <text x="602.25" y="174" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">FALSE</text>
+  <rect x="40" y="212" width="310" height="22" rx="10" fill="#dde2ea" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="195.0" y="228" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" letter-spacing="0.6">IDENTITY</text>
+  <rect x="40.0" y="242" width="152.0" height="62" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="116.0" y="263" font-size="9" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">position_code</text>
+  <text x="116.0" y="286" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">100123</text>
+  <rect x="198.0" y="242" width="152.0" height="62" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="274.0" y="263" font-size="9" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">position_title</text>
+  <text x="274.0" y="286" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Sr Director, IT</text>
+  <rect x="370" y="212" width="310" height="22" rx="10" fill="#fbe9c9" stroke="#8a5208" stroke-width="1.6"/>
+  <text x="525.0" y="228" font-size="11" fill="#8a5208" text-anchor="middle" font-weight="800" letter-spacing="0.6">CLASSIFICATION</text>
+  <rect x="370.0" y="242" width="99.33333333333333" height="62" rx="10" fill="#fffdf8" stroke="#8a5208" stroke-width="1.6"/>
+  <text x="419.6666666666667" y="263" font-size="9" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">pclass_code</text>
+  <text x="419.6666666666667" y="286" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">E32</text>
+  <rect x="475.3333333333333" y="242" width="99.33333333333333" height="62" rx="10" fill="#fffdf8" stroke="#8a5208" stroke-width="1.6"/>
+  <text x="525.0" y="263" font-size="9" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">eclass_code</text>
+  <text x="525.0" y="286" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">F</text>
+  <rect x="580.6666666666666" y="242" width="99.33333333333333" height="62" rx="10" fill="#fffdf8" stroke="#8a5208" stroke-width="1.6"/>
+  <text x="630.3333333333333" y="263" font-size="9" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">pcat_code</text>
+  <text x="630.3333333333333" y="286" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">ADMIN</text>
+  <rect x="40" y="324" width="310" height="22" rx="10" fill="#dde2ea" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="195.0" y="340" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="800" letter-spacing="0.6">STATUS</text>
+  <rect x="40.0" y="354" width="152.0" height="62" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="116.0" y="375" font-size="9" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">position_status</text>
+  <text x="116.0" y="398" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">A</text>
+  <rect x="198.0" y="354" width="152.0" height="62" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="274.0" y="375" font-size="9" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">is_active</text>
+  <text x="274.0" y="398" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">TRUE</text>
+  <rect x="370" y="324" width="310" height="100" rx="12" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="386" y="345" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="800">The discipline: exactly ONE row per</text>
+  <text x="386" y="362" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="800">position_code has current_flag = TRUE</text>
+  <text x="386" y="381" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400">Enforced at the schema level by a partial unique index:</text>
+  <text x="386" y="399" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">UNIQUE (position_code)</text>
+  <text x="386" y="412" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">WHERE current_flag = TRUE</text>
+  <text x="360.0" y="480" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic" letter-spacing="0.4">this row is v2 - retired. v3 (current) lives in another row with current_flag = TRUE</text>
+</svg>

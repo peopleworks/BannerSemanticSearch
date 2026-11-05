@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 460" width="720" height="460" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Argos report anatomy</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="460" rx="16" fill="#fdf6ec"/>
+  <text x="36" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Argos report, x-rayed into three layers</text>
+  <line x1="26" y1="103.0" x2="26" y2="372.0" stroke="#e64a7a" stroke-width="2.0" marker-end="url(#ah-coral)"/>
+  <line x1="694" y1="103.0" x2="694" y2="372.0" stroke="#e64a7a" stroke-width="2.0" marker-end="url(#ah-coral)"/>
+  <rect x="204" y="154" width="312" height="22" rx="11" fill="#fdf6ec" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="360" y="169" font-size="10" fill="#e64a7a" text-anchor="middle" font-weight="800">parameter values flow down into the SQL</text>
+  <path d="M236,308 Q236.0,277.0 236,282" fill="none" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <path d="M484,308 Q484.0,313.0 484,282" fill="none" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="260" y="286" width="200" height="22" rx="11" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.0"/>
+  <text x="360" y="301" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="800">rows flow up into the layout</text>
+  <rect x="44" y="60" width="632" height="86" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="62" y="87" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">PARAMETERS</text>
+  <rect x="128" y="98" width="140" height="30" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <rect x="138" y="105" width="22" height="16" rx="4" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="149" y="117" font-size="9" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">v</text>
+  <text x="168" y="112" font-size="8.8" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:main_DD_term_code</text>
+  <text x="168" y="124" font-size="8.4" fill="#6b7280" text-anchor="start" font-weight="700">dropdown</text>
+  <rect x="318" y="98" width="140" height="30" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <rect x="328" y="105" width="22" height="16" rx="4" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="339" y="117" font-size="9" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">|</text>
+  <text x="358" y="112" font-size="8.8" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:main_EB_subj_code</text>
+  <text x="358" y="124" font-size="8.4" fill="#6b7280" text-anchor="start" font-weight="700">edit-box</text>
+  <rect x="508" y="98" width="140" height="30" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <rect x="518" y="105" width="22" height="16" rx="4" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="529" y="117" font-size="9" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">[]</text>
+  <text x="548" y="112" font-size="8.8" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:main_DA_as_of</text>
+  <text x="548" y="124" font-size="8.4" fill="#6b7280" text-anchor="start" font-weight="700">date-picker</text>
+  <rect x="44" y="190" width="632" height="82" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="62" y="217" font-size="13" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">REPORT</text>
+  <rect x="184" y="215" width="48" height="26" rx="5" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="208.0" y="232" font-size="9.2" fill="#1e293b" text-anchor="middle" font-weight="800">CRN</text>
+  <rect x="236" y="215" width="78" height="26" rx="5" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="275.0" y="232" font-size="9.2" fill="#1e293b" text-anchor="middle" font-weight="800">Subject</text>
+  <rect x="318" y="215" width="78" height="26" rx="5" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="357.0" y="232" font-size="9.2" fill="#1e293b" text-anchor="middle" font-weight="800">Course#</text>
+  <rect x="400" y="215" width="96" height="26" rx="5" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="448.0" y="232" font-size="9.2" fill="#1e293b" text-anchor="middle" font-weight="800">Student ID</text>
+  <rect x="500" y="215" width="126" height="26" rx="5" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.0"/>
+  <text x="563.0" y="232" font-size="9.2" fill="#1e293b" text-anchor="middle" font-weight="800">Student Name</text>
+  <text x="360.0" y="256" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="800">PDF / CSV / Excel export</text>
+  <rect x="44" y="320" width="632" height="104" rx="14" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="62" y="347" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">DATABLOCK</text>
+  <text x="82" y="370" font-size="10.8" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">SELECT r.sfrstcr_crn, s.spriden_id, ...</text>
+  <text x="82" y="386" font-size="10.8" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">FROM sfrstcr r JOIN spriden s</text>
+  <text x="82" y="402" font-size="10.8" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">  ON s.spriden_pidm = r.sfrstcr_pidm</text>
+  <text x="82" y="418" font-size="10.8" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">WHERE r.sfrstcr_term_code = :main_DD_term_code;</text>
+</svg>

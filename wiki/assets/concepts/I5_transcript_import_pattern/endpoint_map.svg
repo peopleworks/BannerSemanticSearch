@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 600" width="880" height="600" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Transfer endpoint families</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="880" height="600" rx="16" fill="#fdf6ec"/>
+  <rect x="44" y="54" width="602" height="136" rx="16" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="66" y="84" font-size="15" fill="#1e293b" text-anchor="start" font-weight="900">Intake (GET)</text>
+  <rect x="66" y="102" width="266" height="28" rx="14" fill="#dde2ea" stroke="none" stroke-width="1.1"/>
+  <text x="80" y="121" font-size="11.0" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">GET /api/term-codes</text>
+  <rect x="350" y="102" width="252" height="28" rx="14" fill="#dde2ea" stroke="none" stroke-width="1.1"/>
+  <text x="364" y="121" font-size="11.0" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">GET /api/level-codes</text>
+  <rect x="66" y="138" width="266" height="28" rx="14" fill="#dde2ea" stroke="none" stroke-width="1.1"/>
+  <text x="80" y="157" font-size="11.0" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">GET /api/transfer-institution-number</text>
+  <rect x="350" y="138" width="252" height="28" rx="14" fill="#dde2ea" stroke="none" stroke-width="1.1"/>
+  <text x="364" y="157" font-size="11.0" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">GET /api/transfer-attendance-period</text>
+  <rect x="66" y="198" width="544" height="28" rx="14" fill="#dde2ea" stroke="none" stroke-width="1.1"/>
+  <text x="80" y="217" font-size="11.0" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">GET /api/source-background-institution-codes</text>
+  <rect x="44" y="220" width="602" height="112" rx="16" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="66" y="250" font-size="15" fill="#8a5208" text-anchor="start" font-weight="900">Query (/qapi/ POST)</text>
+  <rect x="66" y="268" width="266" height="28" rx="14" fill="#fbe9c9" stroke="none" stroke-width="1.1"/>
+  <text x="80" y="287" font-size="11.0" fill="#8a5208" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">POST /qapi/transfer-course-articulation</text>
+  <rect x="66" y="292" width="544" height="28" rx="14" fill="#fbe9c9" stroke="none" stroke-width="1.1"/>
+  <text x="80" y="311" font-size="11.0" fill="#8a5208" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">POST /qapi/transfer-course-detail-maintenance</text>
+  <rect x="66" y="316" width="544" height="28" rx="14" fill="#fbe9c9" stroke="none" stroke-width="1.1"/>
+  <text x="80" y="335" font-size="11.0" fill="#8a5208" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">POST /qapi/transfer-equivalent-course-maintenance</text>
+  <rect x="44" y="366" width="602" height="112" rx="16" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="66" y="396" font-size="15" fill="#e64a7a" text-anchor="start" font-weight="900">Register (/api/ POST)</text>
+  <rect x="66" y="414" width="266" height="28" rx="14" fill="#f9dfe8" stroke="none" stroke-width="1.1"/>
+  <text x="80" y="433" font-size="11.0" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">POST /api/transfer-maintenance</text>
+  <rect x="66" y="438" width="544" height="28" rx="14" fill="#f9dfe8" stroke="none" stroke-width="1.1"/>
+  <text x="80" y="457" font-size="11.0" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">POST /api/transfer-course-detail-maintenance</text>
+  <rect x="66" y="462" width="544" height="28" rx="14" fill="#f9dfe8" stroke="none" stroke-width="1.1"/>
+  <text x="80" y="481" font-size="11.0" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">POST /api/transfer-equivalent-course-maintenance</text>
+  <text x="676" y="433" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">-&gt; SHRTRIT</text>
+  <line x1="646" y1="428" x2="668" y2="428" stroke="#e64a7a" stroke-width="1.6" marker-end="url(#ah-coral)"/>
+  <text x="676" y="469" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">-&gt; SHRTRCR</text>
+  <line x1="646" y1="464" x2="668" y2="464" stroke="#e64a7a" stroke-width="1.6" marker-end="url(#ah-coral)"/>
+  <text x="676" y="505" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">-&gt; SHRTRCE</text>
+  <line x1="646" y1="500" x2="668" y2="500" stroke="#e64a7a" stroke-width="1.6" marker-end="url(#ah-coral)"/>
+  <rect x="44" y="532" width="792" height="40" rx="14" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="66" y="557" font-size="11.8" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">/api/academic-credentials is NOT in this family; it is absent from public transfer docs.</text>
+</svg>

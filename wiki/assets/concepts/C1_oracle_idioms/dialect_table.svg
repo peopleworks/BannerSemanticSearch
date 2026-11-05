@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Oracle equivalents for common SQL idioms</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="400" rx="16" fill="#fdf6ec"/>
+  <rect x="42" y="42" width="636" height="290" rx="12" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.4"/>
+  <rect x="42.0" y="42" width="318.0" height="34" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="201.0" y="64" font-size="12.2" fill="#fffdf8" text-anchor="middle" font-weight="900">Generic SQL / Other Dialect</text>
+  <rect x="360.0" y="42" width="318.0" height="34" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
+  <text x="519.0" y="64" font-size="12.2" fill="#fffdf8" text-anchor="middle" font-weight="900">Oracle Equivalent</text>
+  <rect x="42" y="76" width="318.0" height="32" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="360.0" y="76" width="318.0" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="56" y="97" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="750" font-family="Consolas, Menlo, Monaco, monospace">NOW()</text>
+  <text x="374.0" y="97" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">SYSDATE</text>
+  <rect x="42" y="108" width="318.0" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="360.0" y="108" width="318.0" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="56" y="129" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="750" font-family="Consolas, Menlo, Monaco, monospace">ISNULL(a,b)</text>
+  <text x="374.0" y="129" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">NVL(a,b)</text>
+  <rect x="42" y="140" width="318.0" height="32" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="360.0" y="140" width="318.0" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="56" y="161" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="750" font-family="Consolas, Menlo, Monaco, monospace">+ (string concat)</text>
+  <text x="374.0" y="161" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">||</text>
+  <rect x="42" y="172" width="318.0" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="360.0" y="172" width="318.0" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="56" y="193" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="750" font-family="Consolas, Menlo, Monaco, monospace">TOP 10</text>
+  <text x="374.0" y="193" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">WHERE ROWNUM &lt;= 10</text>
+  <rect x="42" y="204" width="318.0" height="32" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="360.0" y="204" width="318.0" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="56" y="225" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="750" font-family="Consolas, Menlo, Monaco, monospace">GETDATE()</text>
+  <text x="374.0" y="225" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">SYSDATE</text>
+  <rect x="42" y="236" width="318.0" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="360.0" y="236" width="318.0" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="56" y="257" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="750" font-family="Consolas, Menlo, Monaco, monospace">LEN(s)</text>
+  <text x="374.0" y="257" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">LENGTH(s)</text>
+  <rect x="42" y="268" width="318.0" height="32" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="360.0" y="268" width="318.0" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="56" y="289" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="750" font-family="Consolas, Menlo, Monaco, monospace">CONVERT(t, expr)</text>
+  <text x="374.0" y="289" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">TO_CHAR / TO_NUMBER / TO_DATE</text>
+  <rect x="42" y="300" width="318.0" height="32" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
+  <rect x="360.0" y="300" width="318.0" height="32" rx="0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="0.8"/>
+  <text x="56" y="321" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="750" font-family="Consolas, Menlo, Monaco, monospace">SELECT 1 (no FROM)</text>
+  <text x="374.0" y="321" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">SELECT 1 FROM dual</text>
+  <text x="360.0" y="372" font-size="11.2" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">Most Oracle migrations start with these mechanical substitutions.</text>
+</svg>

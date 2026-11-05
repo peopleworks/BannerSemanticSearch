@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Monthly load for fct_position_budget</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="720" height="340" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Monthly load - Banner to fct_position_budget</text>
+  <text x="40" y="53" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">extract changed Banner rows, resolve keys, upsert the fact, then advance both watermarks</text>
+  <line x1="40" y1="69" x2="680" y2="69" stroke="#cbd5e1" stroke-width="1.5"/>
+  <circle cx="44" cy="122" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="44" y="127" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">1</text>
+  <rect x="28" y="106" width="148" height="82" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="102.0" y="128" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.5">EXTRACT</text>
+  <text x="102.0" y="149" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">BANNER</text>
+  <rect x="43.0" y="157.0" width="62" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="74" y="172.992" font-size="8.8" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">NBBPOSN</text>
+  <rect x="99.0" y="157.0" width="62" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="130" y="172.992" font-size="8.8" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">NBRPLBD</text>
+  <circle cx="222" cy="122" r="13" fill="#fffdf8" stroke="#1e293b" stroke-width="2"/>
+  <text x="222" y="127" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="800">2</text>
+  <rect x="206" y="106" width="168" height="82" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="290.0" y="128" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="900" letter-spacing="0.5">TRANSFORM</text>
+  <text x="290.0" y="149" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">STAGING</text>
+  <text x="290.0" y="167" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="800">resolve surrogate keys</text>
+  <text x="290.0" y="181" font-size="9.2" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">AS OF snapshot_date</text>
+  <circle cx="436" cy="122" r="13" fill="#fffdf8" stroke="#e64a7a" stroke-width="2"/>
+  <text x="436" y="127" font-size="15" fill="#e64a7a" text-anchor="middle" font-weight="800">3</text>
+  <rect x="420" y="106" width="150" height="82" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <text x="495.0" y="128" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="900" letter-spacing="0.5">LOAD</text>
+  <text x="495.0" y="149" font-size="14" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">WAREHOUSE</text>
+  <rect x="429.0" y="158.0" width="132" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="495.0" y="173.992" font-size="8.8" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">fct_position_budget</text>
+  <circle cx="680" cy="88" r="13" fill="#fffdf8" stroke="#6b7280" stroke-width="2"/>
+  <text x="680" y="93" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="800">4</text>
+  <rect x="590" y="106" width="108" height="82" rx="14" fill="#fffdf8" stroke="#6b7280" stroke-width="1.6"/>
+  <text x="644.0" y="128" font-size="9.5" fill="#6b7280" text-anchor="middle" font-weight="900" letter-spacing="0.5">WATERMARK</text>
+  <text x="644.0" y="146" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">etl_watermark</text>
+  <text x="644.0" y="164" font-size="7.2" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">advance NBBPOSN</text>
+  <text x="644.0" y="178" font-size="7.2" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">advance NBRPLBD</text>
+  <line x1="178" y1="147.0" x2="200" y2="147.0" stroke="#e64a7a" stroke-width="2.4" marker-end="url(#ah-coral)"/>
+  <rect x="122" y="73" width="206" height="30" rx="8" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.4"/>
+  <text x="225" y="85" font-size="6.8" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">WHERE nbrplbd_activity_date &gt; :wm1 OR</text>
+  <text x="225" y="97" font-size="6.8" fill="#e64a7a" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">nbbposn_activity_date &gt; :wm2</text>
+  <line x1="376" y1="147.0" x2="414" y2="147.0" stroke="#e64a7a" stroke-width="2.4" marker-end="url(#ah-coral)"/>
+  <rect x="350.0" y="73.0" width="224" height="26" rx="13.0" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.4"/>
+  <text x="462" y="88.244" font-size="6.6" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">UPSERT ON CONFLICT (position_key, fund_key, date_key)</text>
+  <line x1="572" y1="147.0" x2="584" y2="147.0" stroke="#6b7280" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="583.0" y="73.0" width="62" height="26" rx="13.0" fill="#fffdf8" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="614" y="88.992" font-size="8.8" fill="#6b7280" text-anchor="middle" font-weight="700">on commit</text>
+  <rect x="204.0" y="192.0" width="92" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="250" y="207.788" font-size="8.2" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim_position</text>
+  <rect x="296.0" y="192.0" width="68" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="330" y="207.788" font-size="8.2" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim_fund</text>
+  <rect x="205.0" y="215.0" width="68" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="239" y="230.788" font-size="8.2" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim_date</text>
+  <rect x="273.0" y="215.0" width="100" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="323" y="230.788" font-size="8.2" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim_employee</text>
+  <rect x="229.0" y="238.0" width="118" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="288" y="253.788" font-size="8.2" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">dim_organization</text>
+  <text x="396" y="228" font-size="10.2" fill="#8a5208" text-anchor="start" font-weight="900">SCD-aware joins:</text>
+  <text x="396" y="245" font-size="9.8" fill="#8a5208" text-anchor="start" font-weight="800">position_key for the version</text>
+  <text x="396" y="261" font-size="9.8" fill="#8a5208" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">current at snapshot_date</text>
+  <rect x="40" y="286" width="640" height="42" rx="12" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="360.0" y="302" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="800">All four stages run in one transaction inside one Windmill flow,</text>
+  <text x="360.0" y="318" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">scheduled monthly on day 2 or 3 after Banner month-end close.</text>
+</svg>
