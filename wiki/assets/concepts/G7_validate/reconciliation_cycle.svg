@@ -25,7 +25,7 @@
   <text x="58" y="102" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="900" letter-spacing="0.5">BANNER REFERENCE</text>
   <text x="58" y="128" font-size="14" fill="#1e293b" text-anchor="start" font-weight="900">Banner Position Control</text>
   <rect x="58" y="142" width="244" height="34" rx="8" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.0"/>
-  <text x="70" y="163" font-size="9.2" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">SUM(nbbposn_budget * pld.percent / 100)</text>
+  <text x="70" y="163" font-size="9.2" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">SUM(nbrplbd_budget) by fund, fiscal year</text>
   <rect x="400" y="76" width="280" height="116" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
   <text x="418" y="102" font-size="11" fill="#e64a7a" text-anchor="start" font-weight="900" letter-spacing="0.5">WAREHOUSE AGGREGATE</text>
   <text x="418" y="128" font-size="14" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">fct_position_budget</text>

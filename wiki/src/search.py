@@ -261,7 +261,8 @@ def build_search_index(articles: list) -> dict:
     doc_tokens: list[list[str]] = []
     for art in articles:
         title = str(art.get("title", ""))
-        hook = str(art.get("hook_en", ""))
+        hook = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"\1",
+                      str(art.get("hook_en", "")).replace("**", "")).replace("`", "")
         tags = " ".join(art.get("tags") or [])
         track = str(art.get("track_name", ""))
         body = _clean_body(str(art.get("body", "")))

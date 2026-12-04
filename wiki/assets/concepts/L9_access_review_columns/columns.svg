@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 478" width="760" height="478" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Twelve columns, five sources</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="478" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Twelve columns, five sources</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">one sheet per Banner area; every column has one right source</text>
+  <rect x="24" y="76" width="236" height="64" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="38" y="105.0" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">GUVUACC</text>
+  <text x="38" y="121.0" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the grant, by any of four paths</text>
+  <line x1="264" y1="108.0" x2="286" y2="108.0" stroke="#e64a7a" stroke-width="1.5" marker-end="url(#ah-coral)"/>
+  <rect x="296.0" y="83.0" width="82.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="337.0" y="99.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">BANNER_USER</text>
+  <rect x="388.0" y="83.0" width="94.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="435.0" y="99.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">SCREEN_OR_JOB</text>
+  <rect x="492.0" y="83.0" width="88.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="536.0" y="99.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">ACCESS_LEVEL</text>
+  <rect x="590.0" y="83.0" width="82.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="631.0" y="99.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GRANTED_VIA</text>
+  <rect x="296.0" y="109.0" width="148.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="370.0" y="125.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">THROUGH_CLASS_OR_GROUP</text>
+  <rect x="24" y="152" width="236" height="46" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="38" y="172.0" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">GURAOBJ + GTVSYSI</text>
+  <text x="38" y="188.0" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">which part of Banner</text>
+  <line x1="264" y1="175.0" x2="286" y2="175.0" stroke="#e64a7a" stroke-width="1.5" marker-end="url(#ah-coral)"/>
+  <rect x="296.0" y="162.0" width="82.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="337.0" y="178.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">BANNER_AREA</text>
+  <rect x="24" y="210" width="236" height="46" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="38" y="230.0" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">GOBEACC + SPRIDEN</text>
+  <text x="38" y="246.0" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the login becomes a person</text>
+  <line x1="264" y1="233.0" x2="286" y2="233.0" stroke="#e64a7a" stroke-width="1.5" marker-end="url(#ah-coral)"/>
+  <rect x="296.0" y="220.0" width="70.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="331.0" y="236.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">BANNER_ID</text>
+  <rect x="376.0" y="220.0" width="70.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="411.0" y="236.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">LAST_NAME</text>
+  <rect x="456.0" y="220.0" width="76.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="494.0" y="236.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">FIRST_NAME</text>
+  <rect x="24" y="268" width="236" height="46" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="38" y="288.0" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">PEBEMPL</text>
+  <text x="38" y="304.0" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">still employed?</text>
+  <line x1="264" y1="291.0" x2="286" y2="291.0" stroke="#e64a7a" stroke-width="1.5" marker-end="url(#ah-coral)"/>
+  <rect x="296.0" y="278.0" width="118.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="355.0" y="294.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">EMPLOYMENT_STATUS</text>
+  <rect x="424.0" y="278.0" width="70.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="459.0" y="294.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">TERM_DATE</text>
+  <rect x="24" y="326" width="236" height="46" rx="8" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="38" y="346.0" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">GURLOGN + DBA_USERS</text>
+  <text x="38" y="362.0" font-size="10.5" fill="#8a5208" text-anchor="start" font-weight="400" font-style="italic">two doors: Banner and Oracle</text>
+  <line x1="264" y1="349.0" x2="286" y2="349.0" stroke="#e64a7a" stroke-width="1.5" marker-end="url(#ah-coral)"/>
+  <rect x="296.0" y="336.0" width="100.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="346.0" y="352.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">ACCOUNT_STATUS</text>
+  <rect x="24" y="388" width="712" height="52" rx="8" fill="#fdf6ec" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="38" y="408" font-size="11.5" fill="#8a5208" text-anchor="start" font-weight="800">Never a source</text>
+  <text x="38" y="427" font-size="11" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">GURACLS (history)  |  any _USER_ID column (the last editor)  |  a filter on INB_ACTIVE_TO</text>
+</svg>

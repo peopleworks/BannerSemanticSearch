@@ -9,8 +9,8 @@ tags: [banner, oracle, schema, saturn, general, synonym, grant, namespace]
 related: [A1_pidm, A2_table_names, A3_validation_tables]
 hook_en: "You type `SELECT * FROM gobeacc` in your SQL editor. Oracle returns `ORA-00942: table or view does not exist`. The table definitely exists — you saw it in BSS. The problem is not whether it exists. The problem is which drawer it lives in."
 hook_es: "Escribes `SELECT * FROM gobeacc` en tu editor SQL. Oracle devuelve `ORA-00942: table or view does not exist`. La tabla definitivamente existe — la viste en BSS. El problema no es si existe. El problema es en qué cajón vive."
-takeaway_en: "Banner's tables are organized into Oracle schemas — SATURN (Student), GENERAL (cross-system), PAYROLL, FIMSMGR (Finance), TAISMGR (AR), FINAID. To query a table from outside its schema, you need the schema prefix (`GENERAL.GOBEACC`) or a public synonym. `ORA-00942` is not the same as 'the table does not exist' — it means Oracle cannot find or access the table with the name you gave. Check the BSS schema search first."
-takeaway_es: "Las tablas de Banner están organizadas en schemas de Oracle — SATURN (Student), GENERAL (cross-system), PAYROLL, FIMSMGR (Finance), TAISMGR (AR), FINAID. Para consultar una tabla desde fuera de su schema, necesitas el prefijo de schema (`GENERAL.GOBEACC`) o un sinónimo público. `ORA-00942` no es lo mismo que 'la tabla no existe' — significa que Oracle no puede encontrar o acceder a la tabla con el nombre que diste. Revisa el buscador de schemas de BSS primero."
+takeaway_en: "Banner's tables are organized into Oracle schemas — SATURN (Student), GENERAL (cross-system), PAYROLL, FIMSMGR (Finance), TAISMGR (AR), FAISMGR (Financial Aid). To query a table from outside its schema, you need the schema prefix (`GENERAL.GOBEACC`) or a public synonym. `ORA-00942` is not the same as 'the table does not exist' — it means Oracle cannot find or access the table with the name you gave. Check the BSS schema search first."
+takeaway_es: "Las tablas de Banner están organizadas en schemas de Oracle — SATURN (Student), GENERAL (cross-system), PAYROLL, FIMSMGR (Finance), TAISMGR (AR), FAISMGR (Financial Aid). Para consultar una tabla desde fuera de su schema, necesitas el prefijo de schema (`GENERAL.GOBEACC`) o un sinónimo público. `ORA-00942` no es lo mismo que 'la tabla no existe' — significa que Oracle no puede encontrar o acceder a la tabla con el nombre que diste. Revisa el buscador de schemas de BSS primero."
 figures:
   - id: hero
     kind: raster
@@ -24,7 +24,7 @@ figures:
       with a different Banner schema name on a brass nameplate ("SATURN,"
       "GENERAL," "PAYROLL," "FIMSMGR," "TAISMGR"). One drawer — labeled
       "GENERAL" — is pulled partway out, revealing a row of manila folders
-      standing upright, their tabs visible: "GOBEACC," "GUBALOG," "GOREMAL,"
+      standing upright, their tabs visible: "GOBEACC," "GORADID," "GOREMAL,"
       "GTVZIPC." A small handwritten index card on a desk in the foreground
       reads "Looking for GOBEACC? Not in SATURN — it's in GENERAL." A brass
       desk lamp casts warm amber light across the cabinets, deep navy shadows in
@@ -33,7 +33,7 @@ figures:
     kind: svg
     beat: "what it really is"
     builder: a4_schema_map
-    caption: "Five labeled boxes representing schemas (SATURN, GENERAL, PAYROLL, FIMSMGR, TAISMGR), each containing chips of the tables that live there; arrows showing cross-schema joins (e.g., SATURN.SPRIDEN ↔ GENERAL.GOBEACC on PIDM); a small synonym icon noting the unqualified name resolves via synonym."
+    caption: "Five labeled boxes representing schemas (SATURN, GENERAL, PAYROLL, FIMSMGR, TAISMGR), each containing chips of the tables that live there; an arrow showing a cross-schema join (SATURN.SPRIDEN to GENERAL.GOBEACC on PIDM); a strip at the bottom showing the public synonym that lets the unqualified name resolve."
 status: written
 author: "Pedro Hernández"
 created: 2026-05-26
@@ -62,11 +62,13 @@ An Oracle **schema** is a namespace — a collection of tables, views, sequences
 The most common Banner schemas:
 
 - **`SATURN`** — the Student system. Most `S*`-prefixed tables (`SPRIDEN`, `SGBSTDN`, `SFRSTCR`, `SCBCRSE`, `STVTERM`, etc.) live here. The biggest schema by both row count and table count.
-- **`GENERAL`** — cross-system tables. `GOBEACC` (e-account security), `GUBALOG` (audit log), `GOREMAL` (email addresses), `GTVNATN` (nations), `GTVZIPC` (ZIP codes). The `GOBEACC`-in-`GENERAL` pitfall: `GOBEACC`'s prefix looks like it should be in `GENERAL` (and it is), but many newcomers assume it lives in `SATURN` alongside other person tables — and get `ORA-00942`.
+- **`GENERAL`** — cross-system tables. `GOBEACC` (Banner username to PIDM), `GORADID` (additional IDs), `GOREMAL` (email addresses), `GTVEMAL` (email types), `GTVZIPC` (ZIP codes). The `GOBEACC`-in-`GENERAL` pitfall: `GOBEACC`'s prefix looks like it should be in `GENERAL` (and it is), but many newcomers assume it lives in `SATURN` alongside other person tables — and get `ORA-00942`.
+- **`BANSECR`** — Banner security. `GURUCLS` (class membership), `GURUOBJ` (object grants), `GUVUACC` (every path to every object).
 - **`PAYROLL`** — payroll tables. `PHRHIST` (pay history), `PEBEMPL` (employee base). Some installations place these under different schema names; verify locally.
 - **`FIMSMGR`** — Finance Management. Finance and General Ledger tables.
 - **`TAISMGR`** — Accounts Receivable / Tax. `TBRACCD` (AR transactions), `TBBDETC` (detail codes).
-- **`FINAID`** — Financial Aid. `RPRAWRD`, `RPBAWRD`, etc. Some installations name this differently.
+- **`POSNCTL`** — Position Control. `NBBPOSN`, `NBRJOBS`, `NBRPLBD`.
+- **`FAISMGR`** — Financial Aid. `RPRAWRD`, `RORSTAT`, etc.
 
 **Synonyms** are aliases that map an unqualified name to a fully-qualified one. `CREATE PUBLIC SYNONYM gobeacc FOR general.gobeacc` lets every user write `SELECT * FROM gobeacc` and have Oracle automatically resolve to `general.gobeacc`. Most Banner installations create public synonyms for the most-used tables, which is why `SELECT * FROM sgbstdn` "just works" — there's a synonym pointing to `saturn.sgbstdn`.
 
@@ -78,7 +80,7 @@ The most common Banner schemas:
 
 ## See it — the diagram
 
-Five labeled boxes arranged across the canvas, one per schema: `SATURN` (largest, filled with `SPRIDEN`, `SGBSTDN`, `SFRSTCR`, `SCBCRSE`, `STVTERM` chips), `GENERAL` (with `GOBEACC`, `GUBALOG`, `GOREMAL`, `GTVZIPC` chips), `PAYROLL` (with `PHRHIST`, `PEBEMPL` chips), `FIMSMGR` (Finance), `TAISMGR` (with `TBRACCD`, `TBBDETC` chips). A coral arrow labeled `JOIN ON PIDM` arcs from `SATURN.SPRIDEN` to `GENERAL.GOBEACC` — the cross-schema join that powers security reports. A small icon floating near `GOBEACC` marks "Resolved via PUBLIC SYNONYM → `general.gobeacc`." The visual says: the tables don't all live in one bucket; cross-schema joins are normal; synonyms make them practical.
+Five labeled boxes, one per schema: `SATURN` (with `SGBSTDN`, `SPRIDEN`, `SFRSTCR`, `SCBCRSE` chips), `GENERAL` (with `GOBEACC`, `GORADID`, `GOREMAL` chips), `PAYROLL` (with `PHRHIST`, `PEBEMPL` chips), `FIMSMGR` (with `FOBAPPD`, `FTVORGN` chips) and `TAISMGR` (with `TBRACCD`, `TBBDETC` chips). A coral arrow labeled `JOIN PIDM` runs from `SATURN.SPRIDEN` to `GENERAL.GOBEACC`: the cross-schema join behind security reports. At the bottom, a strip reads `PUBLIC SYNONYM gobeacc -> general.gobeacc`. The visual says: the tables don't all live in one bucket; cross-schema joins are normal; synonyms make them practical.
 
 ## Show me the code
 
@@ -96,25 +98,25 @@ WHERE  table_name = 'GOBEACC';
 ```sql
 -- The schema prefix is the drawer name.
 -- This works regardless of synonyms.
-SELECT g.gobeacc_userid, g.gobeacc_username
+SELECT g.gobeacc_username, g.gobeacc_pidm
 FROM   general.gobeacc g
-WHERE  g.gobeacc_status_ind = 'A';
+WHERE  g.gobeacc_username = 'JSMITH';
 ```
 
 **Query the same table via synonym (the usual case):**
 ```sql
 -- A PUBLIC synonym makes the unqualified name work for everyone.
 -- Most Banner installations have these for common tables.
-SELECT gobeacc_userid, gobeacc_username
+SELECT gobeacc_username, gobeacc_pidm
 FROM   gobeacc                       -- resolved via synonym
-WHERE  gobeacc_status_ind = 'A';
+WHERE  gobeacc_username = 'JSMITH';
 ```
 
 **Cross-schema join (when the synonym is missing or for safety):**
 ```sql
 -- A security-audit query joining SATURN tables to a GENERAL table.
 -- Use schema prefix on the GENERAL one for safety.
-SELECT s.spriden_id, s.spriden_last_name, g.gobeacc_userid
+SELECT s.spriden_id, s.spriden_last_name, g.gobeacc_username
 FROM   saturn.spriden s
 JOIN   general.gobeacc g
        ON g.gobeacc_pidm = s.spriden_pidm
@@ -138,4 +140,4 @@ The **BSS schema search** at `bss.peopleworksservices.com` lets you type any tab
 
 ## The one-sentence takeaway
 
-Banner's tables are organized into Oracle schemas — SATURN (Student), GENERAL (cross-system), PAYROLL, FIMSMGR (Finance), TAISMGR (AR), FINAID. To query a table from outside its schema, you need the schema prefix (`GENERAL.GOBEACC`) or a public synonym. `ORA-00942` is not the same as "the table does not exist" — it means Oracle cannot find or access the table with the name you gave. Check the BSS schema search first.
+Banner's tables are organized into Oracle schemas — SATURN (Student), GENERAL (cross-system), PAYROLL, FIMSMGR (Finance), TAISMGR (AR), FAISMGR (Financial Aid). To query a table from outside its schema, you need the schema prefix (`GENERAL.GOBEACC`) or a public synonym. `ORA-00942` is not the same as "the table does not exist" — it means Oracle cannot find or access the table with the name you gave. Check the BSS schema search first.

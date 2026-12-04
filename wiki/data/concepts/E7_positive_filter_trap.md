@@ -91,7 +91,7 @@ Two PHRHIST rows side by side for the same employee, same pay event, same earnin
 SELECT SUM(p.phrhist_gross) AS ytd_gross
 FROM   phrhist p
 WHERE  p.phrhist_year = 2026
-  AND  p.phrhist_disp = 'P'        -- posted only (good — see E3)
+  AND  p.phrhist_disp >= '60'      -- final pay events only (good, see E3)
   AND  p.phrhist_gross > 0;        -- BUG: drops reversals
 ```
 
@@ -103,7 +103,7 @@ WHERE  p.phrhist_year = 2026
 SELECT SUM(p.phrhist_gross) AS ytd_gross
 FROM   phrhist p
 WHERE  p.phrhist_year = 2026
-  AND  p.phrhist_disp = 'P';
+  AND  p.phrhist_disp >= '60';
 ```
 
 **If you specifically want to exclude exact-zero rows:**
@@ -113,7 +113,7 @@ WHERE  p.phrhist_year = 2026
 SELECT SUM(p.phrhist_gross) AS ytd_gross
 FROM   phrhist p
 WHERE  p.phrhist_year = 2026
-  AND  p.phrhist_disp = 'P'
+  AND  p.phrhist_disp >= '60'
   AND  p.phrhist_gross <> 0;       -- excludes zero, keeps negatives
 ```
 

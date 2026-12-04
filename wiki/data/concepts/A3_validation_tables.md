@@ -51,7 +51,7 @@ Open any college textbook to chapter 4. The text uses abbreviations and codes fr
 
 {{figure:hero}}
 
-Banner has the same structure. The data tables (`SGBSTDN`, `SFRSTCR`, `PHRHIST`) use codes everywhere — major codes, registration status codes, disposition codes, fund codes, organization codes. The validation tables (`STVMAJR`, `STVRSTS`, `PTVPDIS`, `FTVFUND`, `FTVORGN`) are the glossary: one row per code, with the description. To get a human-readable major name out of a student record, you join `SGBSTDN` to `STVMAJR` on the major code — the reader's eye flipping to the back of the book, made into a SQL JOIN.
+Banner has the same structure. The data tables (`SGBSTDN`, `SFRSTCR`, `PHRHIST`) use codes everywhere — major codes, registration status codes, disposition codes, fund codes, organization codes. The validation tables (`STVMAJR`, `STVRSTS`, `PTVEGRP`, `FTVFUND`, `FTVORGN`) are the glossary: one row per code, with the description. To get a human-readable major name out of a student record, you join `SGBSTDN` to `STVMAJR` on the major code — the reader's eye flipping to the back of the book, made into a SQL JOIN.
 
 The convention is so consistent that once you recognize the middle-letter pattern (`TV` in any Banner name), you know exactly what kind of table you are dealing with and how to use it. No guessing.
 
@@ -69,7 +69,7 @@ A validation table typically has at least these standard columns:
 
 **GTV* (General validation)** — cross-system code dictionaries. `GTVZIPC` (ZIP codes), `GTVSDAX` (cross-walk to external systems), `GTVINSTITUTION` (sister/parent institutions).
 
-**PTV*, FTV*, NTV*, ATV*** — same pattern in their respective systems. `PTVPDIS` for payroll disposition (see [[E3_phrhist_disp]]). `FTVORGN` for finance organizations, `FTVFUND` for fund codes.
+**PTV*, FTV*, NTV*, ATV*** — same pattern in their respective systems. `PTVEGRP` for employee groups. `FTVORGN` for finance organizations, `FTVFUND` for fund codes.
 
 {{figure:validation_join}}
 
@@ -84,7 +84,7 @@ A single `SGBSTDN` row on the left, one cell highlighted in coral: `SGBSTDN_MAJR
 **Look up a single code:**
 ```sql
 -- What does 'BIO' mean as a major code?
-SELECT stvmajr_code, stvmajr_desc, stvmajr_valid_a_ind
+SELECT stvmajr_code, stvmajr_desc, stvmajr_valid_major_ind
 FROM   stvmajr
 WHERE  stvmajr_code = 'BIO';
 ```
@@ -117,15 +117,15 @@ ORDER BY stvterm_code DESC;
 ```
 
 **Find which validation table serves a given code column:**
-Match the suffix. `SGBSTDN_MAJR_CODE_1` → look for `STVMAJR`. `SFRSTCR_RSTS_CODE` → look for `STVRSTS`. `PHRHIST_DISP` → look for `PTVPDIS`. The naming convention from [[A2_table_names]] makes this predictable: the column suffix and the validation table name are the same root.
+Match the suffix. `SGBSTDN_MAJR_CODE_1` → look for `STVMAJR`. `SFRSTCR_RSTS_CODE` → look for `STVRSTS`. `PEBEMPL_EGRP_CODE` → look for `PTVEGRP`. Not every code column has one: `PHRHIST_DISP` has no validation table (see [[E3_phrhist_disp]]). The naming convention from [[A2_table_names]] makes this predictable: the column suffix and the validation table name are the same root.
 
 ## Where intuition fails
 
 1. **Use `LEFT JOIN`, not `JOIN`, when joining to a validation table.** Some data rows carry codes that no longer exist in the validation table (codes retired without cleaning up the data). An inner join silently drops those rows. A `LEFT JOIN` keeps them and shows the description as NULL — which you can `COALESCE` to `'Unknown'` for the report. Dropping rows because their code is stale is silent data loss.
 
-2. **Validation tables sometimes have per-system validity flags.** `STVMAJR_VALID_A_IND` says whether the major is valid for the Admissions system. `STVMAJR_VALID_R_IND` says whether it is valid for Recruitment. A code may be valid in one system and not another. If you are filtering for "available majors in the Recruitment dropdown," check the right `_VALID_*_IND`.
+2. **Validation tables sometimes carry usage flags.** `STVMAJR_VALID_MAJOR_IND`, `STVMAJR_VALID_MINOR_IND` and `STVMAJR_VALID_CONCENTRATN_IND` say whether a code may be used as a major, a minor or a concentration. A code may be valid in one role and not another. If you are filtering for "majors a student can declare," check the right `_VALID_*_IND`.
 
-3. **Some validation tables are hierarchical.** `STVMAJR` has `STVMAJR_DEPT_CODE` (parent department) and `STVMAJR_COLL_CODE` (parent college). The validation table itself encodes the org-chart of majors. Use the parent columns for grouping reports without joining to a separate `STVDEPT` or `STVCOLL` table.
+3. **A validation table can point to another one, but not to the org chart.** `STVMAJR_CIPC_CODE` links a major to `STVCIPC`, the federal CIP classification. The major's department and college are not on `STVMAJR`: they live in the curriculum rules (`SORCMJR_DEPT_CODE`, `SOBCURR_COLL_CODE`) and on each student's curriculum record. Group by those, and join `STVDEPT` or `STVCOLL` for the descriptions.
 
 4. **The same code can mean different things in different columns.** `'A'` in `SGBSTDN_STST_CODE` means "Active Student"; `'A'` in `PEBEMPL_EMPL_STATUS` means "Active Employee"; `'A'` in `SFRSTCR_RSTS_CODE` might mean "Approved" depending on the installation. The code is scoped to its own validation table. Never compare codes across columns without joining each through its own STV*/GTV*.
 

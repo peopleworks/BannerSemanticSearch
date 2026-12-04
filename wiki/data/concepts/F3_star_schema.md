@@ -105,14 +105,14 @@ stays stable — the fact row's `position_key = 1042` keeps meaning "the
 position that was Director of IT during January 2024," even after the position
 code changes. And when a dimension attribute changes and you need to track the
 history, you create a new surrogate key for the new version — that is
-`[[F4_slowly_changing]]`, the next article.
+[[F4_slowly_changing]], the next article.
 
 **The grain** is the one-sentence contract that governs the fact table. It was
-declared in `[[G2_declare_the_grain]]`: one row of `fct_position_budget` means
+declared up front: one row of `fct_position_budget` means
 exactly one position, in one fund, during one month. Every column you add to
 the fact must be consistent with that grain. If you want to add a measure that
 is per-employee-per-pay-period, it belongs in a different fact table — a
-different star. See `[[G8_second_star]]` for that discussion.
+different star.
 
 {{figure:star_shape}}
 
@@ -188,7 +188,7 @@ ORDER BY total_budgeted DESC;
 ```
 
 Compare the join count here — two — to the Banner query in
-`[[F1_why_a_warehouse]]`. Three tables, a correlated `MAX()` subquery, and
+[[F1_why_a_warehouse]]. Three tables, a correlated `MAX()` subquery, and
 shared locks on live transaction rows. The star query has two joins, both
 against tiny dimension tables indexed on their primary keys. The only table
 that gets scanned is the fact — and the fact is columnar-friendly, read-only,
@@ -218,7 +218,7 @@ Four lessons the star teaches — usually the hard way:
    grains belong in two different fact tables. A position-month-budget fact and
    an employee-pay-period-payroll fact live at different grains — their rows
    represent different events. Joining them at query time is fine (that is what
-   conformed dimensions are for — see `[[G8_second_star]]`). Shoehorning both
+   conformed dimensions are for). Shoehorning both
    into one table produces rows that mean neither.
 
 4. **"Dimensions in the WHERE, measures in the SELECT."** This is the terse

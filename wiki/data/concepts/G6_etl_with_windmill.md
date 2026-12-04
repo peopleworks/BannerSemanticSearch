@@ -279,15 +279,25 @@ def main(watermark_nbbposn: str, watermark_nbrplbd: str,
                      f"CREATE TABLE {staging} (LIKE staging_pb_template "
                      f"INCLUDING ALL);")
         bcur.execute("""
-            SELECT pld.nbrplbd_posn, pld.nbrplbd_suff,
+            SELECT pld.nbrplbd_posn, pld.nbrplbd_fisc_code,
                    pld.nbrplbd_fund_code, pld.nbrplbd_orgn_code,
-                   pld.nbrplbd_percent, pld.nbrplbd_activity_date,
-                   pos.nbbposn_budget, pos.nbbposn_status
+                   pld.nbrplbd_percent,
+                   GREATEST(pld.nbrplbd_activity_date,
+                            tot.nbrptot_activity_date),
+                   pld.nbrplbd_budget, tot.nbrptot_status
             FROM   nbrplbd pld
+            JOIN   nbbfisc fy  ON fy.nbbfisc_code = pld.nbrplbd_fisc_code
+                              AND TO_DATE(:snap, 'YYYY-MM-DD')
+                                  BETWEEN fy.nbbfisc_begin_date
+                                      AND fy.nbbfisc_end_date
+            JOIN   nbrptot tot ON tot.nbrptot_posn      = pld.nbrplbd_posn
+                              AND tot.nbrptot_fisc_code = pld.nbrplbd_fisc_code
             JOIN   nbbposn pos ON pos.nbbposn_posn = pld.nbrplbd_posn
-            WHERE  pld.nbrplbd_activity_date > TO_DATE(:wm1, 'YYYY-MM-DD')
-               OR  pos.nbbposn_activity_date > TO_DATE(:wm2, 'YYYY-MM-DD')
-        """, wm1=watermark_nbrplbd, wm2=watermark_nbbposn)
+            WHERE  pld.nbrplbd_change_ind IS NULL
+              AND (pld.nbrplbd_activity_date > TO_DATE(:wm1, 'YYYY-MM-DD')
+               OR  tot.nbrptot_activity_date > TO_DATE(:wm1, 'YYYY-MM-DD')  -- NBRPTOT shares the NBRPLBD watermark
+               OR  pos.nbbposn_activity_date > TO_DATE(:wm2, 'YYYY-MM-DD'))
+        """, snap=snapshot_date, wm1=watermark_nbrplbd, wm2=watermark_nbbposn)
         for row in bcur:
             pcur.execute(f"INSERT INTO {staging} VALUES (%s, ...)", row)
             if max_activity is None or row[5] > max_activity:
@@ -320,8 +330,7 @@ def main(staging_table: str, snapshot_date: str,
             SELECT  dp.position_key, df.fund_key, dd.date_key,
                     COALESCE(de.employee_key, -1)   AS employee_key,
                     do_.org_key,
-                    ROUND(s.nbbposn_budget * s.nbrplbd_percent
-                          / 100.0 / 12.0, 2)         AS budgeted_amt,
+                    ROUND(s.nbrplbd_budget / 12.0, 2) AS budgeted_amt,
                     0.00                              AS actual_amt,
                     CURRENT_TIMESTAMP                 AS source_loaded_at
             FROM    {staging_table} s

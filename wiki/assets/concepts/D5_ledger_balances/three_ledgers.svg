@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 430" width="780" height="430" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>One account, three records</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="780" height="430" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">One account, three records</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic"><tspan font-family="Consolas, Menlo, Monaco, monospace">FGBTRND</tspan>, summed, must give <tspan font-family="Consolas, Menlo, Monaco, monospace">FGBGENL</tspan> and <tspan font-family="Consolas, Menlo, Monaco, monospace">FGBOPAL</tspan></text>
+  <line x1="24" y1="384" x2="756" y2="384" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="390.0" y="408" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="400">measured on one Banner installation: every key tied, two fiscal years</text>
+  <rect x="24" y="70" width="312" height="122" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="38" y="94" font-size="15" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">FGBGENL</text>
+  <text x="38" y="111" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the monthly statement</text>
+  <line x1="38" y1="121" x2="322" y2="121" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="38" y="140" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400">one row per fund, account, period</text>
+  <text x="38" y="157" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400">period 00 = beginning balance</text>
+  <text x="38" y="174" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400"><tspan font-family="Consolas, Menlo, Monaco, monospace">SUM_PERIODIC_DR</tspan>, <tspan font-family="Consolas, Menlo, Monaco, monospace">SUM_PERIODIC_CR</tspan></text>
+  <rect x="444" y="70" width="312" height="122" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="458" y="94" font-size="15" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">FGBOPAL</text>
+  <text x="458" y="111" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the year-to-date sheet</text>
+  <line x1="458" y1="121" x2="742" y2="121" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="458" y="140" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400">one row per fund, orgn, account, program</text>
+  <text x="458" y="157" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400"><tspan font-family="Consolas, Menlo, Monaco, monospace">00_YTD_ACTV ... 14_YTD_ACTV</tspan></text>
+  <text x="458" y="174" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400">column of period N = ending balance</text>
+  <rect x="234.0" y="253" width="312" height="122" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="248.0" y="277" font-size="15" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">FGBTRND</text>
+  <text x="248.0" y="294" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the register</text>
+  <line x1="248.0" y1="304" x2="532.0" y2="304" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="248.0" y="323" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400">one row per posting</text>
+  <text x="248.0" y="340" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400">ledger <tspan font-family="Consolas, Menlo, Monaco, monospace">G</tspan>: amount + <tspan font-family="Consolas, Menlo, Monaco, monospace">D</tspan> or <tspan font-family="Consolas, Menlo, Monaco, monospace">C</tspan></text>
+  <text x="248.0" y="357" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400">ledger <tspan font-family="Consolas, Menlo, Monaco, monospace">O</tspan>, field 03: amount already signed</text>
+  <line x1="317.0" y1="251" x2="180.0" y2="196" stroke="#e64a7a" stroke-width="2.0" marker-end="url(#ah-coral)"/>
+  <rect x="77.0" y="196.0" width="91" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="122.5" y="212.91" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">= every key</text>
+  <text x="36" y="242" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400">sum by fund, account, period</text>
+  <line x1="463.0" y1="251" x2="600.0" y2="196" stroke="#e64a7a" stroke-width="2.0" marker-end="url(#ah-coral)"/>
+  <rect x="612.0" y="196.0" width="91" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="657.5" y="212.91" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">= every key</text>
+  <text x="518.5999999999999" y="242" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="400">sum by fund, orgn, account, program</text>
+</svg>

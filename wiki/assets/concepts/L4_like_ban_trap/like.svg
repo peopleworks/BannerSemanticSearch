@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Two traps in one LIKE</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="400" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Two traps in one LIKE</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the underscore is a wildcard; the first letter is a guess</text>
+  <rect x="24" y="70" width="420" height="280" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="262" y="96" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">LIKE 'BAN_%'</text>
+  <text x="392" y="96" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">'BAN\_%' ESCAPE</text>
+  <text x="38" y="128" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">BAN_FINAID_C</text>
+  <text x="38" y="143" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">a class</text>
+  <rect x="224.0" y="111.0" width="76" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="262" y="127.4" font-size="10" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">matches</text>
+  <rect x="354.0" y="111.0" width="76" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="392" y="127.4" font-size="10" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">matches</text>
+  <text x="38" y="170" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">BAN_STUDENT_C</text>
+  <text x="38" y="185" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">a class</text>
+  <rect x="224.0" y="153.0" width="76" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="262" y="169.4" font-size="10" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">matches</text>
+  <rect x="354.0" y="153.0" width="76" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="392" y="169.4" font-size="10" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">matches</text>
+  <text x="38" y="212" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">BANINST1</text>
+  <text x="38" y="227" font-size="9.5" fill="#8a5208" text-anchor="start" font-weight="400" font-style="italic">schema account</text>
+  <rect x="224.0" y="195.0" width="76" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="262" y="211.4" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">matches</text>
+  <rect x="354.0" y="195.0" width="76" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="392" y="211.4" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">no</text>
+  <text x="38" y="254" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">BANJOBS</text>
+  <text x="38" y="269" font-size="9.5" fill="#8a5208" text-anchor="start" font-weight="400" font-style="italic">schema account</text>
+  <rect x="224.0" y="237.0" width="76" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="262" y="253.4" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">matches</text>
+  <rect x="354.0" y="237.0" width="76" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="392" y="253.4" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">no</text>
+  <text x="38" y="296" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">BANSECR</text>
+  <text x="38" y="311" font-size="9.5" fill="#8a5208" text-anchor="start" font-weight="400" font-style="italic">schema account</text>
+  <rect x="224.0" y="279.0" width="76" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="262" y="295.4" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">matches</text>
+  <rect x="354.0" y="279.0" width="76" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="392" y="295.4" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">no</text>
+  <text x="234" y="340" font-size="9.5" fill="#8a5208" text-anchor="middle" font-weight="400" font-style="italic">schema accounts counted as classes drop out of the direct grants</text>
+  <rect x="464" y="70" width="272" height="280" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="478" y="96" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800">Scope by GURAOBJ_SYSI_CODE</text>
+  <rect x="472.0" y="119.0" width="56" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="500" y="135.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">R</text>
+  <text x="538" y="136" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400">Financial Aid</text>
+  <rect x="472.0" y="169.0" width="56" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="500" y="185.57" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">M</text>
+  <text x="538" y="186" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400">Micro-Faids interface (FA)</text>
+  <text x="538" y="201" font-size="9.5" fill="#8a5208" text-anchor="start" font-weight="400" font-style="italic">missed by a first-letter rule</text>
+  <rect x="472.0" y="219.0" width="56" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="500" y="235.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">S</text>
+  <text x="538" y="236" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400">Student</text>
+  <rect x="472.0" y="269.0" width="56" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="500" y="285.57" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">local</text>
+  <text x="538" y="286" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400">custom forms, any letter</text>
+  <text x="538" y="301" font-size="9.5" fill="#8a5208" text-anchor="start" font-weight="400" font-style="italic">missed by a first-letter rule</text>
+  <text x="380.0" y="384" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">Ask GUVUACC how a grant was earned, and scope by system code, not by name.</text>
+</svg>

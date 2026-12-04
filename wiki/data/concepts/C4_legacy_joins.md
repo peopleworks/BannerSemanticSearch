@@ -99,14 +99,14 @@ LEFT JOIN stvmajr m ON m.stvmajr_code = g.sgbstdn_majr_code_1;
 SELECT s.spriden_id, m.stvmajr_desc
 FROM   sgbstdn g, stvmajr m
 WHERE  g.sgbstdn_majr_code_1 = m.stvmajr_code(+)
-  AND  m.stvmajr_valid_a_ind(+) = 'Y';     -- (+) preserves outer-join
+  AND  m.stvmajr_valid_major_ind(+) = 'Y';     -- (+) preserves outer-join
 
 -- ANSI rewrite: filter belongs INSIDE the ON clause
 SELECT s.spriden_id, m.stvmajr_desc
 FROM   sgbstdn g
 LEFT JOIN stvmajr m
        ON  m.stvmajr_code         = g.sgbstdn_majr_code_1
-       AND m.stvmajr_valid_a_ind  = 'Y';     -- filter in ON
+       AND m.stvmajr_valid_major_ind  = 'Y';     -- filter in ON
 ```
 
 **Case 3: the WHERE-vs-ON bug — same trap as E1:**
@@ -116,13 +116,13 @@ LEFT JOIN stvmajr m
 SELECT s.spriden_id, m.stvmajr_desc
 FROM   sgbstdn g, stvmajr m
 WHERE  g.sgbstdn_majr_code_1 = m.stvmajr_code(+)
-  AND  m.stvmajr_valid_a_ind = 'Y';     -- NO (+) — kills outer join
+  AND  m.stvmajr_valid_major_ind = 'Y';     -- NO (+) — kills outer join
 
 -- ANSI rewrite of the BUG (still wrong):
 SELECT s.spriden_id, m.stvmajr_desc
 FROM   sgbstdn g
 LEFT JOIN stvmajr m ON m.stvmajr_code = g.sgbstdn_majr_code_1
-WHERE  m.stvmajr_valid_a_ind = 'Y';     -- WHERE rejects NULL rows
+WHERE  m.stvmajr_valid_major_ind = 'Y';     -- WHERE rejects NULL rows
 ```
 
 The bug exists in BOTH dialects — see [[E1_phantom_inner_join]] for the full discussion. The fix in both: move the filter to ON.

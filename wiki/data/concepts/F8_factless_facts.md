@@ -6,7 +6,7 @@ title: "Factless Fact Tables — Events and Coverage"
 title_es: "Tablas de hechos sin medidas — eventos y cobertura"
 difficulty: 2
 tags: [warehouse, kimball, factless, coverage, sfrstcr, shrattr, registration, attendance]
-related: [F2_facts_dimensions, F3_star_schema, F7_three_fact_types, G9_registration_factless, G10_facilities_coverage]
+related: [F2_facts_dimensions, F3_star_schema, F7_three_fact_types]
 hook_en: "Some of the most valuable questions a warehouse can answer have no numbers in them: 'Which students registered for this course?' 'Which classrooms sat empty this term?' 'Which admitted applicants never enrolled?' A fact table with no measures sounds like a contradiction. It is not. It is the cleanest answer to the 'what happened' and 'what did not happen' questions that dollars-and-hours fact tables cannot touch."
 hook_es: "Algunas de las preguntas más valiosas que un warehouse puede responder no tienen números: '¿Qué estudiantes se inscribieron en este curso?' '¿Qué salones quedaron vacíos este semestre?' '¿Qué admitidos nunca se matricularon?' Una tabla de hechos sin medidas suena como una contradicción. No lo es. Es la respuesta más limpia a las preguntas de 'qué pasó' y 'qué no pasó' que las tablas de hechos con dólares y horas no pueden tocar."
 takeaway_en: "Factless facts capture the collision of dimension keys — what happened, and what was supposed to happen. Add a `count = 1` artifact so your SUM reads like English. Use event tables for what occurred; use coverage tables for what was in scope, whether it occurred or not."
@@ -126,8 +126,9 @@ of the event. Only events that occurred generate rows. The classic Kimball
 higher-ed example (Chapter 12) is Student Registration Events: one row per
 (term, student, course, faculty, declared major) combination. Banner source:
 `SFRSTCR`. Another is Student Attendance Events: one row per (student, date,
-course, faculty, facility) when the student attended. Banner source:
-`SHRATTR`. Event factless tables are naturally sparse — millions of possible
+course, faculty, facility) when the student attended. Source: wherever
+your site records attendance, often outside Banner Student (the LMS or an
+attendance-tracking module). Event factless tables are naturally sparse — millions of possible
 combinations, only a fraction realized.
 
 **Coverage factless — one row per (entity × period) in scope.** Every
@@ -253,7 +254,7 @@ Five lessons that catch teams off guard:
 
 2. **Coverage tables can explode in row count — be deliberate about the grain.**
    Facility coverage at (facility × day × hour-block × term) for 200 facilities
-   × 90 days × 16 hours × 4 terms = 11.5 million rows per year. The table is
+   × 90 days × 16 hours × 4 terms = about 1.15 million rows per year. The table is
    dense by design. That is predictable and manageable, but only if the grain
    is the coarsest level that still answers the business question. Hour-block,
    not minute. Day, not timestamp. If the question is "which classrooms sit

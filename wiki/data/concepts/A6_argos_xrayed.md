@@ -72,11 +72,11 @@ Knowing the X-ray view tells you where to look when something breaks. The SQL is
 
 Argos has three core building blocks. They are interlocked — each feeds into the next — but they are separately configurable, separately testable, and separately breakable.
 
-**The DataBlock — the container.** This is where the query lives. A DataBlock holds: the SQL query (the load-bearing part — the only part Oracle ever sees); parameter declarations (name, type, widget binding, default value); column-type metadata (text, number, date, with display width and format hints); and an optional named DataBlock identifier (used for `:dbn_*` cross-references in [[D1_argos_parameters]]). A DataBlock is the unit of REUSE — one DataBlock can feed multiple Reports (see [[D4_shared_datablocks]]). Change the DataBlock, and every consuming Report changes with it.
+**The DataBlock — the container.** This is where the query lives. A DataBlock holds: the SQL query (the load-bearing part — the only part Oracle ever sees); the form with its controls (each with a variable name, a control type and a default value); and column-type metadata (text, number, date, with display width and format hints). A DataBlock is the unit of REUSE — one DataBlock can feed multiple Reports (see [[D4_shared_datablocks]]). Change the DataBlock, and every consuming Report changes with it.
 
 **The Report — the layout.** Consumes a DataBlock's output rows and formats them for the user. A Report holds: the column-display order, widths, and headers; grouping and sub-totalling rules; page header/footer text and images; export format (CSV, PDF, Excel, HTML); and sub-report bindings for banded child sections (each sub-report is itself a Report consuming a child DataBlock).
 
-**The Parameters — the user controls.** The widgets at the top of the Report. Each Parameter: has a scope (`:main_*` / `:lcl_*` / `:dbn_*` — [[D1_argos_parameters]]); has a widget type (Edit Box, Drop Down, Date, Date Range, Check Box, Multi-Checkbox, Radio Button); has an options query (for dropdowns/multi-checkboxes) that populates the available values; has a declared data type that drives substitution quoting (see [[D2_argos_assembles]]); and has an optional default value and validation rules.
+**The Parameters — the user controls.** The controls on the DataBlock's form, shown above the report. Each control has a variable name that the SQL uses after a colon (`:main_DD_term_code` = form, control type, name; see [[D1_argos_parameters]]); a control type (edit box, drop-down, multi-column list, date, list box, check box, memo); for lists, a fixed set of choices or a query that fills them; and an optional default value. How the chosen values reach the SQL is [[D2_argos_assembles]].
 
 {{figure:anatomy}}
 
@@ -101,29 +101,29 @@ A single concrete example — a course-roster Argos object — shown as its thre
 
 **The DataBlock (the SQL + parameters):**
 ```sql
--- DataBlock "CourseRosterByTerm" — holds the SQL and
--- declares two parameters: a term dropdown and an optional
--- subject filter.
+-- DataBlock "CourseRosterByTerm": holds the SQL and two controls,
+-- a term drop-down and a subject edit box that defaults to * (all).
 SELECT r.sfrstcr_term_code,
        r.sfrstcr_crn,
-       r.sfrstcr_subj_code,
-       r.sfrstcr_crse_numb,
+       c.ssbsect_subj_code,
+       c.ssbsect_crse_numb,
        s.spriden_id,
        s.spriden_last_name,
        s.spriden_first_name
 FROM   sfrstcr r
+JOIN   ssbsect c                    -- subject and course live on the section
+       ON  c.ssbsect_term_code   = r.sfrstcr_term_code
+       AND c.ssbsect_crn         = r.sfrstcr_crn
 JOIN   spriden s
        ON  s.spriden_pidm        = r.sfrstcr_pidm
        AND s.spriden_change_ind  IS NULL
        AND s.spriden_entity_ind  = 'P'
 WHERE  r.sfrstcr_term_code = :main_DD_term_code
-  AND  (r.sfrstcr_subj_code = :main_EB_subj_code
-        OR :main_EB_subj_code IS NULL);
-
--- Parameters declared on this DataBlock:
---   :main_DD_term_code  (text, Drop Down, options from STVTERM)
---   :main_EB_subj_code  (text, Edit Box, optional default = NULL)
+  AND  (:main_EB_subj_code = '*'
+        OR c.ssbsect_subj_code = :main_EB_subj_code)
 ```
+
+The two controls on the form: `main_DD_term_code` (a drop-down filled from `STVTERM`) and `main_EB_subj_code` (an edit box whose default is `*`). In the SQL they appear with a colon; in the comments of a real DataBlock, write them without it, because Argos treats any `:name` in the text, comments included, as a variable to prompt for.
 
 **The Report (the layout that consumes the DataBlock):**
 ```
@@ -132,8 +132,8 @@ Report "Course Roster"
   Columns shown:
     - Term  (sfrstcr_term_code) - hidden if only one term
     - CRN   (sfrstcr_crn) - width 80
-    - Subject (sfrstcr_subj_code) - width 80
-    - Course# (sfrstcr_crse_numb) - width 80
+    - Subject (ssbsect_subj_code) - width 80
+    - Course# (ssbsect_crse_numb) - width 80
     - Student ID (spriden_id) - width 100
     - Student Name (combine last_name + ', ' + first_name) - width 200
   Grouping: by CRN (page break between courses)
@@ -166,7 +166,7 @@ The three parts are separate but interlocked — the Parameter flows into the Da
 
 2. **A DataBlock can be shared across Reports.** Changing the DataBlock changes EVERY consuming Report. If you add or remove a column from the DataBlock, every Report that references that column breaks. Use the BSS Argos export feature or the Argos designer's "where is this DataBlock used?" view before editing. See [[D4_shared_datablocks]].
 
-3. **Sub-reports are full Reports with their own DataBlocks.** A banded child section inside a parent Report is itself a complete Report+DataBlock+Parameters structure, just nested. `:lcl_*` parameters defined on the child are invisible to the parent. See [[D1_argos_parameters]] for the scope rules.
+3. **A banded layout repeats sections, but it reads one DataBlock.** Group and sub-detail bands inside a banded report repeat over the same DataBlock's rows; they are not separate DataBlocks with their own variables. In one production estate of about 1,150 DataBlocks, no query refers to a variable of another DataBlock. See [[D1_argos_parameters]].
 
 4. **Parameter options queries are separate from the main SQL.** The dropdown population query (e.g., "list every active term") runs at REPORT-OPEN time, not at run time. If a new term is added to STVTERM after the user opens the Report, the new term won't appear in the dropdown until the Report is re-opened. Refresh fixes it.
 

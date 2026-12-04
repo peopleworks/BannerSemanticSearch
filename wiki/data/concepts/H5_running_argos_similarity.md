@@ -73,7 +73,7 @@ You have an Argos catalog with hundreds of DataBlocks. You suspect there are dup
 
 What must already exist:
 
-- A **fresh Argos export** at `argos_tool/ArgosDoc/ai_data/*.json`. The tool reads ONLY this directory; it never touches the live catalog or the database.
+- A **fresh Argos export**, as one JSON file per DataBlock in a local folder. The tool reads ONLY that folder; it never touches the live catalog or the database.
 - The JSON must include `reports`, `visible_fields`, and `calculated_fields` keys. The 2026 export format has these; older formats may leave v2 cost signals empty.
 - **Python 3.x**, standard library only. No external dependencies.
 
@@ -98,7 +98,7 @@ Default: `--threshold 0.50`, `--top 200`. Right starting point.
 Expected stdout (your numbers will differ):
 
 ```text
-Loading DataBlocks from .../argos_tool/ArgosDoc/ai_data ...
+Loading DataBlocks from ./datablocks ...
   loaded 670 DataBlocks
   orphan DataBlocks (zero consumers): 6
   consumer distribution: max 11, mean 1.6

@@ -240,8 +240,8 @@ Five lessons that separate a useful semantic layer from a confusing one:
    question because the measure is defined in exactly one place.
 
 3. **Dimensions belong to the warehouse; hierarchies belong to the semantic
-   layer.** The warehouse stores `dim_date` with `fiscal_year`, `fiscal_
-   quarter`, `fiscal_month`, `full_date`. The hierarchical relationship — that
+   layer.** The warehouse stores `dim_date` with `fiscal_year`, 
+   `fiscal_quarter`, `fiscal_month`, `full_date`. The hierarchical relationship — that
    `fiscal_month` rolls up into `fiscal_quarter` which rolls up into
    `fiscal_year` — is declared in the semantic model. The warehouse has the
    values; the model has the relationships. If you encode the hierarchy in the

@@ -6,7 +6,7 @@ title: "What One College Actually Reports Today — and Where the Warehouse Shou
 title_es: "Lo que una institución reporta hoy — y dónde debe aterrizar primero el warehouse"
 difficulty: 1
 tags: [argos, evidence, warehouse-strategy, prioritization]
-related: [F1_why_a_warehouse, G1_first_star, A6_argos_xrayed]
+related: [F1_why_a_warehouse, F6_semantic_layer, A6_argos_xrayed]
 hook_en: "Before you draw your first star, look at what the campus already prints every week. The Argos folder will tell you which warehouse to build first — and the answer is not the one you expected."
 hook_es: "Antes de dibujar tu primera estrella, mira lo que el campus ya imprime cada semana. La carpeta de Argos te dice qué warehouse construir primero — y la respuesta no es la que esperabas."
 takeaway_en: "Before you build a dimension, count the reports it would replace."
@@ -77,11 +77,10 @@ you will end up with a beautiful kitchen that does not match the orders.
 
 ## What it really is
 
-The sibling project [argos_tool](#) parses every `.argosexport` bundle
-exported from our college's production Argos server. For each DataBlock — the
+An internal script parses every `.argosexport` bundle exported from our
+college's production Argos server. For each DataBlock — the
 unit of an Argos report — it pulls the SQL, the matched Banner objects, and
-the report variants that share it. The output is one JSON per DataBlock at
-`argos_tool/ArgosDoc/ai_data/`.
+the report variants that share it. The output is one JSON file per DataBlock.
 
 The script `src/argos_ingest.py` in this wiki rolls those JSONs into one
 catalog: `data/argos_catalog.json`. Three numbers come out of it:
@@ -135,7 +134,7 @@ The catalog is one command:
 python src/argos_ingest.py
 ```
 
-It reads `../../argos_tool/ArgosDoc/ai_data/*.json` and writes
+It reads those per-DataBlock JSON files and writes
 `data/argos_catalog.json`. The figures on this page read that catalog at
 build time, so re-running `src/figures.py` after the next Argos export
 refreshes both the bar chart and the domain breakdown without touching the
@@ -164,9 +163,9 @@ Three things in the catalog will surprise the warehouse builder.
    domains divide the catalog into reasonably comparable slices. Whichever
    star ships first will leave at least two thirds of Argos still running
    against Banner. "Pick the busiest area" gives no clear winner here, so
-   the first-star decision has to be made on other criteria — see
-   [[G1_pick_a_process]] for what those criteria are and why
-   Position & Budget wins them at our college.
+   the first-star decision has to be made on other criteria. At our
+   college, Position & Budget wins them; the warehouse guide, still in
+   progress, explains which criteria and why.
 
 2. **`SPRIDEN` is everywhere.** It appears in roughly one of every three
    reports. The corollary: any warehouse worth building has a strong
@@ -199,7 +198,7 @@ Three things in the catalog will surprise the warehouse builder.
 
 The catalog is a *priority signal*, not an instruction. It tells you what
 the campus prints. The strategy of which fact to model first is its own
-decision, and the next article picks it up.
+decision, and the warehouse guide, still in progress, takes it up.
 
 ## The one-sentence takeaway
 

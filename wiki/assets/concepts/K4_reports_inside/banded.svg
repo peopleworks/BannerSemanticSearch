@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Inside a Banded report</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="470" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Inside a Banded report</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">base64 that decodes to a Delphi form; every link to the data is a name written as text</text>
+  <rect x="23.999999999999993" y="67.0" width="104.2" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="76.1" y="83.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">&lt;Banded&gt;&lt;Data&gt;</text>
+  <line x1="132.2" y1="80" x2="154.2" y2="80" stroke="#1e293b" stroke-width="1.8" marker-end="url(#ah-ink)"/>
+  <rect x="158.2" y="67.0" width="154.6" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="235.5" y="83.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">base64, no '=' padding</text>
+  <line x1="316.79999999999995" y1="80" x2="338.79999999999995" y2="80" stroke="#1e293b" stroke-width="1.8" marker-end="url(#ah-ink)"/>
+  <rect x="342.79999999999995" y="67.0" width="192.4" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
+  <text x="438.99999999999994" y="83.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Delphi form text, CRLF lines</text>
+  <rect x="24" y="110" width="380" height="34" rx="6" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="34" y="125" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800">Pageheader</text>
+  <text x="34" y="138" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">TQRDesignBand  rbPageHeader</text>
+  <rect x="24" y="150" width="380" height="34" rx="6" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="34" y="165" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800">Columnheader</text>
+  <text x="34" y="178" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">TQRDesignBand  rbColumnHeader</text>
+  <rect x="24" y="190" width="380" height="34" rx="6" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="34" y="205" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800">Group_Header_Subject</text>
+  <text x="34" y="218" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">TQRDesignGroup  ArgosData.SUBJECT</text>
+  <rect x="24" y="230" width="380" height="58" rx="6" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="34" y="245" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800">Detailband</text>
+  <text x="34" y="258" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">TQRDesignBand  rbDetail</text>
+  <rect x="34.0" y="262.0" width="36.8" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="52.4" y="278.23" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">TERM</text>
+  <rect x="76.8" y="262.0" width="53.9" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="103.75" y="278.23" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">SUBJECT</text>
+  <rect x="136.7" y="262.0" width="48.199999999999996" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="160.79999999999998" y="278.23" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">COURSE</text>
+  <rect x="190.89999999999998" y="262.0" width="71.0" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
+  <text x="226.39999999999998" y="278.23" font-size="9.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">SEATS_OPEN</text>
+  <rect x="24" y="294" width="380" height="34" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="34" y="309" font-size="11" fill="#8a5208" text-anchor="start" font-weight="800">Band2 (loop band)</text>
+  <text x="34" y="322" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">TQRDesignLoopband  Height = 1</text>
+  <rect x="24" y="334" width="380" height="34" rx="6" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="34" y="349" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800">Group_Footer_Subject</text>
+  <text x="34" y="362" font-size="9.5" fill="#6b7280" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">TQRDesignBand  rbGroupFooter</text>
+  <rect x="430" y="110" width="306" height="62" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="442" y="132" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">DataField = 'SEATS_OPEN'</text>
+  <text x="442" y="150" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">print this column</text>
+  <rect x="430" y="182" width="306" height="62" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="442" y="204" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Expression = 'Sum(ArgosData.SEATS_OPEN)'</text>
+  <text x="442" y="222" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">an Argos expression over the data</text>
+  <rect x="430" y="254" width="306" height="76" rx="8" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="442" y="276" font-size="10.5" fill="#8a5208" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">SETFONTCOLOR('QRDBText4', ...)</text>
+  <text x="442" y="294" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">an Argos function; names a component</text>
+  <text x="442" y="309" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">as text; mark it CanPrint = False</text>
+  <line x1="404" y1="259.0" x2="428" y2="141" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="404" y1="351.0" x2="428" y2="213" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="404" y1="311.0" x2="428" y2="292" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="430" y="346" width="306" height="44" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="442" y="373" font-size="9.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">query columns: TERM, SUBJECT, COURSE, SEATS_OPEN</text>
+  <line x1="583" y1="332" x2="583" y2="344" stroke="#e64a7a" stroke-width="2.0" marker-end="url(#ah-coral)"/>
+  <text x="380.0" y="446" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">Rename a column and every name that pointed at it points at nothing, without a message.</text>
+</svg>

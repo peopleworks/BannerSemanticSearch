@@ -96,7 +96,7 @@ JOIN   spriden s
        ON  s.spriden_pidm        = p.phrhist_pidm
        AND s.spriden_change_ind  IS NULL
        AND s.spriden_entity_ind  = 'P'
-WHERE  p.phrhist_disp = 'P'
+WHERE  p.phrhist_disp >= '60'          -- final pay events only (E3 explains the codes)
   AND  p.phrhist_activity_date >= ADD_MONTHS(SYSDATE, -12)
   AND  ROWNUM <= 100
 ORDER BY p.phrhist_activity_date DESC;

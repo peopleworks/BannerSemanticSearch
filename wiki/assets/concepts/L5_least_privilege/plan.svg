@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 458" width="760" height="458" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Two DataBlocks for a dean, two ways</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="458" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Two DataBlocks for a dean, two ways</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the engine's answers on the invented model: same person, same two targets</text>
+  <rect x="24" y="70" width="348" height="324" rx="12" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="40" y="94" font-size="12.5" fill="#8a5208" text-anchor="start" font-weight="800">One group for both targets</text>
+  <text x="40" y="112" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">option 1: the single group with the fewest extras</text>
+  <rect x="40.0" y="127.0" width="123.1" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="101.55" y="143.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Scheduling-Office</text>
+  <text x="173.1" y="144" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400">3 members</text>
+  <text x="40" y="176" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700">gives both targets</text>
+  <rect x="40.0" y="183.0" width="148.29999999999998" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="114.14999999999999" y="199.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Section Seats by Term</text>
+  <rect x="40.0" y="213.0" width="148.29999999999998" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="114.14999999999999" y="229.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Exam Schedule by Term</text>
+  <text x="40" y="262" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700">and 3 more DataBlocks</text>
+  <rect x="39.99999999999999" y="269.0" width="97.89999999999999" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="88.94999999999999" y="285.57" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Course Roster</text>
+  <text x="147.89999999999998" y="286" font-size="10" fill="#8a5208" text-anchor="start" font-weight="700" font-style="italic">sensitive: a student roster</text>
+  <rect x="40.0" y="299.0" width="148.29999999999998" height="26" rx="13.0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="114.14999999999999" y="315.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Cross-Listed Sections</text>
+  <rect x="40.00000000000001" y="329.0" width="116.8" height="26" rx="13.0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="98.4" y="345.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Room Use by Term</text>
+  <text x="40" y="382" font-size="10.5" fill="#8a5208" text-anchor="start" font-weight="700" font-style="italic">the fewest extras, and the wrong kind</text>
+  <rect x="388" y="70" width="348" height="324" rx="12" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="404" y="94" font-size="12.5" fill="#e64a7a" text-anchor="start" font-weight="800">One group per target</text>
+  <text x="404" y="112" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the plan: the standard group, else the fewest extras</text>
+  <rect x="404.0" y="127.0" width="148.29999999999998" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="478.15" y="143.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Section Seats by Term</text>
+  <line x1="558.3" y1="140" x2="580.3" y2="140" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ah-ink)"/>
+  <rect x="586.3" y="127.0" width="104.2" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="638.4" y="143.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Academic-Staff</text>
+  <text x="404" y="166" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">standard: holds 18 of the 19 who can run it (95%)</text>
+  <rect x="404.0" y="187.0" width="148.29999999999998" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="478.15" y="203.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Exam Schedule by Term</text>
+  <line x1="558.3" y1="200" x2="580.3" y2="200" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ah-ink)"/>
+  <rect x="586.3" y="187.0" width="97.89999999999999" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="635.25" y="203.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Exam-Planners</text>
+  <text x="404" y="226" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">no group holds 90% of its 11: fewest extras, +0</text>
+  <text x="404" y="262" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="700">and 4 more DataBlocks, none sensitive</text>
+  <rect x="404.0" y="269.0" width="154.6" height="26" rx="13.0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="481.3" y="285.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Course Catalog Summary</text>
+  <rect x="566.6" y="269.0" width="148.29999999999998" height="26" rx="13.0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="640.75" y="285.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Enrollment by Program</text>
+  <rect x="404.0" y="299.0" width="116.8" height="26" rx="13.0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="462.4" y="315.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Room Use by Term</text>
+  <rect x="528.8" y="299.0" width="97.89999999999999" height="26" rx="13.0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="577.75" y="315.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Term Calendar</text>
+  <text x="404" y="354" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">what every Academic-Staff member already runs</text>
+  <text x="404" y="382" font-size="10.5" fill="#e64a7a" text-anchor="start" font-weight="700" font-style="italic">more extras, and the kind peers already hold</text>
+  <text x="380.0" y="420" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">Count the kind of access and who else holds it, not only the number of extras.</text>
+  <text x="380.0" y="438" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="400" font-style="italic">When a grant must be written: View on the folders of the path, Execute on the DataBlock, never on a folder.</text>
+</svg>

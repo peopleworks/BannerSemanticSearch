@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 524" width="760" height="524" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>The DataBlock payload, part by part</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="524" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">The payload, part by part</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">every &lt;datablock&gt; has these six children, in this order</text>
+  <rect x="24" y="72" width="240" height="40" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="36" y="90" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">information</text>
+  <text x="36" y="105" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">builder version, company, date</text>
+  <rect x="24" y="120" width="240" height="40" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="36" y="138" font-size="12" fill="#e64a7a" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">query</text>
+  <text x="36" y="153" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">free SQL or a designer model</text>
+  <rect x="24" y="168" width="240" height="40" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="36" y="186" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">parameter_queries</text>
+  <text x="36" y="201" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">hidden variables (about 2%)</text>
+  <rect x="24" y="216" width="240" height="40" rx="8" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="234" font-size="12" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Pictures</text>
+  <text x="36" y="249" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">empty in every DataBlock measured</text>
+  <rect x="24" y="264" width="240" height="40" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="36" y="282" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Forms</text>
+  <text x="36" y="297" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">the parameter form (see K3)</text>
+  <rect x="24" y="312" width="240" height="40" rx="8" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="330" font-size="12" fill="#6b7280" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">ExecutionOrder</text>
+  <text x="36" y="345" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">empty in every DataBlock measured</text>
+  <rect x="300" y="72" width="436" height="196" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="314" y="96" font-size="13" fill="#e64a7a" text-anchor="start" font-weight="800">Free SQL (84%)</text>
+  <text x="314" y="120" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">&lt;query FreeType="True" ExpectRecordSet="True"&gt;</text>
+  <rect x="314.0" y="133.0" width="198.7" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="413.35" y="149.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">visible_field: one per column</text>
+  <rect x="520.7" y="133.0" width="129.39999999999998" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="585.4000000000001" y="149.57" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Sql: the statement</text>
+  <text x="314" y="182" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">lines inside the SQL that Argos itself reads:</text>
+  <rect x="314.0" y="193.0" width="91.6" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="359.8" y="209.57" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">--$addfilter</text>
+  <rect x="411.6" y="193.0" width="91.6" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="457.40000000000003" y="209.57" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">--$newfilter</text>
+  <rect x="509.2000000000001" y="193.0" width="97.89999999999999" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="558.1500000000001" y="209.57" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">--$beginorder</text>
+  <rect x="613.1" y="193.0" width="85.3" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="655.75" y="209.57" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">--$endorder</text>
+  <text x="314" y="248" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400">searchable as text; the markers are where each report adds its filter</text>
+  <rect x="300" y="288" width="436" height="150" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="314" y="312" font-size="13" fill="#1e293b" text-anchor="start" font-weight="800">Designer model (15%)</text>
+  <text x="314" y="336" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">&lt;query&gt;   no FreeType, no &lt;Sql&gt;</text>
+  <rect x="314.0" y="349.0" width="46.0" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="337.0" y="365.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">table</text>
+  <rect x="366.0" y="349.0" width="118.0" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="425.0" y="365.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Conditional_Group</text>
+  <rect x="490.0" y="349.0" width="94.0" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="537.0" y="365.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">orderby_field</text>
+  <rect x="590.0" y="349.0" width="94.0" height="26" rx="13.0" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="637.0" y="365.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">visible_field</text>
+  <rect x="314" y="384" width="408" height="40" rx="8" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="326" y="402" font-size="10.5" fill="#8a5208" text-anchor="start" font-weight="700">Argos builds the SQL at run time:</text>
+  <text x="326" y="417" font-size="10.5" fill="#8a5208" text-anchor="start" font-weight="400">a text search over the export misses these</text>
+  <text x="300" y="462" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">Other (2%): dashboards and blocks made only of hidden queries.</text>
+  <path d="M264,136 Q280.0,142.0 296,160" fill="none" stroke="#e64a7a" stroke-width="2.0" marker-end="url(#ah-coral)"/>
+  <path d="M264,146 Q280.0,259.0 296,352" fill="none" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <text x="380.0" y="502" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">Treat the SQL as the truth; keep the --$ lines; the model kind must run to become SQL.</text>
+</svg>

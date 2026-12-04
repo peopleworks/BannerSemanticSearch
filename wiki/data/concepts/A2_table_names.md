@@ -61,7 +61,7 @@ Banner table names follow a positional convention — typically 7 characters, oc
 - **Positions 2-3 — Application within the system.** Varies by area. In Student: `B` for Banner base, `F` for Registration (`SFRSTCR`), `G` for General Person/Student (`SGBSTDN`, `SGRADVR`), `H` for Academic History (`SHRGRDE`), `R` for Course catalog (`SCBCRSE`), `P` for Person (`SPRIDEN`, `SPRADDR`). In Finance: `TV` for validation, `TB` for base tables.
 - **Positions 4-7 — Object.** Names the specific record. `B*` = base/master table (`NBBPOSN`). `R*` = repeating/detail/rules table. `TV` = validation lookup (`STVTERM`, `STVMAJR`). `V*` = view. Common suffixes: `IDEN` (identification), `EMPL` (employee), `STDN` (student), `POSN` (position), `TERM` (term), `CRSE` (course).
 
-There is a valuable sub-convention: any table name with `TV` in the middle two positions (`*TV*`) is a validation lookup table. `STVTERM` = Student validation TERM. `GTVZIPC` = General validation ZIP Code. `PTVPDIS` = Payroll validation disposition. See [[A3_validation_tables]] for the deep dive.
+There is a valuable sub-convention: any table name with `TV` in the middle two positions (`*TV*`) is a validation lookup table. `STVTERM` = Student validation TERM. `GTVZIPC` = General validation ZIP Code. `PTVEGRP` = Payroll validation Employee GRouP. See [[A3_validation_tables]] for the deep dive.
 
 {{figure:prefix_anatomy}}
 

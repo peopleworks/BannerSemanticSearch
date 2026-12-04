@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>A Datablock.Run call, step by step</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="560" rx="16" fill="#fdf6ec"/>
+  <text x="40" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">A Datablock.Run call, step by step</text>
+  <text x="40" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the same server path a Web Viewer run takes, minus the screen</text>
+  <rect x="40" y="72" width="340" height="50" rx="9" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="54" y="93" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">1. Your call</text>
+  <text x="54" y="111" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">path + Inputs + maxRecords + format</text>
+  <line x1="80" y1="124" x2="80" y2="141" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="40" y="144" width="340" height="50" rx="9" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="54" y="165" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">2. MAPS login</text>
+  <text x="54" y="183" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">HTTP Basic, an ordinary Argos account</text>
+  <line x1="80" y1="196" x2="80" y2="213" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="40" y="216" width="340" height="50" rx="9" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="54" y="237" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">3. The DataBlock, by path</text>
+  <text x="54" y="255" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">Folder.Subfolder.Name, spaces as +</text>
+  <line x1="80" y1="268" x2="80" y2="285" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="40" y="288" width="340" height="50" rx="9" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="54" y="309" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">4. The form's binding</text>
+  <text x="54" y="327" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">each input name = a bind in the SQL</text>
+  <line x1="80" y1="340" x2="80" y2="357" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="40" y="360" width="340" height="50" rx="9" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="54" y="381" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">5. The SQL, on its own connection</text>
+  <text x="54" y="399" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">the connection the DataBlock carries</text>
+  <line x1="80" y1="412" x2="80" y2="429" stroke="#1e293b" stroke-width="2.0" marker-end="url(#ah-ink)"/>
+  <rect x="40" y="432" width="340" height="50" rx="9" fill="#fffdf8" stroke="#1e293b" stroke-width="1.4"/>
+  <text x="54" y="453" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">6. Rows back as JSON</text>
+  <text x="54" y="471" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">{"rows": [ {column: value}, ... ]}</text>
+  <rect x="410" y="144" width="310" height="50" rx="9" fill="#dde2ea" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="422" y="165" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">No login: 401, and a plain-text body</text>
+  <text x="422" y="182" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">under a JSON content type</text>
+  <line x1="380" y1="169.0" x2="410" y2="169.0" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="410" y="216" width="310" height="50" rx="9" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="422" y="237" font-size="11" fill="#8a5208" text-anchor="start" font-weight="700">Every run by path updates the</text>
+  <text x="422" y="254" font-size="11" fill="#8a5208" text-anchor="start" font-weight="700">DataBlock's last-run date</text>
+  <line x1="380" y1="241.0" x2="410" y2="241.0" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="410" y="288" width="310" height="50" rx="9" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="422" y="309" font-size="11" fill="#8a5208" text-anchor="start" font-weight="700">A list sent as a string, or an empty</text>
+  <text x="422" y="326" font-size="11" fill="#8a5208" text-anchor="start" font-weight="700">list: rows:[] with HTTP 200</text>
+  <line x1="380" y1="313.0" x2="410" y2="313.0" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="410" y="432" width="310" height="50" rx="9" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="422" y="453" font-size="11" fill="#8a5208" text-anchor="start" font-weight="700">Exactly maxRecords rows back:</text>
+  <text x="422" y="470" font-size="11" fill="#8a5208" text-anchor="start" font-weight="700">treat it as truncated</text>
+  <line x1="380" y1="457.0" x2="410" y2="457.0" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="380.0" y="542" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">A quiet failure still answers 200: check the row count, never only the status.</text>
+</svg>

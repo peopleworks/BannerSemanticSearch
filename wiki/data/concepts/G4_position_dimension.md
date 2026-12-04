@@ -65,10 +65,11 @@ You should have:
   Watch-Out section.
 - **Familiarity with `NBBPOSN`** — the position master table. Open one
   row in your SQL tool and look at the columns: `nbbposn_posn`,
-  `nbbposn_title`, `nbbposn_pcls_code`, `nbbposn_pcat_code`,
-  `nbbposn_status`, `nbbposn_eclass_code`, plus the effective-date
-  pattern Banner uses for almost every master table (see
-  [[A5_effective_dating]] and [[B3_effective_max]]).
+  `nbbposn_title`, `nbbposn_pcls_code`, `nbbposn_ecls_code`,
+  `nbbposn_table`, `nbbposn_grade`, `nbbposn_status`. Unlike most
+  Banner master tables (see [[A5_effective_dating]]), `NBBPOSN` keeps
+  only today's values, with no effective date. That is exactly why the
+  warehouse has to keep the history itself.
 - **Confirmation that your warehouse target supports SCD-friendly
   patterns** — specifically, that `effective_end_date` can be `NULL`
   (or a far-future sentinel like `9999-12-31`) without breaking the
@@ -110,11 +111,10 @@ CREATE TABLE dim_position (
     -- classification
     pclass_code             VARCHAR(8),                 -- NBBPOSN_PCLS_CODE
     pclass_desc             VARCHAR(60),
-    pcat_code               VARCHAR(8),                 -- pay category
     eclass_code             VARCHAR(4),                 -- employee class (F/P)
-    salary_grade            VARCHAR(8),
+    salary_grade            VARCHAR(8),                 -- NBBPOSN_GRADE
     -- status
-    position_status         VARCHAR(2)  NOT NULL,       -- A/F/C/Q (Active/Frozen/Cancelled/Quasi)
+    position_status         VARCHAR(2)  NOT NULL,       -- NBBPOSN_STATUS, e.g. A, C, I
     is_active               BOOLEAN     NOT NULL,
     -- provenance
     source_updated_at       TIMESTAMP   NOT NULL        -- when ETL last touched
@@ -138,7 +138,7 @@ otherwise hides for months.
 -- date if creation is unknown), current_flag = TRUE, end = NULL.
 INSERT INTO dim_position (
     position_key, effective_start_date, effective_end_date, current_flag,
-    position_code, position_title, pclass_code, pcat_code, eclass_code,
+    position_code, position_title, pclass_code, salary_grade, eclass_code,
     position_status, is_active, source_updated_at)
 SELECT  nextval('dim_position_key_seq')          AS position_key,
         COALESCE(nbbposn_activity_date,
@@ -148,8 +148,8 @@ SELECT  nextval('dim_position_key_seq')          AS position_key,
         nbbposn_posn                             AS position_code,
         nbbposn_title                            AS position_title,
         nbbposn_pcls_code                        AS pclass_code,
-        nbbposn_pcat_code                        AS pcat_code,
-        nbbposn_eclass_code                      AS eclass_code,
+        nbbposn_grade                            AS salary_grade,
+        nbbposn_ecls_code                        AS eclass_code,
         nbbposn_status                           AS position_status,
         (nbbposn_status = 'A')                   AS is_active,
         CURRENT_TIMESTAMP                        AS source_updated_at
@@ -163,14 +163,14 @@ one — that is the Type 2 dance:
 
 ```sql
 -- Find positions whose source row differs from our current version.
--- A change in any of (title, pclass, pcat, eclass, status) triggers
+-- A change in any of (title, pclass, grade, eclass, status) triggers
 -- a new SCD version.
 WITH banner_now AS (
     SELECT nbbposn_posn        AS position_code,
            nbbposn_title        AS title,
            nbbposn_pcls_code    AS pclass,
-           nbbposn_pcat_code    AS pcat,
-           nbbposn_eclass_code  AS eclass,
+           nbbposn_grade        AS grade,
+           nbbposn_ecls_code    AS eclass,
            nbbposn_status       AS status
     FROM   banner.nbbposn),
 changed AS (
@@ -179,9 +179,9 @@ changed AS (
     JOIN   dim_position d
            ON d.position_code = b.position_code
           AND d.current_flag  = TRUE
-    WHERE  (d.position_title, d.pclass_code, d.pcat_code,
+    WHERE  (d.position_title, d.pclass_code, d.salary_grade,
             d.eclass_code, d.position_status)
-        <> (b.title, b.pclass, b.pcat, b.eclass, b.status))
+        <> (b.title, b.pclass, b.grade, b.eclass, b.status))
 -- Step 1: retire the old version.
 UPDATE dim_position
 SET    current_flag = FALSE,
@@ -192,10 +192,10 @@ WHERE  current_flag = TRUE
 -- Step 2: insert the new version.
 INSERT INTO dim_position (
     position_key, effective_start_date, effective_end_date, current_flag,
-    position_code, position_title, pclass_code, pcat_code, eclass_code,
+    position_code, position_title, pclass_code, salary_grade, eclass_code,
     position_status, is_active, source_updated_at)
 SELECT  nextval('dim_position_key_seq'), CURRENT_DATE, NULL, TRUE,
-        c.position_code, c.title, c.pclass, c.pcat, c.eclass,
+        c.position_code, c.title, c.pclass, c.grade, c.eclass,
         c.status, (c.status = 'A'), CURRENT_TIMESTAMP
 FROM    changed c;
 ```

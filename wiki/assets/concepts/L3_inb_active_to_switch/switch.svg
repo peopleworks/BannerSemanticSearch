@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>INB_ACTIVE_TO is a switch</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="360" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Three possible values, two in use</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">GURLOGN_INB_ACTIVE_TO where nobody schedules an end date</text>
+  <rect x="24" y="74" width="220" height="96" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="38" y="100" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">empty (NULL)</text>
+  <text x="38" y="124" font-size="11" fill="#1e293b" text-anchor="start" font-weight="400">login on</text>
+  <text x="38" y="146" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400">grants attached</text>
+  <rect x="270" y="74" width="220" height="96" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="284" y="100" font-size="12.5" fill="#8a5208" text-anchor="start" font-weight="800">a past date</text>
+  <text x="284" y="124" font-size="11" fill="#1e293b" text-anchor="start" font-weight="400">login switched off</text>
+  <text x="284" y="146" font-size="11" fill="#8a5208" text-anchor="start" font-weight="700">grants STILL attached</text>
+  <rect x="516" y="74" width="220" height="96" rx="10" fill="#fffdf8" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="530" y="100" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="800">a future date</text>
+  <text x="530" y="124" font-size="11" fill="#1e293b" text-anchor="start" font-weight="400">a scheduled end</text>
+  <text x="530" y="146" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400">none in the instance measured</text>
+  <rect x="24" y="204" width="712" height="40" rx="8" fill="#fdf6ec" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="380.0" y="229" font-size="11" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">AND (gurlogn_inb_active_to IS NULL OR gurlogn_inb_active_to &gt;= SYSDATE)</text>
+  <line x1="134" y1="172" x2="134" y2="202" stroke="#e64a7a" stroke-width="2" marker-end="url(#ah-coral)"/>
+  <line x1="380" y1="246" x2="380" y2="282" stroke="#f59e0b" stroke-width="2" marker-end="url(#ah-amber)"/>
+  <text x="134" y="264" font-size="11" fill="#e64a7a" text-anchor="middle" font-weight="700">kept: every login that is on</text>
+  <text x="380" y="300" font-size="11" fill="#8a5208" text-anchor="middle" font-weight="700">dropped: every login switched off,</text>
+  <text x="380" y="316" font-size="11" fill="#8a5208" text-anchor="middle" font-weight="700">with every grant it still holds</text>
+  <text x="380.0" y="346" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">Report the switch as a column; never filter on it.</text>
+</svg>

@@ -487,7 +487,7 @@ def g4_position_anatomy(lang: str = "en") -> str:
         370, 212, 310, "CLASSIFICATION", AMBER_T, AMBER_D,
         [("pclass_code", "E32"),
          ("eclass_code", "F"),
-         ("pcat_code", "ADMIN")])
+         ("salary_grade", "12")])
     s += group_box(
         40, 324, 310, "STATUS", INK_T, INK,
         [("position_status", "A"),
@@ -1129,7 +1129,7 @@ def g7_reconciliation_cycle(lang: str = "en") -> str:
     s += rrect(left_x + 18, top_y + 66, box_w - 36, 34, 8,
                CREAM, LINE, 1.0)
     s += text(left_x + 30, top_y + 87,
-              "SUM(nbbposn_budget * pld.percent / 100)",
+              "SUM(nbrplbd_budget) by fund, fiscal year",
               9.2, INK, weight="800", mono=True)
 
     s += rrect(right_x, top_y, box_w, top_h, 14, PAPER, INK, 1.8)
@@ -1263,7 +1263,7 @@ def g7_discrepancy_diagnosis(lang: str = "en") -> str:
 
     questions = (
         (132, 290, "all funds in both sides?"),
-        (360, 290, "back-dated NBRPLBD?"),
+        (360, 290, "split changed in place?"),
         (588, 290, "single-fund rounding?"),
     )
     for cx, cy, label in questions:
@@ -2132,7 +2132,7 @@ def a3_validation_join(lang: str = "en") -> str:
         (right_x + 18, card_y + 58, 132, "stvmajr_code", "'BIO'",
          CORAL_T, CORAL),
         (right_x + 158, card_y + 58, 98, "desc", "'Biology'", PAPER, INK),
-        (right_x + 18, card_y + 94, 176, "valid_a_ind", "'Y'", PAPER, INK),
+        (right_x + 18, card_y + 94, 176, "valid_major_ind", "'Y'", PAPER, INK),
     )
     for x, y, w, label, value, fill, stroke in left_cells + right_cells:
         s += rrect(x, y, w, 26, 7, fill, stroke, 1.25)
@@ -2180,7 +2180,7 @@ def a4_schema_map(lang: str = "en") -> str:
         ("SATURN", 36, 76, 282, 128, CORAL,
          ("SPRIDEN", "SGBSTDN", "SFRSTCR", "SCBCRSE")),
         ("GENERAL", 402, 76, 282, 128, INK,
-         ("GOBEACC", "GUBALOG", "GOREMAL")),
+         ("GOBEACC", "GORADID", "GOREMAL")),
         ("PAYROLL", 36, 236, 198, 96, INK,
          ("PHRHIST", "PEBEMPL")),
         ("FIMSMGR", 262, 236, 198, 96, INK,
@@ -2475,7 +2475,7 @@ def a6_anatomy(lang: str = "en") -> str:
     widgets = (
         (128, "v", ":main_DD_term_code", "dropdown"),
         (318, "|", ":main_EB_subj_code", "edit-box"),
-        (508, "[]", ":main_DA_as_of", "date-picker"),
+        (508, "[]", ":main_DT_as_of", "date-picker"),
     )
     for cx, icon, label, kind in widgets:
         s += rrect(cx, param_y + 38, 140, 30, 8, CORAL_T, CORAL, 1.2)
@@ -2705,7 +2705,7 @@ def b4_two_aliases(lang: str = "en") -> str:
 # B5 - Security assignments route through GOBEACC
 # ===========================================================================
 def b5_security_chain(lang: str = "en") -> str:
-    """Role assignments start at userid, then route to PIDM through GOBEACC."""
+    """Current class membership (GURUCLS) routes to PIDM through GOBEACC."""
     W, H = 720, 360
     s = svg_open(W, H, "Security joins route through GOBEACC")
 
@@ -2733,12 +2733,12 @@ def b5_security_chain(lang: str = "en") -> str:
         return s2, centers
 
     y = 84
-    gura, gu = chain_card(32, y, 176, "GURACLS",
+    gura, gu = chain_card(32, y, 176, "GURUCLS",
                           ("userid", "class_code", "activity_date"),
                           {"userid": CORAL})
     gobe, go = chain_card(272, y, 176, "GOBEACC",
-                          ("userid", "pidm", "status_ind"),
-                          {"userid": CORAL, "pidm": AMBER})
+                          ("username", "pidm"),
+                          {"username": CORAL, "pidm": AMBER})
     spr, sp = chain_card(512, y, 176, "SPRIDEN",
                          ("pidm", "id", "last_name", "first_name",
                           "change_ind", "entity_ind"),
@@ -2746,26 +2746,27 @@ def b5_security_chain(lang: str = "en") -> str:
     s += gura + gobe + spr
 
     s += arrow(gu["userid"][1] + 6, gu["userid"][2],
-               go["userid"][0] - 6, go["userid"][2],
+               go["username"][0] - 6, go["username"][2],
                CORAL, 2.4)
     s += arrow(go["pidm"][1] + 6, go["pidm"][2],
                sp["pidm"][0] - 6, sp["pidm"][2],
                AMBER, 2.4)
-    s += text(240, 113, "ON userid", 9.0, CORAL,
+    s += text(240, 113, "= username", 9.0, CORAL,
               anchor="middle", weight="900", mono=True)
     s += text(480, 118, "ON pidm", 8.2, AMBER_D,
               anchor="middle", weight="900", mono=True)
     s += text(480, 130, "+ 3-cond", 8.2, AMBER_D,
               anchor="middle", weight="900", mono=True)
 
+    s += text(360, 232,
+              "GOBEACC has no status column:",
+              10.2, AMBER_D, anchor="middle", weight="850", italic=True)
     s += text(360, 248,
-              "+ AND gobeacc_status_ind = 'A'",
-              10.2, AMBER_D, anchor="middle", weight="850", mono=True)
-    s += text(360, 264, "(active accounts only)",
+              "employment is in PEBEMPL, Banner login in GURLOGN",
               10.2, AMBER_D, anchor="middle", weight="800", italic=True)
 
     s += text(W / 2, 328,
-              "GURACLS is keyed by userid, not PIDM - route through GOBEACC to reach SPRIDEN.",
+              "GURUCLS holds today's members; GURACLS is only its change log.",
               11.6, MUTE, anchor="middle", weight="850", italic=True)
     return s + svg_close()
 
@@ -3038,7 +3039,7 @@ def c2_translation_table(lang: str = "en") -> str:
 # C3 - Oracle to PostgreSQL migration substitutions and semantic traps
 # ===========================================================================
 def c3_migration_table(lang: str = "en") -> str:
-    """Oracle to PostgreSQL table with mechanical vs semantic badges."""
+    """Oracle to PostgreSQL, as Argos runs it: loud breaks (an error) vs quiet ones (no error, different values)."""
     W, H = 720, 440
     s = svg_open(W, H, "Oracle to PostgreSQL migration table")
 
@@ -3046,14 +3047,14 @@ def c3_migration_table(lang: str = "en") -> str:
     cols = (222, 268, 154)
     header_h, row_h = 32, 34
     rows = (
-        ("SYSDATE", "CURRENT_TIMESTAMP", "mechanical", INK),
-        ("NVL(a, b)", "COALESCE(a, b)", "mechanical", INK),
-        ("ROWNUM", "LIMIT N", "mechanical", INK),
-        ("TO_CHAR(d, fmt)", "TO_CHAR(d, fmt)", "mechanical", INK),
-        ("DUAL", "(no FROM)", "mechanical", INK),
-        ("(+) outer join", "ANSI JOIN", "semantic - rewrite", AMBER),
-        ("'' = NULL (true)", "'' = NULL (false)", "semantic - audit", AMBER),
-        ("MERGE", "INSERT ... ON CONFLICT", "semantic - rewrite", AMBER),
+        ("NVL(a, b)", "COALESCE(a, b)", "error - easy", INK),
+        ("DECODE(x, a, b, c)", "CASE WHEN ... END", "error - easy", INK),
+        ("SYSDATE", "CAST(NOW() AS timestamp)", "error - easy", INK),
+        ("WHERE ROWNUM <= n", "LIMIT n", "error - easy", INK),
+        ("FROM DUAL", "(remove it)", "error - easy", INK),
+        ("(+) outer join", "LEFT JOIN ... ON", "error - rewrite", INK),
+        ("'A' || NULL = 'A'", "'A' || NULL = NULL", "no error - audit", AMBER),
+        ("7 / 2 = 3.5", "7 / 2 = 3", "no error - audit", AMBER),
     )
     table_w = sum(cols)
 
@@ -3061,7 +3062,7 @@ def c3_migration_table(lang: str = "en") -> str:
     # The smallest text column is 222px; badges are 132px in a 154px column.
     s += rrect(x, y, table_w, header_h + len(rows) * row_h,
                12, PAPER, LINE, 1.4)
-    headers = ("Oracle", "PostgreSQL", "Type")
+    headers = ("Oracle", "PostgreSQL", "When it breaks")
     hx = x
     for i, label in enumerate(headers):
         s += rrect(hx, y, cols[i], header_h, 0, INK, INK, 0)
@@ -3092,10 +3093,10 @@ def c3_migration_table(lang: str = "en") -> str:
     note_y = 386
     s += rrect(42, note_y, W - 84, 38, 10, AMBER_T, AMBER, 1.5)
     s += text(W / 2, note_y + 17,
-              "Semantic rows need careful rewriting - they are not 1:1 substitutions.",
+              "The loud rows stop with an error: cheap to find, cheap to fix.",
               10.0, AMBER_D, anchor="middle", weight="850", italic=True)
     s += text(W / 2, note_y + 32,
-              "Audit every IS NULL and = '' before the SaaS migration.",
+              "The quiet rows run and return other values: find them first.",
               10.0, AMBER_D, anchor="middle", weight="850", italic=True)
     return s + svg_close()
 
@@ -3154,46 +3155,54 @@ def c4_join_translation(lang: str = "en") -> str:
 # ===========================================================================
 # D1 - Argos parameter scopes
 # ===========================================================================
-def d1_parameter_scopes(lang: str = "en") -> str:
-    """Argos parameters nest by lifetime: dbn wraps lcl wraps main."""
-    W, H = 720, 420
-    s = svg_open(W, H, "Argos parameters as three nested scopes")
+def d1_variable_anatomy(lang: str = "en") -> str:
+    """An Argos variable read left to right: form, control type, name, list column."""
+    W, H = 720, 370
+    s = svg_open(W, H, "Reading an Argos variable name")
 
-    s += text(40, 44, "Argos parameters - three nested scopes",
-              15.5, INK, weight="800")
+    s += text(38, 32, "Reading an Argos variable, left to right", 15.5, INK, weight="800")
+    s += text(38, 53, "counts from one production estate of about 1,150 DataBlocks",
+              11.5, MUTE, italic=True)
 
-    outer = (30, 68, 660, 340)
-    middle = (90, 118, 540, 240)
-    inner = (150, 168, 420, 140)
+    size = 26
+    cw = size * 0.6
+    parts = ((":", None), ("main", (CORAL_T, CORAL)), ("_", None), ("DD", (AMBER_T, AMBER)),
+             ("_", None), ("term_code", (INK_T, INK)), (".Description", (PAPER, MUTE)))
+    total = sum(len(p) for p, _ in parts) * cw
+    x = (W - total) / 2
+    base_y = 118
+    centers = []
+    for part, colors in parts:
+        w = len(part) * cw
+        if colors:
+            fill, stroke = colors
+            s += rrect(round(x - 3, 1), base_y - 27, round(w + 6, 1), 38, 8, fill, stroke, 1.6,
+                       dash="5 4" if part.startswith(".") else None)
+            centers.append(x + w / 2)
+        s += text(round(x, 1), base_y, part, size, INK, weight="800", mono=True)
+        x += w
 
-    s += rrect(*outer, 14, AMBER_T, AMBER, 2.2, dash="7 5")
-    s += text(outer[0] + 22, outer[1] + 32,
-              ":dbn_term  -  set by user at runtime",
-              12.5, AMBER_D, weight="800", mono=True)
-
-    s += rrect(*middle, 14, CORAL_T, CORAL, 2.2)
-    s += text(middle[0] + 22, middle[1] + 32,
-              ":lcl_dept  -  per-Report scope",
-              12.5, CORAL, weight="800", mono=True)
-
-    s += rrect(*inner, 14, INK_T, INK, 2.2)
-    s += text(inner[0] + 22, inner[1] + 32,
-              ":main_year  -  DataBlock-level, set once",
-              12.5, INK, weight="800", mono=True)
-
-    code_x = inner[0] + 172
-    code_y = inner[1] + 76
-    code = (
-        "WHERE term_code = :dbn_term",
-        "  AND dept_code = :lcl_dept",
-        "  AND year      = :main_year",
+    cards = (
+        ("THE FORM", CORAL, CORAL_T, ("form Main on all", "1,152 DataBlocks;", "a 2nd form: Report_")),
+        ("CONTROL TYPE", AMBER_D, AMBER_T, ("EB 1,387  MC 244", "DT 240  DD 127", "LB 75  CB 64")),
+        ("YOUR NAME", INK, INK_T, ("free text that must", "match the control", "exactly")),
+        ("LIST COLUMN", MUTE, PAPER, (".Code 129", ".Description 18", "or any column")),
     )
-    for i, line in enumerate(code):
-        s += text(code_x, code_y + i * 20, line, 12.5, INK,
-                  weight="700", mono=True)
+    card_w, gap, card_y, card_h = 152, 14, 190, 96
+    x0 = (W - (4 * card_w + 3 * gap)) / 2
+    for i, (title, ink, fill, lines) in enumerate(cards):
+        cx = x0 + i * (card_w + gap)
+        s += arrow(round(centers[i], 1), base_y + 14, round(cx + card_w / 2, 1), card_y - 4, ink if ink in (CORAL, AMBER) else INK, 1.4)
+        s += rrect(round(cx, 1), card_y, card_w, card_h, 10, fill, ink, 1.6)
+        s += text(round(cx + 12, 1), card_y + 22, title, 11, ink, weight="900", spacing="0.5")
+        for j, line in enumerate(lines):
+            s += text(round(cx + 12, 1), card_y + 44 + j * 18, line, 10.4, INK, weight="700", mono=True)
 
-    s += caption(W, H - 24,
-                 ":dbn wraps :lcl wraps :main, matching each parameter lifetime")
+    note_y = 308
+    s += rrect(35, note_y, 650, 36, 10, AMBER_T, AMBER, 1.6)
+    s += text(W / 2, note_y + 23,
+              "No scopes: a variable is visible to the whole DataBlock. No :lcl_ or :dbn_ in 1,152.",
+              11.2, AMBER_D, anchor="middle", weight="900", italic=True)
     return s + svg_close()
 
 
@@ -3294,7 +3303,7 @@ def d2_where_assembly(lang: str = "en") -> str:
               11.5, MUTE, italic=True)
 
     # Text-width audit: top widgets have 196px inner width. Longest mono token
-    # ':main_DR_hire_date' is 18 chars at 9.5 -> 102.6px, so it fits.
+    # ':main_DT_hire_from' is 17 chars at 9.5 -> 96.9px, so it fits.
     panel_y, panel_w, panel_h = 72, 212, 92
     xs = (30, 254, 478)
 
@@ -3320,19 +3329,19 @@ def d2_where_assembly(lang: str = "en") -> str:
     s += rrect(xs[1], panel_y, panel_w, panel_h, 13, PAPER, CORAL, 1.7)
     s += text(xs[1] + 14, panel_y + 23, "Employee Class",
               12.5, INK, weight="800")
-    s += text(xs[1] + 14, panel_y + 43, "[x] Faculty (F)",
+    s += text(xs[1] + 14, panel_y + 43, "[x] All (*)",
               10.5, CORAL, weight="800", mono=True)
-    s += text(xs[1] + 14, panel_y + 58, "[x] Part-time (P)",
-              10.5, CORAL, weight="800", mono=True)
-    s += text(xs[1] + 14, panel_y + 73, "[ ] Staff (S)",
+    s += text(xs[1] + 14, panel_y + 58, "[ ] Faculty (F)",
+              10.5, MUTE, weight="700", mono=True)
+    s += text(xs[1] + 14, panel_y + 73, "[ ] Part-time (P)",
               10.5, MUTE, weight="700", mono=True)
     s += text(xs[1] + 124, panel_y + 58, ":main_MC_ecls",
               9.5, CORAL, weight="800", mono=True)
-    s += text(xs[1] + 124, panel_y + 76, "checked 2 of 3",
+    s += text(xs[1] + 124, panel_y + 76, "left on All",
               9.5, CORAL, weight="700", italic=True)
 
     s += widget(xs[2], "Hire Date Range", "(no dates picked)",
-                ":main_DR_hire_date", "empty - user left blank", MUTE)
+                ":main_DT_hire_from", "empty - user left blank", MUTE)
 
     for x, color in ((xs[0] + panel_w / 2, CORAL),
                      (xs[1] + panel_w / 2, CORAL),
@@ -3357,14 +3366,13 @@ def d2_where_assembly(lang: str = "en") -> str:
               10.5, CORAL, weight="800", italic=True)
 
     row2_y = band_y + 66
-    prefix2 = "pe.pebempl_ecls_code IN ("
+    prefix2 = "pe.pebempl_ecls_code = "
     s += text(band_x + 18, row2_y, prefix2, 11.2, INK,
               weight="700", mono=True)
     v2_x = band_x + 18 + len(prefix2) * 11.2 * 0.6
-    s += pill(v2_x + 27, row2_y - 4, 58, "'F', 'P'",
+    s += pill(v2_x + 19, row2_y - 4, 38, "'*'",
               CORAL_T, CORAL, CORAL, sw=1.1, size=9.4, mono=True)
-    s += text(v2_x + 60, row2_y, ")", 11.2, INK, weight="700", mono=True)
-    s += text(band_x + 420, row2_y, "expanded to CSV",
+    s += text(band_x + 420, row2_y, "left on All: always true",
               10.5, CORAL, weight="800", italic=True)
 
     row3_y = band_y + 84
@@ -3385,10 +3393,10 @@ def d2_where_assembly(lang: str = "en") -> str:
               12, INK, weight="800", mono=True)
     s += text(sql_x + 30 * 12 * 0.6, sql1_y, "'202610'",
               12, CORAL, weight="900", mono=True)
-    s += text(sql_x, sql2_y, "  AND pe.pebempl_ecls_code IN ",
+    # One run (SVG collapses spaces between runs): 45 mono chars at 7.2px
+    # = 324px from sql_x 72 -> ends near 396, clear of "no date predicate".
+    s += text(sql_x, sql2_y, "  AND ('*' = '*' OR pe.pebempl_ecls_code = '*')",
               12, INK, weight="800", mono=True)
-    s += text(sql_x + 32 * 12 * 0.6, sql2_y, "('F', 'P')",
-              12, CORAL, weight="900", mono=True)
     s += text(final_x + final_w - 20, final_y + 65, "no date predicate",
               10.5, MUTE, anchor="end", weight="800", italic=True)
 
@@ -3410,24 +3418,24 @@ def d3_pattern_card(lang: str = "en") -> str:
 
     s += rrect(card_x, card_y, card_w, 54, 18, CORAL, CORAL, 0)
     s += text(W / 2, card_y + 34,
-              "OPTIONAL MULTI-VALUE (checkbox)",
+              "OPTIONAL MULTI-SELECT (list)",
               17, CREAM, anchor="middle", weight="900", mono=True)
 
     sub_y = card_y + 80
     s += text(card_x + 28, sub_y,
-              "When the user may check zero or more values:",
+              "When the user may pick some values, or all of them:",
               12.2, MUTE, weight="800", italic=True)
     s += text(card_x + 28, sub_y + 18,
-              "omit the entire predicate when no boxes are checked.",
+              "the list carries a * row, and the predicate lets * through.",
               12.2, MUTE, weight="800", italic=True)
 
     code_x, code_y = card_x + 38, card_y + 126
     code_w, code_h = card_w - 76, 88
     s += rrect(code_x, code_y, code_w, code_h, 12, CREAM, LINE, 1.4)
     code_lines = (
-        "{{!IF :main_MC_ecls != ''}}",
-        "  AND pe.pebempl_ecls_code IN (:main_MC_ecls)",
-        "{{!ENDIF}}",
+        "WHERE (:main_MC_ecls = '*'",
+        "    OR pe.pebempl_ecls_code = :main_MC_ecls)",
+        "-- several picks: write =, Argos sends the list",
     )
     for i, line in enumerate(code_lines):
         s += text(code_x + 22, code_y + 30 + i * 23, line,
@@ -3437,17 +3445,17 @@ def d3_pattern_card(lang: str = "en") -> str:
     warn_w, warn_h = card_w - 48, 58
     s += rrect(warn_x, warn_y, warn_w, warn_h, 12, AMBER_T, AMBER, 1.8)
     s += text(warn_x + 18, warn_y + 21,
-              "WARNING: Naive form WHERE x IN (:multi) OR :multi IS NULL",
+              "WARNING: x IN (:multi) OR :multi IS NULL looks natural,",
               10.7, AMBER_D, weight="900", mono=True, italic=True)
     s += text(warn_x + 18, warn_y + 39,
-              "looks plausible, but ('A','B') IS NULL is FALSE;",
+              "but the estate writes = (260 of 270 multi-selects)",
               10.7, AMBER_D, weight="800", mono=True, italic=True)
     s += text(warn_x + 18, warn_y + 55,
-              "empty selection produces an IN () syntax error.",
+              "and makes 'all' an explicit * row.",
               10.7, AMBER_D, weight="800", mono=True, italic=True)
 
     s += caption(W, H - 14,
-                 "safe recipe: include the IN predicate only when values exist")
+                 "safe recipe: a * row for all, and = against the list")
     return s + svg_close()
 
 
@@ -3607,52 +3615,56 @@ def e2_change_ind_stack(lang: str = "en") -> str:
 # E3 - PHRHIST disposition
 # ===========================================================================
 def e3_disp_stack(lang: str = "en") -> str:
-    """PHRHIST disposition rows: only P is the posted ledgered payment."""
+    """PHRHIST: one row per pay event; the disposition moves along the row."""
     W, H = 720, 360
-    s = svg_open(W, H, "PHRHIST disposition stack")
+    s = svg_open(W, H, "PHRHIST pay events and disposition")
 
-    s += text(38, 32, "One employee, one pay period, four dispositions",
+    s += text(38, 32, "One row per pay event; the disposition moves along it",
               15.5, INK, weight="800")
     s += text(38, 53,
-              "same gross amount in every row; only disp='P' is posted",
+              "one employee this year: three final payrolls, one still in the pay cycle",
               11.5, MUTE, italic=True)
 
-    stack_x, stack_y = 112, 84
-    row_w, row_h, gap = 410, 44, 12
+    stack_x, stack_y = 150, 84
+    row_w, row_h, gap = 380, 44, 12
     rows = (
-        ("P", "posted in GL", CORAL_T, CORAL, CORAL),
-        ("A", "approved", PAPER, INK, INK),
-        ("C", "calculated", PAPER, LINE, INK),
-        ("L", "loaded", INK_T, LINE, MUTE),
+        ("21", "70", "final", True),
+        ("22", "70", "final", True),
+        ("23", "70", "final", True),
+        ("24", "42", "in progress", False),
     )
-    row_centers = {}
-    for i, (disp, stage, fill, stroke, txt) in enumerate(rows):
+    for i, (payno, disp, stage, final) in enumerate(rows):
         y = stack_y + i * (row_h + gap)
-        sw = 2.4 if disp == "P" else 1.4
-        s += rrect(stack_x, y, row_w, row_h, 11, fill, stroke, sw)
-        s += text(stack_x + 18, y + 28, "pidm=38201",
-                  12.5, txt, weight="800", mono=True)
-        s += text(stack_x + 158, y + 28, f"disp='{disp}'",
+        fill, stroke, txt = (CORAL_T, CORAL, CORAL) if final else (AMBER_T, AMBER, AMBER_D)
+        s += rrect(stack_x, y, row_w, row_h, 11, fill, stroke, 2.0 if final else 1.6)
+        s += text(stack_x + 18, y + 28, f"payno={payno}",
+                  12.5, INK, weight="800", mono=True)
+        s += text(stack_x + 140, y + 28, f"disp='{disp}'",
                   12.5, txt, weight="900", mono=True)
-        s += text(stack_x + 278, y + 28, "gross=$2,150.00",
-                  12.5, txt, weight="800", mono=True)
+        s += text(stack_x + 262, y + 28, "gross=$2,150",
+                  12.5, INK, weight="800", mono=True)
         s += text(stack_x - 16, y + 28, stage,
-                  11.5, CORAL if disp == "P" else MUTE,
-                  anchor="end", weight="800", italic=True)
-        row_centers[disp] = (stack_x + row_w, y + row_h / 2)
+                  11.5, txt, anchor="end", weight="800", italic=True)
 
-    s += arrow(548, stack_y + 22, row_centers["P"][0] + 6,
-               row_centers["P"][1], CORAL, 2.7)
-    s += rrect(548, 88, 142, 52, 12, CORAL_T, CORAL, 1.8)
-    s += text(619, 111, "WHERE",
+    last_y = stack_y + 3 * (row_h + gap)
+    s += text(stack_x + row_w + 16, last_y + 19, "next week this same row",
+              10.5, AMBER_D, weight="800", italic=True)
+    s += text(stack_x + row_w + 16, last_y + 35, "reaches the final stage",
+              10.5, AMBER_D, weight="800", italic=True)
+
+    box_x, box_y = 556, 96
+    s += rrect(box_x, box_y, 140, 58, 12, CORAL_T, CORAL, 1.8)
+    s += text(box_x + 70, box_y + 23, "WHERE",
               11, CORAL, anchor="middle", weight="900", mono=True)
-    s += text(619, 130, "phrhist_disp = 'P'",
+    s += text(box_x + 70, box_y + 43, "phrhist_disp >= '60'",
               10.5, CORAL, anchor="middle", weight="900", mono=True)
+    s += arrow(box_x, box_y + 29, stack_x + row_w + 6, stack_y + row_h + gap + row_h / 2,
+               CORAL, 2.4)
 
-    note_x, note_y = 68, 306
+    note_x, note_y = 68, 312
     s += rrect(note_x, note_y, 584, 34, 10, AMBER_T, AMBER, 1.6)
     s += text(W / 2, note_y + 22,
-              "Without the filter, SUM(gross) = $8,600 - 4x the real $2,150.",
+              "Without the filter, payroll 24 is in the total on some days and not others.",
               11.5, AMBER_D, anchor="middle", weight="900", italic=True)
     return s + svg_close()
 
@@ -3662,10 +3674,10 @@ def e4_overflow_anatomy(lang: str = "en") -> str:
     W, H = 720, 320
     s = svg_open(W, H, "LISTAGG overflow anatomy")
 
-    s += text(38, 31, "LISTAGG roles against the 4000-byte SQL limit",
+    s += text(38, 31, "LISTAGG values against the 4000-byte SQL limit",
               15.5, INK, weight="800")
     s += text(38, 51,
-              "roles concatenate left-to-right until the string no longer fits",
+              "values concatenate left to right until the string no longer fits",
               11.5, MUTE, italic=True)
 
     ruler_x, ruler_y, ruler_w = 54, 92, 520
@@ -3689,7 +3701,7 @@ def e4_overflow_anatomy(lang: str = "en") -> str:
 
     tag_x, tag_y = ruler_x + ruler_w - 82, chip_y + 25
     s += rrect(tag_x, tag_y, 72, 24, 8, CORAL, CORAL, 0)
-    s += text(tag_x + 36, tag_y + 16, "(15 more)",
+    s += text(tag_x + 36, tag_y + 16, "...(15)",
               10.5, CREAM, anchor="middle", weight="900", mono=True)
     s += arrow(tag_x + 36, tag_y, tag_x + 36, chip_y + chip_h + 2,
                CORAL, 1.5)
@@ -3701,15 +3713,15 @@ def e4_overflow_anatomy(lang: str = "en") -> str:
         stroke = AMBER if i < 9 else MUTE
         s += rrect(x, chip_y, chip_w, chip_h, 3, fill, stroke, 0.7)
     s += text(overflow_x + 60, chip_y + 42,
-              "overflow roles",
+              "past the limit",
               10.5, AMBER_D, anchor="middle", weight="800", italic=True)
 
     s += rrect(68, 244, 584, 42, 12, AMBER_T, AMBER, 1.6)
     s += text(W / 2, 262,
-              "Without ON OVERFLOW: silent truncation pre-12.2,",
+              "Without ON OVERFLOW TRUNCATE: ORA-01489, the whole query fails.",
               11.5, AMBER_D, anchor="middle", weight="900", italic=True)
     s += text(W / 2, 280,
-              "ORA-01489 post-12.2.",
+              "With it (Oracle 12.2+): the list ends after a whole value, then ...(15).",
               11.5, AMBER_D, anchor="middle", weight="900", italic=True)
     return s + svg_close()
 
@@ -3736,10 +3748,10 @@ def e5_soft_delete_anatomy(lang: str = "en") -> str:
          ("pidm=38201", "stst_code='AS'", "active student"),
          ("pidm=47828", "stst_code='WD'", "withdrawn"),
          "AND stst_code NOT IN", "('WD','LA')"),
-        ("GUBALOG", "audit log",
-         ("audit_action='I'", "role added", "insert"),
-         ("audit_action='D'", "role removed", "delete"),
-         "AND audit_action <> 'D'", ""),
+        ("GURACLS", "audit trail",
+         ("audit_action='I'", "class added", "insert"),
+         ("audit_action='D'", "class removed", "delete"),
+         "today's members:", "read GURUCLS"),
     )
 
     for x, (table, subtitle, live, gone, filter1, filter2) in zip(xs, cards):
@@ -5832,8 +5844,8 @@ def h5_cost_bands(lang: str = "en") -> str:
     y = 110
     bands = [
         ("LOW",     "< 5",      "Cheap - confirm with owner, retire",
-         "FY End Salary Admin <-> FT Faculty   (cost 7.00 -> wait, sel/whr divergence)",
-         "Argos Report Security <-> -HR   (cost 1.00, 1 consumer, no risk)",
+         "Year-End Raise Staff <-> Faculty   (cost 7.00 -> wait, sel/whr divergence)",
+         "Report Security <-> - HR   (cost 1.00, 1 consumer, no risk)",
          CORAL_T, CORAL),
         ("MEDIUM",  "5 - 19",   "Judgment call - read SQL, decide later",
          "Open and Closed POs <-> Open Standing POs   (cost 9.50, sel=1.0/whr=0.0)",
@@ -6815,8 +6827,1517 @@ def j1_search_pipeline(lang: str = "en") -> str:
     return s + svg_close()
 
 
+
+# ===========================================================================
+# K1_argosexport_opened - the .argosexport envelope and its escaping layers.
+# Text widths sized before the boxes: mono ~0.6 x size, sans ~0.55-0.6 x size.
+# ===========================================================================
+def _mono_w(s: str, size: float) -> float:
+    return len(s) * size * 0.6
+
+
+def k1_envelope(lang: str = "en") -> str:
+    """Nested containers of an export, with the two parses marked on the right."""
+    W, H = 760, 622
+    s = svg_open(W, H, "Inside an .argosexport: the envelope and the payload")
+    s += text(24, 32, "Inside an .argosexport", 15.5, INK, weight="800")
+    s += text(24, 52, "plain XML outside; a second XML document inside every <Data>",
+              11.5, MUTE, italic=True)
+
+    # envelope
+    s += rrect(24, 68, 600, 502, 12, PAPER, INK, 1.6)
+    s += text(38, 88, "<ArgosObjects>", 12, INK, weight="800", mono=True)
+    s += rrect(40, 98, 568, 34, 8, CREAM, LINE, 1.2)
+    s += text(52, 120, "<Information>", 11, INK, weight="700", mono=True)
+    s += text(190, 120, "FileVersion 1.1, Date of the export", 11, MUTE)
+
+    # folder
+    s += rrect(40, 144, 568, 412, 10, PAPER, INK, 1.3)
+    s += text(52, 164, '<Folder Name="...">', 12, INK, weight="800", mono=True)
+    x = 52
+    for label in ("MaxRevisions", "RevisionControl", "WebView"):
+        w = _mono_w(label, 10.5) + 16
+        s += pill(x + w / 2, 186, w, label, CREAM, LINE, INK, sw=1.2, size=10.5)
+        x += w + 8
+    sec = "<Securities> (optional)"
+    s += pill(x + 6 + (_mono_w(sec, 10.5) + 16) / 2, 186, _mono_w(sec, 10.5) + 16, sec,
+              PAPER, MUTE, MUTE, sw=1.2, dash="4 3", size=10.5)
+
+    # folder children
+    s += rrect(52, 210, 544, 334, 9, CREAM, LINE, 1.2)
+    s += text(64, 228, "<Children>", 11, MUTE, weight="700", mono=True)
+
+    # datablock
+    s += rrect(64, 238, 520, 294, 9, PAPER, INK, 1.3)
+    s += text(76, 258, '<DataBlock Name="...">', 12, INK, weight="800", mono=True)
+    x = 76
+    for label in ("Author", "Connection", "Create_Date", "LastRunDate", "ModifiedBy", "Modify_Date"):
+        w = _mono_w(label, 10) + 16
+        s += pill(x + w / 2, 280, w, label, CREAM, LINE, INK, sw=1.2, size=10)
+        x += w + 6
+    sec2 = "<Securities> by name"
+    w2 = _mono_w(sec2, 10.5) + 16
+    s += pill(76 + w2 / 2, 310, w2, sec2, PAPER, MUTE, MUTE, sw=1.2, dash="4 3", size=10.5)
+
+    # the payload
+    s += rrect(76, 332, 496, 104, 9, PAPER, CORAL, 2.0)
+    s += text(88, 352, "<Data>", 12, CORAL, weight="800", mono=True)
+    s += text(140, 352, "a second XML document, stored as text", 11, INK, italic=True)
+    s += rrect(88, 362, 472, 64, 8, CORAL_T, CORAL, 1.2)
+    s += text(100, 380, "<datablock>", 11, CORAL, weight="800", mono=True)
+    x = 100
+    for label in ("query + Sql", "Forms (the parameter form)", "parameter queries"):
+        w = _mono_w(label, 10.5) + 16
+        s += pill(x + w / 2, 404, w, label, PAPER, CORAL, INK, sw=1.2, size=10.5)
+        x += w + 8
+
+    # reports
+    s += rrect(76, 446, 496, 76, 9, CREAM, LINE, 1.2)
+    s += text(88, 464, "<Children>", 11, MUTE, weight="700", mono=True)
+    for rx, kind, note in ((88, "Banded", "base64 Delphi layout"), (332, "CSV", "fields, filter, sort")):
+        s += rrect(rx, 472, 228, 42, 7, PAPER, INK, 1.2)
+        s += text(rx + 10, 489, f'<Report Type="{kind}">', 10.5, INK, weight="800", mono=True)
+        s += text(rx + 10, 506, "<Data>", 9.5, CORAL, weight="800", mono=True)
+        s += text(rx + 56, 506, note, 10, MUTE)
+
+    # the two parses
+    for y1, y2, color, l1, l2 in ((68, 326, INK, "parse 1", "the envelope"),
+                                  (332, 436, CORAL, "parse 2", "the payload")):
+        s += f'  <line x1="640" y1="{y1}" x2="640" y2="{y2}" stroke="{color}" stroke-width="2"/>\n'
+        s += f'  <line x1="634" y1="{y1}" x2="640" y2="{y1}" stroke="{color}" stroke-width="2"/>\n'
+        s += f'  <line x1="634" y1="{y2}" x2="640" y2="{y2}" stroke="{color}" stroke-width="2"/>\n'
+        mid = (y1 + y2) / 2
+        s += text(652, mid - 2, l1, 11.5, color, weight="800")
+        s += text(652, mid + 14, l2, 11, MUTE)
+
+    s += text(W / 2, 600, "Permissions, connection and dates live in the envelope; query and form live in <Data>.",
+              11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+def _k1_value(x, y, before, token, after, color, size=15) -> str:
+    return (f'  <text x="{x}" y="{y}" font-size="{size}" fill="{INK}" font-weight="700" '
+            f'font-family="{MONO}">{esc(before)}<tspan fill="{color}" font-weight="900">{esc(token)}</tspan>'
+            f'{esc(after)}</text>\n')
+
+
+def k1_escaping(lang: str = "en") -> str:
+    """One less-than sign at the three layers of an export, plus the three line-break conventions."""
+    W, H = 760, 470
+    s = svg_open(W, H, "One character, three spellings")
+    s += text(40, 32, "One character, three spellings", 15.5, INK, weight="800")
+    s += text(40, 52, "the same less-than sign at each layer of an export", 11.5, MUTE, italic=True)
+
+    rows = (
+        (74, "In the designer (what you typed)", "<", CORAL, PAPER, INK),
+        (170, "Inside the payload", "&lt;", CORAL, PAPER, INK),
+        (266, "On disk (.argosexport)", "&amp;lt;", AMBER, AMBER_T, AMBER),
+    )
+    for y, label, token, color, fill, stroke in rows:
+        s += rrect(40, y, 680, 52, 10, fill, stroke, 1.5)
+        s += text(56, y + 31, label, 11.5, MUTE, weight="700")
+        s += _k1_value(300, y + 32, "WHERE seats ", token, " capacity", color)
+
+    for y, label in ((126, "stored inside the <datablock> document: escaped once"),
+                     (222, "the payload is text inside <Data>: escaped again")):
+        s += arrow(120, y + 4, 120, y + 40, INK, 2.2)
+        s += text(140, y + 27, label, 11.5, INK, italic=True)
+
+    s += rrect(40, 330, 680, 34, 8, AMBER_T, AMBER, 1.2)
+    s += text(W / 2, 352, 'A search for "<" finds nothing: parse twice, or search for &amp;lt;',
+              11.5, AMBER_D, anchor="middle", weight="700")
+
+    s += hline(40, 382, 680)
+    for cx, label in ((160, "envelope line: CRLF"), (380, "payload line: &#xD; + LF"),
+                      (600, "banded layout: base64")):
+        w = _mono_w(label, 10.5) + 16
+        s += pill(cx, 408, w, label, PAPER, INK, INK, sw=1.2, size=10.5)
+    s += text(W / 2, 446, "Three line-break conventions in one file.", 11.5, MUTE, anchor="middle", italic=True)
+    return s + svg_close()
+
+
+
+def k2_anatomy(lang: str = "en") -> str:
+    """The six payload parts and the two kinds of query."""
+    W, H = 760, 524
+    s = svg_open(W, H, "The DataBlock payload, part by part")
+    s += text(24, 32, "The payload, part by part", 15.5, INK, weight="800")
+    s += text(24, 52, "every <datablock> has these six children, in this order", 11.5, MUTE, italic=True)
+
+    parts = (("information", "builder version, company, date", False),
+             ("query", "free SQL or a designer model", True),
+             ("parameter_queries", "hidden variables (about 2%)", False),
+             ("Pictures", "empty in every DataBlock measured", None),
+             ("Forms", "the parameter form (see K3)", False),
+             ("ExecutionOrder", "empty in every DataBlock measured", None))
+    for i, (name, note, hot) in enumerate(parts):
+        y = 72 + i * 48
+        stroke = CORAL if hot else (LINE if hot is None else INK)
+        fill = CORAL_T if hot else PAPER
+        s += rrect(24, y, 240, 40, 8, fill, stroke, 1.6 if hot else 1.2)
+        s += text(36, y + 18, name, 12, CORAL if hot else (MUTE if hot is None else INK), weight="800", mono=True)
+        s += text(36, y + 33, note, 10, MUTE)
+
+    # free SQL
+    s += rrect(300, 72, 436, 196, 10, PAPER, CORAL, 1.8)
+    s += text(314, 96, "Free SQL (84%)", 13, CORAL, weight="800")
+    s += text(314, 120, '<query FreeType="True" ExpectRecordSet="True">', 10.5, INK, weight="700", mono=True)
+    x = 314
+    for label in ("visible_field: one per column", "Sql: the statement"):
+        w = _mono_w(label, 10.5) + 16
+        s += pill(x + w / 2, 146, w, label, CREAM, INK, INK, sw=1.2, size=10.5)
+        x += w + 8
+    s += text(314, 182, "lines inside the SQL that Argos itself reads:", 10.5, MUTE, italic=True)
+    x = 314
+    for label in ("--$addfilter", "--$newfilter", "--$beginorder", "--$endorder"):
+        w = _mono_w(label, 10.5) + 16
+        s += pill(x + w / 2, 206, w, label, AMBER_T, AMBER, AMBER_D, sw=1.2, size=10.5)
+        x += w + 6
+    s += text(314, 248, "searchable as text; the markers are where each report adds its filter", 10.5, INK)
+
+    # designer model
+    s += rrect(300, 288, 436, 150, 10, PAPER, INK, 1.4)
+    s += text(314, 312, "Designer model (15%)", 13, INK, weight="800")
+    s += text(314, 336, "<query>   no FreeType, no <Sql>", 10.5, INK, weight="700", mono=True)
+    x = 314
+    for label in ("table", "Conditional_Group", "orderby_field", "visible_field"):
+        w = _mono_w(label, 10) + 16
+        s += pill(x + w / 2, 362, w, label, CREAM, INK, INK, sw=1.2, size=10)
+        x += w + 6
+    s += rrect(314, 384, 408, 40, 8, AMBER_T, AMBER, 1.2)
+    s += text(326, 402, "Argos builds the SQL at run time:", 10.5, AMBER_D, weight="700")
+    s += text(326, 417, "a text search over the export misses these", 10.5, AMBER_D)
+
+    s += text(300, 462, "Other (2%): dashboards and blocks made only of hidden queries.", 10.5, MUTE, italic=True)
+
+    s += arrow(264, 136, 296, 160, CORAL, 2.0, bow=-6)
+    s += arrow(264, 146, 296, 352, INK, 2.0, bow=10)
+
+    s += text(W / 2, 502, "Treat the SQL as the truth; keep the --$ lines; the model kind must run to become SQL.",
+              11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+
+def k3_form_map(lang: str = "en") -> str:
+    """Screen vs file: only VariableName crosses to the SQL."""
+    W, H = 760, 452
+    s = svg_open(W, H, "The parameter form as data")
+    s += text(24, 32, "One property crosses to the SQL", 15.5, INK, weight="800")
+    s += text(24, 52, "what the user sees, and what the file keeps for it", 11.5, MUTE, italic=True)
+
+    # on screen
+    s += rrect(24, 72, 304, 236, 10, PAPER, INK, 1.3)
+    s += text(36, 92, "On screen", 12, MUTE, weight="800")
+    s += text(40, 124, "Enter Term Code:", 12, INK)
+    s += rrect(214, 108, 98, 26, 4, "#ffffff", INK, 1.1)
+    s += text(224, 126, "202610", 12, INK, mono=True)
+    s += text(40, 164, "Enter Subject (optional):", 12, INK)
+    s += rrect(214, 148, 98, 26, 4, "#ffffff", INK, 1.1)
+    s += rrect(40, 188, 14, 14, 3, "#ffffff", INK, 1.1)
+    s += text(62, 200, "Only sections with open seats", 12, INK)
+    s += rrect(40, 222, 272, 26, 4, "#ffffff", INK, 1.1)
+    s += text(50, 240, "202610 - Spring 2026", 12, INK)
+    s += f'  <path d="M292,231 L302,231 L297,238 z" fill="{INK}"/>\n'
+    s += text(40, 284, "captions are Label controls of their own,", 10.5, MUTE, italic=True)
+    s += text(40, 298, "tied to their box only by position", 10.5, MUTE, italic=True)
+
+    # in the file
+    cards = (
+        (80, "Label", "Text = Enter Term Code:", "Left, Top, Font, AutoSize: screen only", None),
+        (146, "Edit", "VariableName = main_EB_term_code", "Left 196, Top 168, Width 129, Tahoma 10", CORAL),
+        (212, "CheckBox", "VariableName = main_CB_open_only", "CheckedValue 1, no UnCheckedValue", CORAL),
+        (278, "DropDown", "ShowField: shown / ChooseField: bound", "Choices = a list query of its own", None),
+    )
+    for y, kind, l1, l2, hot in cards:
+        s += rrect(360, y, 376, 58, 8, PAPER, hot or INK, 1.6 if hot else 1.1)
+        s += text(372, y + 21, kind, 11, INK, weight="800", mono=True)
+        s += text(452, y + 21, l1, 10.5, hot or INK, weight="700", mono=True)
+        s += text(372, y + 43, l2, 10.5, MUTE)
+    for y1, y2 in ((121, 109), (161, 175), (195, 241), (235, 307)):
+        s += f'  <line x1="328" y1="{y1}" x2="358" y2="{y2}" stroke="{LINE}" stroke-width="1.5" stroke-dasharray="4 3"/>\n'
+
+    # the SQL
+    s += rrect(360, 352, 376, 46, 8, CORAL_T, CORAL, 1.8)
+    s += text(372, 380, "WHERE ss.ssbsect_term_code = :main_EB_term_code", 10.5, INK, weight="700", mono=True)
+    s += (f'  <path d="M736,175 L750,175 L750,375 L740,375" fill="none" stroke="{CORAL}" '
+          f'stroke-width="2" marker-end="url(#ah-coral)"/>\n')
+    s += text(24, 340, "The SQL reads only the spelling of the name:", 11.5, INK, weight="700")
+    s += text(24, 358, "rename the variable and the bind asks for the old one;", 11, MUTE)
+    s += text(24, 374, "leave a control behind and users fill it in for nothing.", 11, MUTE)
+
+    s += text(W / 2, 430, "Captions, pixels and fonts are for the screen. Only the VariableName reaches the SQL.",
+              11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+
+# ===== K6 builders (merged 2026-11-16 from request/Wiki_ArgosInside/k6_builders.py) =====
+
+def _k6_w(s: str, size: float, mono: bool = True) -> float:
+    return len(s) * size * (0.6 if mono else 0.6)
+
+
+def _k6_state_pill(cx, cy, label, value):
+    w = _k6_w(f"{label}={value}", 10.5) + 16
+    fill, stroke, txt = {"A": (CORAL_T, CORAL, CORAL), "D": (AMBER_T, AMBER, AMBER_D)}.get(value, (PAPER, LINE, MUTE))
+    return pill(cx + w / 2, cy, w, f"{label}={value}", fill, stroke, txt, sw=1.3, size=10.5), w
+
+
+# (name, kind, grants that apply to this person, resolved Read, resolved Execute, note)
+_K6_WALK = (
+    ("(root)", "folder", [], "-", "-", ""),
+    ("Live", "folder", ["group Everyone Read=A Execute=D"], "A", "D", ""),
+    ("Student", "folder", [], "A", "D", "nothing here: keep what came from above"),
+    ("Registrar", "folder", ["group Everyone Read=D", "group Registrar-Staff Read=A Execute=A"], "A", "A",
+     "same level: Allow wins over Deny"),
+    ("Restricted", "folder", ["group Registrar-Staff Execute=D", "user jdiaz (by name) Execute=A"], "A", "A",
+     "same level: the by-name Allow wins"),
+    ("Grade Changes", "DataBlock", [], "A", "A", ""),
+    ("Grade Changes - CSV", "report", [], "A", "A", "Execute=A at the end: the run is allowed"),
+)
+
+
+def k6_walk(lang: str = "en") -> str:
+    """One person's walk from the root to a report, as the engine prints it."""
+    W, H = 760, 560
+    s = svg_open(W, H, "The walk from the root to the report")
+    s += text(24, 32, "jdiaz runs Grade Changes - CSV", 15.5, INK, weight="800")
+    s += text(24, 52, "the engine's walk on the invented model, level by level, top to bottom", 11.5, MUTE, italic=True)
+    s += text(36, 80, "Level", 11, MUTE, weight="800")
+    s += text(212, 80, "Grants that apply to this person", 11, MUTE, weight="800")
+    s += text(566, 80, "Resolved so far", 11, MUTE, weight="800")
+    y = 92
+    row_h = 60
+    for i, (name, kind, grants, rd, ex, note) in enumerate(_K6_WALK):
+        conflict = note.startswith("same level")
+        s += rrect(24, y, 712, row_h - 8, 9, CORAL_T if conflict else PAPER, CORAL if conflict else LINE,
+                   1.6 if conflict else 1.1)
+        s += text(36, y + 20, name, 12, INK, weight="800")
+        s += text(36, y + 36, kind, 10, MUTE)
+        if grants:
+            for j, g in enumerate(grants):
+                s += text(212, y + 18 + j * 14, g, 10.5, INK, mono=True)
+        else:
+            s += text(212, y + 18, "no grant for this person", 10.5, MUTE, italic=True)
+        if note:
+            s += text(212, y + 45 if grants and len(grants) > 1 else y + 36, note, 10, CORAL if conflict else MUTE,
+                      italic=True, weight="700" if conflict else "400")
+        p1, w1 = _k6_state_pill(566, y + 26, "Read", rd)
+        p2, _ = _k6_state_pill(566 + w1 + 8, y + 26, "Execute", ex)
+        s += p1 + p2
+        if i < len(_K6_WALK) - 1:
+            s += arrow(150, y + row_h - 8, 150, y + row_h, INK, 1.4)
+        y += row_h
+    s += text(W / 2, y + 18, "At each level: any Allow wins, else any Deny, else keep what came from above.",
+              11.5, INK, anchor="middle", weight="700")
+    s += text(W / 2, y + 36, "A privilege uses its own value, or Full when its own is not set.",
+              11, MUTE, anchor="middle", italic=True)
+    return s + svg_close()
+
+
+def k6_trap(lang: str = "en") -> str:
+    """The folder-Execute trap and its least-privilege fix, from the engine's answers for gwong."""
+    W, H = 760, 380
+    s = svg_open(W, H, "The folder-Execute trap")
+    s += text(24, 32, "The folder-Execute trap", 15.5, INK, weight="800")
+    s += text(24, 52, "goal: let Budget-Viewers run Budget Summary, and nothing else", 11.5, MUTE, italic=True)
+
+    def panel(x0, title, title_color, finance_grant, budget_grant, payroll_result):
+        out = rrect(x0, 70, 348, 250, 12, PAPER, title_color, 1.6)
+        out += text(x0 + 16, 94, title, 12.5, title_color, weight="800")
+        rows = ((110, 16, "Live", "folder"), (150, 36, "Finance", "folder"), (190, 56, "Budget Summary", "DataBlock"),
+                (230, 56, "Payroll", "folder"), (270, 76, "Payroll Register", "DataBlock"))
+        for y, dx, name, kind in rows:
+            out += text(x0 + dx, y + 16, name, 12, INK, weight="800" if kind == "DataBlock" else "600")
+            out += text(x0 + dx, y + 30, kind, 9.5, MUTE)
+        # grant on Finance
+        w = _k6_w(finance_grant, 10.5) + 16
+        out += pill(x0 + 200, 162, w, finance_grant, CREAM, INK, INK, sw=1.2, size=10.5)
+        if budget_grant:
+            wb = _k6_w(budget_grant, 10.5) + 16
+            out += pill(x0 + 200, 202, wb, budget_grant, CREAM, INK, INK, sw=1.2, size=10.5)
+        out += pill(x0 + 300, 202, _k6_w("runs", 10.5) + 16, "runs", CORAL_T, CORAL, CORAL, sw=1.3, size=10.5)
+        label, fill, stroke, txt = payroll_result
+        out += pill(x0 + 300, 282, _k6_w(label, 10.5) + 16, label, fill, stroke, txt, sw=1.3, size=10.5)
+        return out
+
+    s += panel(24, "Granted on the folder", AMBER, "View + Execute", None, ("runs too", AMBER_T, AMBER, AMBER_D))
+    s += panel(388, "Least privilege", CORAL, "View only", "Execute", ("denied", PAPER, LINE, MUTE))
+    s += text(W / 2, 346, "A grant on a folder reaches every DataBlock below it, including DataBlocks added there later.",
+              11.5, INK, anchor="middle", weight="700")
+    s += text(W / 2, 364, "Give View on the path, Execute on the object.", 11, MUTE, anchor="middle", italic=True)
+    return s + svg_close()
+
+
+# ===== K7 builders (merged 2026-11-16 from request/Wiki_ArgosInside/k7_builders.py) =====
+
+_K7_SLUG = "K7_running_from_outside"
+
+
+def _k7_tw(s: str, size: float, mono: bool = False, bold: bool = False) -> float:
+    return len(s) * size * (0.6 if (mono or bold) else 0.55)
+
+
+def _k7_fit(s: str, size: float, room: float, mono: bool = False, bold: bool = False) -> None:
+    need = _k7_tw(s, size, mono, bold) + 16
+    assert need <= room, f"{s!r} needs {need:.0f} px, has {room:.0f}"
+
+
+def k7_request_path(lang: str = "en") -> str:
+    """A Datablock.Run call, step by step, with the four places it fails quietly."""
+    W, H = 760, 560
+    s = svg_open(W, H, "A Datablock.Run call, step by step")
+    s += text(40, 32, "A Datablock.Run call, step by step", 15.5, INK, weight="800")
+    s += text(40, 52, "the same server path a Web Viewer run takes, minus the screen", 11.5, MUTE, italic=True)
+
+    steps = (
+        ("1. Your call", "path + Inputs + maxRecords + format"),
+        ("2. MAPS login", "HTTP Basic, an ordinary Argos account"),
+        ("3. The DataBlock, by path", "Folder.Subfolder.Name, spaces as +"),
+        ("4. The form's binding", "each input name = a bind in the SQL"),
+        ("5. The SQL, on its own connection", "the connection the DataBlock carries"),
+        ("6. Rows back as JSON", '{"rows": [ {column: value}, ... ]}'),
+    )
+    bx, bw, bh, y0, step = 40, 340, 50, 72, 72
+    for i, (title, sub) in enumerate(steps):
+        y = y0 + i * step
+        _k7_fit(title, 12.5, bw, bold=True)
+        _k7_fit(sub, 10.5, bw, mono=(i == 5))
+        s += rrect(bx, y, bw, bh, 9, PAPER, INK, 1.4)
+        s += text(bx + 14, y + 21, title, 12.5, INK, weight="800")
+        s += text(bx + 14, y + 39, sub, 10.5, MUTE, mono=(i == 5))
+        if i < len(steps) - 1:
+            s += arrow(bx + 40, y + bh + 2, bx + 40, y + step - 3, INK, 2.0)
+
+    callouts = (
+        (1, INK_T, LINE, INK, ("No login: 401, and a plain-text body", "under a JSON content type")),
+        (2, AMBER_T, AMBER, AMBER_D, ("Every run by path updates the", "DataBlock's last-run date")),
+        (3, AMBER_T, AMBER, AMBER_D, ("A list sent as a string, or an empty", "list: rows:[] with HTTP 200")),
+        (5, AMBER_T, AMBER, AMBER_D, ("Exactly maxRecords rows back:", "treat it as truncated")),
+    )
+    cx, cw = 410, 310
+    for i, fill, stroke, ink, lines in callouts:
+        y = y0 + i * step
+        for ln in lines:
+            _k7_fit(ln, 11, cw, bold=True)
+        s += rrect(cx, y, cw, bh, 9, fill, stroke, 1.3)
+        s += text(cx + 12, y + 21, lines[0], 11, ink, weight="700")
+        s += text(cx + 12, y + 38, lines[1], 11, ink, weight="700")
+        s += f'  <line x1="{bx + bw}" y1="{y + bh / 2}" x2="{cx}" y2="{y + bh / 2}" stroke="{stroke}" ' \
+             f'stroke-width="1.5" stroke-dasharray="4 3"/>\n'
+
+    foot = "A quiet failure still answers 200: check the row count, never only the status."
+    _k7_fit(foot, 11.5, W - 40, bold=True)
+    s += text(W / 2, H - 18, foot, 11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+def k7_two_gates(lang: str = "en") -> str:
+    """SQL-level QA gates the conversion; Datablock.Run gates the deployment."""
+    W, H = 760, 330
+    s = svg_open(W, H, "Two gates: the SQL and the deployed DataBlock")
+    s += text(40, 32, "Two gates, two different questions", 15.5, INK, weight="800")
+    s += text(40, 52, "one proves the new SQL, the other proves what users will run", 11.5, MUTE, italic=True)
+
+    boxes = (
+        (40, "Changed SQL", ("not deployed yet",), PAPER, INK, INK),
+        (178, "Gate 1: SQL harness", ("old SQL vs new SQL,", "same values, read-only DB"), CORAL_T, CORAL, CORAL),
+        (388, "Import / paste", ("into the environment",), PAPER, INK, INK),
+        (538, "Gate 2: Datablock.Run", ("the deployed DataBlock,", "before vs after"), CORAL_T, CORAL, CORAL),
+    )
+    widths = {40: 120, 178: 190, 388: 130, 538: 190}
+    for x, title, subs, fill, stroke, ink in boxes:
+        w = widths[x]
+        _k7_fit(title, 11.5, w, bold=True)
+        for sub in subs:
+            _k7_fit(sub, 10, w)
+        s += rrect(x, 80, w, 74, 10, fill, stroke, 1.6)
+        s += text(x + w / 2, 104, title, 11.5, ink, anchor="middle", weight="800")
+        for j, sub in enumerate(subs):
+            s += text(x + w / 2, 124 + j * 15, sub, 10, INK, anchor="middle")
+    for x1, x2 in ((161, 176), (369, 386), (519, 536)):
+        s += arrow(x1, 117, x2, 117, INK, 2.0)
+
+    cols = (
+        (40, 330, "The SQL harness catches", ("a join rewrite that changes rows", "a column whose values moved",
+                                             "a different row count")),
+        (390, 330, "Only the deployed run catches", ("a form control renamed (binds nothing)",
+                                                   "the wrong connection after an import",
+                                                   "a list query or form default that broke")),
+    )
+    for x, w, head, items in cols:
+        _k7_fit(head, 11.5, w, bold=True)
+        s += rrect(x, 176, w, 118, 10, PAPER, LINE, 1.2)
+        s += text(x + 14, 198, head, 11.5, INK, weight="800")
+        for j, it in enumerate(items):
+            _k7_fit("- " + it, 10.5, w)
+            s += text(x + 14, 222 + j * 22, "- " + it, 10.5, INK)
+    foot = "Gate 1 can run before anything is deployed; gate 2 can only run what is deployed."
+    _k7_fit(foot, 11, W - 40)
+    s += text(W / 2, H - 14, foot, 11, MUTE, anchor="middle", italic=True)
+    return s + svg_close()
+
+
+# ===== K8 builders (merged 2026-11-16 from request/Wiki_ArgosInside/k8_builders.py) =====
+
+def _k8_mono_w(s: str, size: float) -> float:
+    return len(s) * size * 0.6
+
+
+def _k8_sans_w(s: str, size: float) -> float:
+    return len(s) * size * 0.58
+
+
+def k8_pipeline(lang: str = "en") -> str:
+    """Spec to file: validate (refuse or note), emit by construction, import and look; the round trip below."""
+    W, H = 760, 470
+    s = svg_open(W, H, "From a spec to a file Argos accepts")
+    s += text(24, 32, "From a spec to a file Argos accepts", 15.5, INK, weight="800")
+    s += text(24, 52, "nothing is written until every silent failure has been ruled out", 11.5, MUTE, italic=True)
+
+    steps = (
+        ("spec.json", ("query, controls,", "report columns"), INK, PAPER),
+        ("validate", ("refuse or note",), AMBER, PAPER),
+        ("emit", ("payload escaped,", "line endings kept"), CORAL, PAPER),
+        (".argosexport", ("deterministic,", "same in a browser"), INK, PAPER),
+        ("import + look", ("the only test", "of the painting"), CORAL, CORAL_T),
+    )
+    bw, gap, x0, y0, bh = 124, 22, 24, 72, 78
+    for i, (title, lines, color, fill) in enumerate(steps):
+        x = x0 + i * (bw + gap)
+        s += rrect(x, y0, bw, bh, 10, fill, color, 1.8)
+        s += text(x + bw / 2, y0 + 24, title, 12.5, INK, anchor="middle", weight="800",
+                  mono=title.startswith(("spec", ".argos")))
+        for j, line in enumerate(lines):
+            s += text(x + bw / 2, y0 + 46 + j * 15, line, 10.5, MUTE, anchor="middle")
+        if i < len(steps) - 1:
+            s += arrow(x + bw + 3, y0 + bh / 2, x + bw + gap - 3, y0 + bh / 2, INK, 2.0)
+
+    # three boxes under validate / emit
+    boxes = (
+        (16, "REFUSE (Argos gives no message)", AMBER, AMBER_T, AMBER_D,
+         ("control not used in the SQL", "report field the query lacks", "Enabled gate that can't be false",
+          "filter on a bind with no control", "control under the info panel")),
+        (264, "NOTE (builds anyway)", INK, PAPER, INK,
+         (":name inside a SQL comment", "an older build listed it as", "a prompt; current may not")),
+        (512, "BY CONSTRUCTION (no option)", CORAL, CORAL_T, CORAL,
+         ("DataAware from the label text", "captions measured with stored", "Tahoma metrics, not a browser",
+          "payload escaped twice")),
+    )
+    by, bh2, bw2 = 196, 128, 232
+    for x, title, stroke, fill, tcol, lines in boxes:
+        s += rrect(x, by, bw2, bh2, 10, fill, stroke, 1.5)
+        s += text(x + 12, by + 20, title, 10.5, tcol, weight="800")
+        for j, line in enumerate(lines):
+            s += text(x + 12, by + 42 + j * 17, line, 10.5, INK)
+    vx = x0 + 1 * (bw + gap) + bw / 2
+    ex = x0 + 2 * (bw + gap) + bw / 2
+    s += arrow(vx, y0 + bh + 2, 16 + bw2 / 2, by - 4, AMBER, 1.8)
+    s += arrow(vx, y0 + bh + 2, 264 + bw2 / 2, by - 4, INK, 1.8)
+    s += arrow(ex, y0 + bh + 2, 512 + bw2 / 2, by - 4, CORAL, 1.8)
+
+    # the round trip strip
+    ry = 368
+    s += text(W / 2, ry - 12, "Proving the reader and writer: the round trip", 11.5, INK, anchor="middle",
+              weight="800")
+    chain = ("real export", "read", "write", "compare trees", "count markers")
+    widths = [max(_k8_mono_w(c, 10.5) + 20, 64) for c in chain]
+    gap2 = 30
+    total = sum(widths) + gap2 * (len(chain) - 1)
+    x = (W - total) / 2
+    centers = []
+    for c, w in zip(chain, widths):
+        s += pill(x + w / 2, ry + 18, w, c, PAPER, INK, INK, sw=1.3, size=10.5)
+        centers.append((x, x + w))
+        x += w + gap2
+    for (a0, a1), (b0, b1) in zip(centers, centers[1:]):
+        s += arrow(a1 + 3, ry + 18, b0 - 3, ry + 18, INK, 1.6)
+    # loop back from the last pill to the first
+    first_mid = (centers[0][0] + centers[0][1]) / 2
+    last_mid = (centers[-1][0] + centers[-1][1]) / 2
+    s += (f'  <path d="M{last_mid},{ry + 32} Q{last_mid},{ry + 62} {(first_mid + last_mid) / 2},{ry + 62} '
+          f'Q{first_mid},{ry + 62} {first_mid},{ry + 36}" fill="none" stroke="{CORAL}" stroke-width="1.6" '
+          f'stroke-dasharray="5 4" marker-end="url(#ah-coral)"/>\n')
+    s += text(W / 2, ry + 80, "several thousand real objects: 0 differing as trees", 10.5, CORAL, anchor="middle",
+              weight="700")
+    return s + svg_close()
+
+
+def k8_two_proofs(lang: str = "en") -> str:
+    """Same tree, different bytes: a naive rewrite against a writer that keeps Argos's byte shape."""
+    W, H = 760, 330
+    s = svg_open(W, H, "Same tree, different bytes")
+    s += text(24, 32, "Same tree, different bytes", 15.5, INK, weight="800")
+    s += text(24, 52, "two real DataBlocks and their three reports, read and written back two ways", 11.5, MUTE,
+              italic=True)
+
+    cols = (("", 250), ("original", 150), ("naive rewrite", 150), ("careful writer", 150))
+    x0, y0, rh = 24, 70, 40
+    xs = [x0]
+    for _, w in cols:
+        xs.append(xs[-1] + w)
+    # header
+    for (label, w), x in zip(cols, xs):
+        if label:
+            s += rrect(x + 4, y0, w - 8, 30, 8, INK_T if label != "naive rewrite" else AMBER_T,
+                       INK if label != "naive rewrite" else AMBER, 1.2)
+            s += text(x + w / 2, y0 + 20, label, 11.5, INK, anchor="middle", weight="800")
+    rows = (
+        ("objects with the same tree", ("5 of 5", INK), ("5 of 5", INK), ("5 of 5", INK)),
+        ("payload CRs written as &#xD;", ("60", INK), ("0", AMBER_D), ("60", CORAL)),
+        ("envelope lines ending in CRLF", ("all", INK), ("none", AMBER_D), ("all", CORAL)),
+        ("space before />", ("0", INK), ("10", AMBER_D), ("0", CORAL)),
+    )
+    for i, (label, *vals) in enumerate(rows):
+        y = y0 + 38 + i * (rh + 6)
+        s += rrect(x0, y, sum(w for _, w in cols), rh, 8, PAPER, LINE, 1.0)
+        s += text(x0 + 12, y + 25, label, 11.5, INK, weight="700", mono=label.startswith(("payload", "space")))
+        for (v, color), x, (_, w) in zip(vals, xs[1:], cols[1:]):
+            s += text(x + w / 2, y + 26, v, 13, color, anchor="middle", weight="800", mono=True)
+    s += text(W / 2, 300, "A tree comparison calls all three equal. Only the marker counts show what the naive "
+              "rewrite lost.", 11, MUTE, anchor="middle", italic=True)
+    return s + svg_close()
+
+
+
+def k5_travels(lang: str = "en") -> str:
+    """What travels with an import file, what stays with the target, what Argos changes."""
+    W, H = 760, 432
+    s = svg_open(W, H, "What travels on import")
+    s += text(24, 32, "What travels on import, and what does not", 15.5, INK, weight="800")
+    s += text(24, 52, "replacing a live DataBlock with the one in the file", 11.5, MUTE, italic=True)
+    cols = (
+        (24, "Travels with the file", CORAL, CORAL_T, (
+            ("the query and the form", None),
+            ("reports and their layouts", None),
+            ("descriptions and revisions", None),
+            ("the connection, by NAME", "a test connection comes along too"),
+            ("its own grants, by NAME", "resolved on the target server"))),
+        (266, "Stays with the target", INK, INK_T, (
+            ("folder grants", "not in a single-object file"),
+            ("grants added on the live object", "after your copy: lost on replace"),
+            ("a Deny that lived only there", "lost, so the folder's Allow wins"),
+            ("server-side API ids", "not in the file at all"),
+            ("", None))),
+        (508, "Argos changes on arrival", AMBER, AMBER_T, (
+            ("new Guids on every report", "match by path and name"),
+            ("new MAPS ids", "run history starts again"),
+            ("sometimes a copy named (2)", "the original stays in use"),
+            ("sometimes a new creation date", None),
+            ("the active revision", "stays put until set by hand"))),
+    )
+    for x, head, color, tint, items in cols:
+        s += rrect(x, 70, 228, 300, 10, PAPER, color, 1.6)
+        s += rrect(x, 70, 228, 34, 10, tint, color, 1.6)
+        s += text(x + 114, 92, head, 12.5, AMBER_D if color == AMBER else color, anchor="middle", weight="800")
+        y = 118
+        for line, sub in items:
+            if not line:
+                continue
+            s += f'  <circle cx="{x + 16}" cy="{y + 9}" r="3.5" fill="{color}"/>\n'
+            s += text(x + 28, y + 13, line, 11, INK, weight="700")
+            if sub:
+                s += text(x + 28, y + 28, sub, 10.5, MUTE, italic=True)
+            y += 50
+    s += text(W / 2, 400, "Build the file from a same-day export of the target; prove the result with a fresh export.",
+              11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+
+def k4_banded(lang: str = "en") -> str:
+    """A Banded report: base64 -> Delphi form -> bands -> three by-name bindings."""
+    W, H = 760, 470
+    s = svg_open(W, H, "Inside a Banded report")
+    s += text(24, 32, "Inside a Banded report", 15.5, INK, weight="800")
+    s += text(24, 52, "base64 that decodes to a Delphi form; every link to the data is a name written as text",
+              11.5, MUTE, italic=True)
+    x = 24
+    for i, label in enumerate(("<Banded><Data>", "base64, no '=' padding", "Delphi form text, CRLF lines")):
+        w = _mono_w(label, 10.5) + 16
+        s += pill(x + w / 2, 80, w, label, CORAL_T if i == 2 else CREAM, CORAL if i == 2 else INK, INK, sw=1.2, size=10.5)
+        if i < 2:
+            s += arrow(x + w + 4, 80, x + w + 26, 80, INK, 1.8)
+        x += w + 30
+
+    bands = (("Pageheader", "TQRDesignBand  rbPageHeader", 34, None),
+             ("Columnheader", "TQRDesignBand  rbColumnHeader", 34, None),
+             ("Group_Header_Subject", "TQRDesignGroup  ArgosData.SUBJECT", 34, None),
+             ("Detailband", "TQRDesignBand  rbDetail", 58, "detail"),
+             ("Band2 (loop band)", "TQRDesignLoopband  Height = 1", 34, "loop"),
+             ("Group_Footer_Subject", "TQRDesignBand  rbGroupFooter", 34, None))
+    y = 110
+    ys = {}
+    for name, cls, h, kind in bands:
+        fill, stroke = (AMBER_T, AMBER) if kind == "loop" else (PAPER, INK)
+        s += rrect(24, y, 380, h, 6, fill, stroke, 1.2)
+        s += text(34, y + 15, name, 11, AMBER_D if kind == "loop" else INK, weight="800")
+        s += text(34, y + 28, cls, 9.5, MUTE, mono=True)
+        if kind == "detail":
+            px = 34
+            for col in ("TERM", "SUBJECT", "COURSE", "SEATS_OPEN"):
+                w = _mono_w(col, 9.5) + 14
+                s += pill(px + w / 2, y + 45, w, col, CORAL_T, CORAL, INK, sw=1.0, size=9.5)
+                px += w + 6
+        ys[kind or name] = y + h / 2
+        y += h + 6
+
+    cards = ((110, 62, "DataField = 'SEATS_OPEN'", ("print this column",), INK, PAPER),
+             (182, 62, "Expression = 'Sum(ArgosData.SEATS_OPEN)'", ("an Argos expression over the data",), INK, PAPER),
+             (254, 76, "SETFONTCOLOR('QRDBText4', ...)", ("an Argos function; names a component", "as text; mark it CanPrint = False"), AMBER, AMBER_T))
+    for cy, h, l1, rest, stroke, fill in cards:
+        s += rrect(430, cy, 306, h, 8, fill, stroke, 1.3)
+        s += text(442, cy + 22, l1, 10.5, AMBER_D if stroke == AMBER else INK, weight="800", mono=True)
+        for k, line in enumerate(rest):
+            s += text(442, cy + 40 + k * 15, line, 10.5, MUTE)
+    for y1, y2 in ((ys["detail"], 141), (ys["Group_Footer_Subject"], 213), (ys["loop"], 292)):
+        s += (f'  <line x1="404" y1="{y1}" x2="428" y2="{y2}" stroke="{LINE}" stroke-width="1.5" '
+              f'stroke-dasharray="4 3"/>\n')
+
+    s += rrect(430, 346, 306, 44, 8, CORAL_T, CORAL, 1.6)
+    s += text(442, 373, "query columns: TERM, SUBJECT, COURSE, SEATS_OPEN", 9.5, INK, weight="700", mono=True)
+    s += arrow(583, 332, 583, 344, CORAL, 2.0)
+
+    s += text(W / 2, 446, "Rename a column and every name that pointed at it points at nothing, without a message.",
+              11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+
+def _k9_sans_w(label: str, size: float) -> float:
+    return len(label) * size * 0.56
+
+
+def _k9_canvas(width, height, title, subtitle, note):
+    width = math.ceil(max(width, _k9_sans_w(title, 15.5) + 48,
+                          _k9_sans_w(subtitle, 11.5) + 48, _k9_sans_w(note, 11) + 48))
+    s = svg_open(width, height, title)
+    s += text(24, 32, title, 15.5, INK, weight="800")
+    s += text(24, 52, subtitle, 11.5, MUTE, italic=True)
+    s += hline(24, height - 46, width - 48)
+    s += text(width / 2, height - 22, note, 11, MUTE, anchor="middle")
+    return width, s
+
+
+def k9_click_path(lang: str = "en") -> str:
+    """Trace the clicked category to its consumers and the event to its form."""
+    chart = "Chart_Category"
+    value = ":Chart_Category.Series1.CATEGORY"
+    event = "<OnClick><ActivateForm>Detail</ActivateForm>"
+    consumers = ("dataset SQL: WHERE category = ...", "card text: Chart_Category.Series1.CATEGORY")
+    detail = "Detail (another tab)"
+    chart_x = 24
+    chart_w = max(118, _mono_w(chart, 11.5) + 24)
+    path_x = chart_x + chart_w + 42
+    value_w = _mono_w(value, 11) + 18
+    event_w = _mono_w(event, 11) + 18
+    card_w = max(_mono_w(label, 10.5) for label in consumers) + 20
+    tab_w = _k9_sans_w(detail, 12) + 24
+    width, s = _k9_canvas(
+        max(760, path_x + value_w + 40 + card_w + 24, path_x + event_w + 40 + tab_w + 24),
+        360, "One click, two jobs",
+        "the clicked point becomes a variable; an OnClick event can open another form",
+        "chart, then series, then a column of the dataset that series reads (272 of 272 uses)")
+
+    s += rrect(chart_x, 98, chart_w, 174, 8, PAPER, INK, 1.3)
+    s += text(chart_x + chart_w / 2, 121, chart, 11.5, INK, anchor="middle", mono=True, weight="700")
+    s += hline(chart_x, 133, chart_w)
+    for i, height in enumerate((44, 86, 61, 72)):
+        bar_x = chart_x + 14 + 24 * i
+        s += rrect(bar_x, 251 - height, 16, height, 2, CORAL if i == 1 else INK_T)
+    s += hline(chart_x + 10, 251, chart_w - 20, MUTE, 1)
+    # The tip of the pointer sits inside the second bar.
+    s += f'  <path d="M71,177 l2,17 4,-5 5,7 3,-2 -5,-7 7,-1 z" fill="{INK}" stroke="{PAPER}"/>\n'
+
+    for y, heading, label, w, stroke, fill in (
+        (134, "1. the value", value, value_w, CORAL, CORAL_T),
+        (244, "2. the navigation", event, event_w, INK, INK_T),
+    ):
+        heading_x = path_x + (w - _k9_sans_w(heading, 12)) / 2
+        s += text(heading_x, y - 27, heading, 12, stroke, weight="800")
+        s += arrow(chart_x + chart_w + 2, y, path_x - 4, y, stroke, 1.8)
+        s += pill(path_x + w / 2, y, w, label, fill, stroke, INK, sw=1.4, size=11)
+
+    card_x = width - 24 - card_w
+    for y, label in zip((108, 160), consumers):
+        s += arrow(path_x + value_w + 2, 134, card_x - 4, y, CORAL, 1.6)
+        s += rrect(card_x, y - 17, card_w, 34, 6, PAPER, CORAL, 1.2)
+        s += text(card_x + 10, y + 4, label, 10.5, INK, mono=True)
+
+    tab_x = width - 24 - (card_w + tab_w) / 2
+    s += arrow(path_x + event_w + 2, 244, tab_x - 4, 244, INK, 1.8)
+    s += rrect(tab_x, 223, tab_w, 42, 6, PAPER, INK, 1.3)
+    s += text(tab_x + tab_w / 2, 248, detail, 12, INK, anchor="middle", weight="700")
+    return s + svg_close()
+
+
+def k9_offset(lang: str = "en") -> str:
+    """Horizontal bars before and after a parameter cut: a click still counts the first render's rows.
+
+    A horizontal bar chart draws the first row at the bottom. Measured in the web viewers (Argos 6.13):
+    after 18 -> 15 rows, the top bar selects nothing and the bottom bar selects Item 04, as if the k-th
+    bar from the top were counted as row (18 - k + 1) of the current rows: the top three land past the
+    last row, every other bar reads the bar three places above it, and the bottom three rows are unreachable.
+    """
+    before, after = 18, 15
+    missing = before - after
+    headings = ("First run: 18 bars", "After the parameter: 15 bars")
+    col_head = "a click reads"
+    lost = "rows no click can reach"
+    items = [f"Item {i:02d}" for i in range(1, before + 1)]
+    label_w = max(_mono_w(label, 10) for label in items)
+    tag_w = max(_k9_sans_w("nothing", 10.5), label_w) + 16
+    col_w = max(_k9_sans_w(col_head, 10.5), tag_w)
+    gap = 16
+    panel_w = max((780 - 48 - gap) / 2,
+                  max(_k9_sans_w(label, 13) for label in headings) + col_w + 44)
+    _, s = _k9_canvas(
+        48 + 2 * panel_w + gap, 570, "Eighteen bars, then fifteen",
+        "web viewers, horizontal bars: after a parameter cuts the rows, a click still counts 18 rows from the top",
+        "the miss equals 18 - 15 = 3; the desktop client, vertical bars and pies read the right row")
+
+    row_h = 22
+    rows_top = 114
+    clicked = {1: "1", 4: "2", after: "3"}          # rows from the top that the figure clicks
+    for panel, heading in enumerate(headings):
+        x = 24 + panel * (panel_w + gap)
+        drawn = after if panel else before
+        bar_x = x + 14 + label_w + 12
+        col_x = x + panel_w - 14 - col_w
+        col_cx = col_x + col_w / 2
+        max_bar = col_x - 12 - bar_x
+        s += rrect(x, 72, panel_w, 446, 9, PAPER, LINE, 1.3)
+        s += text(x + 14, 95, heading, 13, INK, weight="800")
+        s += text(x + panel_w - 14, 95, col_head, 10.5, MUTE, anchor="end", italic=True)
+        s += hline(x, 105, panel_w)
+        axis_end = rows_top + drawn * row_h
+        s += f'  <line x1="{bar_x}" y1="{rows_top}" x2="{bar_x}" y2="{axis_end}" stroke="{MUTE}" stroke-width="1"/>\n'
+        if panel:
+            s += rrect(x + 10, axis_end + 6, col_x - 8 - (x + 10), missing * row_h - 8, 5,
+                       AMBER_T, AMBER, 1.3, dash="5 4")
+            s += text((x + 10 + col_x - 8) / 2, axis_end + missing * row_h / 2 + 4, lost,
+                      10.5, AMBER_D, anchor="middle", italic=True)
+
+        for row in range(1, before + 1):            # row 1 = top
+            cy = rows_top + (row - 0.5) * row_h
+            old = items[before - row]                # row counted with the first render's total, from the top
+            if row <= drawn:
+                item = drawn - row + 1               # the bar drawn on this row
+                bar_w = 30 + (item - 1) * (max_bar - 30) / (before - 1)
+                s += text(bar_x - 8, cy + 3.5, items[item - 1], 10, INK, anchor="end", mono=True)
+                s += rrect(bar_x, cy - 4, bar_w, 8, 2, INK_T)
+                if panel and row in clicked:
+                    s += circle_num(bar_x + bar_w + 18, cy, clicked[row], AMBER_D)
+            reads = "nothing" if panel and row <= missing else old
+            color = AMBER_D if panel and row <= drawn else MUTE
+            if row in clicked and row <= drawn:
+                fill, stroke = (AMBER_T, AMBER) if panel else (CORAL_T, CORAL)
+                s += rrect(col_cx - tag_w / 2, cy - 9, tag_w, 18, 6, fill, stroke, 1.1)
+                color = INK
+            s += text(col_cx, cy + 3.5, reads, 10 if reads != "nothing" else 10.5, color,
+                      anchor="middle", mono=reads != "nothing", italic=reads == "nothing")
+    return s + svg_close()
+
+
+def l1_tables(lang: str = "en") -> str:
+    """The MAPS Data Warehouse tables the who-can-run query reads, and how they join."""
+    W, H = 760, 470
+    s = svg_open(W, H, "MAPS Data Warehouse tables for access")
+    s += text(24, 32, "Twelve tables answer who can run what", 15.5, INK, weight="800")
+    s += text(24, 52, "objects, grants and people in the MAPS Data Warehouse (SQLite)", 11.5, MUTE, italic=True)
+
+    def table(x, y, w, name, cols, stroke=INK, fill=PAPER):
+        h = 26 + 15 * len(cols)
+        out = rrect(x, y, w, h, 7, fill, stroke, 1.3)
+        out += text(x + 10, y + 18, name, 11, stroke if stroke != INK else INK, weight="800", mono=True)
+        for i, ccol in enumerate(cols):
+            out += text(x + 10, y + 36 + 15 * i, ccol, 9.5, MUTE, mono=True)
+        return out, h
+
+    # objects
+    s += text(24, 82, "Objects", 12, INK, weight="800")
+    t, h1 = table(24, 92, 168, "Folder", ["Id", "Folder_Id (parent)", "Path"])
+    s += t
+    t, h2 = table(24, 192, 168, "DataBlock", ["Id", "Folder_Id", "Path"])
+    s += t
+    t, h3 = table(24, 292, 168, "Report", ["Id", "DataBlock_Id"])
+    s += t
+    s += arrow(108, 192, 108, 165, INK, 1.6)
+    s += arrow(108, 292, 108, 265, INK, 1.6)
+    s += text(116, 182, "up to the root", 9.5, MUTE, italic=True)
+
+    # grants
+    s += text(262, 82, "Grants (A, D or empty)", 12, CORAL, weight="800")
+    rows = (("FolderSecurity", 92), ("DataBlockSecurity", 192), ("ReportSecurity", 292))
+    for name, y in rows:
+        t, h = table(262, y, 200, name, ["Folder/DataBlock/Report_Id".split("/")[0] if False else "Id, <object>_Id", "FullPriv, ReadPriv", "ExecutePriv, ..."], CORAL, CORAL_T)
+        s += t
+        s += arrow(262, y + 30, 194, y + 30, CORAL, 1.4)
+    s += text(262, 392, "each with two link tables:", 10, MUTE, italic=True)
+    s += text(262, 408, "<name>_Group (Group_Id)", 10, INK, mono=True, weight="700")
+    s += text(262, 424, "<name>_User  (User_Id)", 10, INK, mono=True, weight="700")
+
+    # people
+    s += text(540, 82, "People", 12, INK, weight="800")
+    t, _ = table(540, 92, 196, "SysUser", ["Id  (key on this)", "Logon (can repeat)", "Name"])
+    s += t
+    t, _ = table(540, 192, 196, "User_Group", ["Group_Id", "User_Id"])
+    s += t
+    t, _ = table(540, 272, 196, "SysGroup", ["Id", "Name"])
+    s += t
+    s += arrow(638, 192, 638, 167, INK, 1.6)
+    s += arrow(638, 248, 638, 270, INK, 1.6)
+    s += (f'  <path d="M466,424 L748,424 L748,128 L740,128" fill="none" stroke="{CORAL}" stroke-width="1.4" '
+          f'stroke-dasharray="4 3" marker-end="url(#ah-coral)"/>\n')
+    s += (f'  <path d="M466,408 L700,408 L700,332" fill="none" stroke="{CORAL}" stroke-width="1.4" '
+          f'stroke-dasharray="4 3" marker-end="url(#ah-coral)"/>\n')
+    s += text(540, 360, "Everyone is an ordinary", 10, MUTE, italic=True)
+    s += text(540, 374, "membership in User_Group", 10, MUTE, italic=True)
+
+    s += text(W / 2, 456, "Walk the objects up, cross to the grants, come back to the person and their groups.",
+              11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+
+def _verdict_pill(cx, cy, ok, sub):
+    w = 92
+    fill, stroke, txt = (CORAL_T, CORAL, CORAL) if ok else (AMBER_T, AMBER, AMBER_D)
+    out = pill(cx, cy, w, "right" if ok else "WRONG", fill, stroke, txt, sw=1.2, size=10.5)
+    out += text(cx, cy + 24, sub, 9.5, MUTE, anchor="middle", italic=True)
+    return out
+
+
+def l2_trail(lang: str = "en") -> str:
+    """Three class memberships over time, judged by the live table, a UNION and a rebuild from the trail."""
+    W, H = 760, 380
+    s = svg_open(W, H, "GURUCLS, GURACLS and three memberships")
+    s += text(24, 32, "The board, the guest book, and three memberships", 15.5, INK, weight="800")
+    s += text(24, 52, "is the person in the class today? three ways to answer", 11.5, MUTE, italic=True)
+    heads = ((498, "GURUCLS"), (598, "UNION both"), (698, "rebuild from trail"))
+    for cx, h in heads:
+        s += text(cx, 84, h, 10.5, INK, anchor="middle", weight="800", mono=True)
+    rows = (
+        ("kept", ("I", None), ((True, "listed"), (True, "listed"), (True, "listed"))),
+        ("revoked, D logged", ("I", "D"), ((True, "absent"), (False, "listed"), (True, "absent"))),
+        ("revoked, no D logged", ("I", "x"), ((True, "absent"), (False, "listed"), (False, "listed"))),
+    )
+    for i, (label, events, verdicts) in enumerate(rows):
+        y = 100 + i * 82
+        s += rrect(24, y, 420, 64, 8, PAPER, LINE, 1.2)
+        s += text(36, y + 22, label, 11.5, INK, weight="800")
+        s += text(36, y + 40, "one user, one class", 10, MUTE)
+        s += hline(190, y + 38, 230, INK, 1.6)
+        s += f'  <circle cx="210" cy="{y + 38}" r="7" fill="{CORAL}"/>\n'
+        s += text(210, y + 22, "I", 10.5, CORAL, anchor="middle", weight="800", mono=True)
+        if events[1] == "D":
+            s += f'  <circle cx="350" cy="{y + 38}" r="7" fill="{INK}"/>\n'
+            s += text(350, y + 22, "D", 10.5, INK, anchor="middle", weight="800", mono=True)
+        elif events[1] == "x":
+            s += (f'  <line x1="343" y1="{y + 31}" x2="357" y2="{y + 45}" stroke="{AMBER}" stroke-width="3"/>\n'
+                  f'  <line x1="357" y1="{y + 31}" x2="343" y2="{y + 45}" stroke="{AMBER}" stroke-width="3"/>\n')
+            s += text(350, y + 60, "deleted, no D in the trail", 9.5, AMBER_D, anchor="middle", italic=True)
+        else:
+            s += text(410, y + 22, "still live", 9.5, MUTE, anchor="end", italic=True)
+        for (cx, _), (ok, sub) in zip(heads, verdicts):
+            s += _verdict_pill(cx, y + 30, ok, sub)
+    s += text(W / 2, 362, "Only the live table is right about all three. Use the trail to date a grant, never to list one.",
+              11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+def l3_switch(lang: str = "en") -> str:
+    """INB_ACTIVE_TO as a two-position switch and what the usual filter drops."""
+    W, H = 760, 360
+    s = svg_open(W, H, "INB_ACTIVE_TO is a switch")
+    s += text(24, 32, "Three possible values, two in use", 15.5, INK, weight="800")
+    s += text(24, 52, "GURLOGN_INB_ACTIVE_TO where nobody schedules an end date", 11.5, MUTE, italic=True)
+    boxes = ((24, "empty (NULL)", "login on", "grants attached", INK, PAPER, None),
+             (270, "a past date", "login switched off", "grants STILL attached", AMBER, AMBER_T, None),
+             (516, "a future date", "a scheduled end", "none in the instance measured", MUTE, PAPER, "5 4"))
+    for x, head, l1, l2, stroke, fill, dash in boxes:
+        s += rrect(x, 74, 220, 96, 10, fill, stroke, 1.5, dash)
+        s += text(x + 14, 100, head, 12.5, AMBER_D if stroke == AMBER else INK, weight="800")
+        s += text(x + 14, 124, l1, 11, INK)
+        s += text(x + 14, 146, l2, 11, AMBER_D if stroke == AMBER else MUTE, weight="700" if stroke == AMBER else "400")
+    s += rrect(24, 204, 712, 40, 8, CREAM, INK, 1.2)
+    s += text(W / 2, 229, "AND (gurlogn_inb_active_to IS NULL OR gurlogn_inb_active_to >= SYSDATE)", 11, INK,
+              anchor="middle", weight="700", mono=True)
+    s += arrow(134, 172, 134, 202, CORAL, 2)
+    s += arrow(380, 246, 380, 282, AMBER, 2)
+    s += text(134, 264, "kept: every login that is on", 11, CORAL, anchor="middle", weight="700")
+    s += text(380, 300, "dropped: every login switched off,", 11, AMBER_D, anchor="middle", weight="700")
+    s += text(380, 316, "with every grant it still holds", 11, AMBER_D, anchor="middle", weight="700")
+    s += text(W / 2, 346, "Report the switch as a column; never filter on it.", 11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+def l4_like(lang: str = "en") -> str:
+    """What LIKE 'BAN_%' matches, escaped or not, and where a module's objects really come from."""
+    W, H = 760, 400
+    s = svg_open(W, H, "Two traps in one LIKE")
+    s += text(24, 32, "Two traps in one LIKE", 15.5, INK, weight="800")
+    s += text(24, 52, "the underscore is a wildcard; the first letter is a guess", 11.5, MUTE, italic=True)
+    s += rrect(24, 70, 420, 280, 10, PAPER, INK, 1.3)
+    s += text(262, 96, "LIKE 'BAN_%'", 10.5, INK, anchor="middle", weight="800", mono=True)
+    s += text(392, 96, "'BAN\\_%' ESCAPE", 10.5, INK, anchor="middle", weight="800", mono=True)
+    names = (("BAN_FINAID_C", "a class", True, True), ("BAN_STUDENT_C", "a class", True, True),
+             ("BANINST1", "schema account", True, False), ("BANJOBS", "schema account", True, False),
+             ("BANSECR", "schema account", True, False))
+    for i, (n, kind, m1, m2) in enumerate(names):
+        y = 128 + i * 42
+        s += text(38, y, n, 11, INK, weight="800", mono=True)
+        s += text(38, y + 15, kind, 9.5, AMBER_D if kind != "a class" else MUTE, italic=True)
+        for cx, ok in ((262, m1), (392, m2)):
+            bad = ok and kind != "a class"
+            label = "matches" if ok else "no"
+            if bad:
+                fill, stroke, txt = AMBER_T, AMBER, AMBER_D
+            elif ok:
+                fill, stroke, txt = CORAL_T, CORAL, CORAL
+            else:
+                fill, stroke, txt = PAPER, LINE, MUTE
+            s += pill(cx, y - 4, 76, label, fill, stroke, txt, sw=1.1, size=10)
+    s += text(234, 340, "schema accounts counted as classes drop out of the direct grants", 9.5, AMBER_D,
+              anchor="middle", italic=True)
+    s += rrect(464, 70, 272, 280, 10, PAPER, INK, 1.3)
+    s += text(478, 96, "Scope by GURAOBJ_SYSI_CODE", 11, INK, weight="800")
+    codes = (("R", "Financial Aid", False), ("M", "Micro-Faids interface (FA)", True),
+             ("S", "Student", False), ("local", "custom forms, any letter", True))
+    for i, (c, desc, missed) in enumerate(codes):
+        y = 132 + i * 50
+        s += pill(500, y, 56, c, AMBER_T if missed else CREAM, AMBER if missed else INK, AMBER_D if missed else INK,
+                  sw=1.1, size=10.5)
+        s += text(538, y + 4, desc, 10.5, INK)
+        if missed:
+            s += text(538, y + 19, "missed by a first-letter rule", 9.5, AMBER_D, italic=True)
+    s += text(W / 2, 384, "Ask GUVUACC how a grant was earned, and scope by system code, not by name.",
+              11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+
+def l7_matrix(lang: str = "en") -> str:
+    """Documented or not, measured or not: the four squares of Argos security knowledge."""
+    W, H = 760, 446
+    s = svg_open(W, H, "The manual and the runs, side by side")
+    s += text(24, 32, "Two witnesses, four squares", 15.5, INK, weight="800")
+    s += text(24, 52, "what Evisions documents, and what a month of runs at one college measured", 11.5, MUTE, italic=True)
+    s += text(277, 84, "Documented by Evisions", 12, INK, anchor="middle", weight="800")
+    s += text(587, 84, "Not documented", 12, INK, anchor="middle", weight="800")
+    s += text(24, 175, "Measured", 12, INK, weight="800")
+    s += text(24, 191, "in the runs", 10.5, MUTE, italic=True)
+    s += text(24, 335, "Not measured", 12, INK, weight="800")
+    s += text(24, 351, "here", 10.5, MUTE, italic=True)
+    cells = (
+        (126, 96, CORAL, CORAL_T, "Rely on it",
+         ("groups accumulate: any Allow wins", "objects inherit from the parent", "Full = Deny denies everything",
+          "Execute on a folder flows down")),
+        (436, 96, INK, PAPER, "Rely on it at this version",
+         ("a deeper grant overrides, both ways", "View is not needed to run", "re-measure after an upgrade")),
+        (126, 260, INK, PAPER, "Follow the manual",
+         ("a Deny by name always wins", "Modify also allows execute", "Change Permissions = Full")),
+        (436, 260, AMBER, AMBER_T, "An open question",
+         ("how an API-enabled report", "authorizes a run: nearly a third", "of those runs had no grant", "to the identity, at any level")),
+    )
+    for x, y, stroke, fill, head, lines in cells:
+        s += rrect(x, y, 302, 154, 10, fill, stroke, 1.6)
+        s += text(x + 14, y + 24, head, 12.5, AMBER_D if stroke == AMBER else (CORAL if stroke == CORAL else INK), weight="800")
+        for i, line in enumerate(lines):
+            s += text(x + 14, y + 50 + i * 22, line, 11, INK)
+    s += text(W / 2, 436, "Read both: agreement is the strongest claim; silence on either side is where to look next.",
+              11.5, INK, anchor="middle", weight="600")
+    return s + svg_close()
+
+
+
+def l8_paths(lang: str = "en") -> str:
+    """Four paths from a person to a Banner object, and GUVUACC resolving them."""
+    W, H = 760, 420
+    s = svg_open(W, H, "Four ways into a Banner object")
+    s += text(24, 32, "Four ways in", 15.5, INK, weight="800")
+    s += text(24, 52, "from a person to a form, and the tables each path crosses", 11.5, MUTE, italic=True)
+    s += rrect(24, 74, 96, 268, 10, PAPER, INK, 1.5)
+    s += text(72, 204, "person", 12, INK, anchor="middle", weight="800")
+    s += rrect(640, 74, 96, 268, 10, CORAL_T, CORAL, 1.5)
+    s += text(688, 196, "object", 12, CORAL, anchor="middle", weight="800")
+    s += text(688, 212, "+ role", 10.5, CORAL, anchor="middle")
+    lanes = (
+        (104, "Class", ("GURUCLS", "class", "GURUOBJ")),
+        (170, "Direct", ("GURUOBJ",)),
+        (236, "Group Class", ("GURUGRP", "group", "GURCGRP", "class", "GURUOBJ")),
+        (302, "Group Direct", ("GURUGRP", "group", "GUROGRP")),
+    )
+    for y, label, nodes in lanes:
+        s += hline(120, y, 520, LINE, 1.4)
+        s += text(136, y - 14, label, 10.5, INK, weight="800", italic=True)
+        widths = [_mono_w(n, 10) + 16 for n in nodes]
+        total = sum(widths) + 18 * (len(nodes) - 1)
+        x = 380 - total / 2 + 60
+        for n, w in zip(nodes, widths):
+            table = n.isupper()
+            s += pill(x + w / 2, y, w, n, PAPER if table else CREAM, INK if table else LINE, INK if table else MUTE,
+                      sw=1.2, size=10, mono=True)
+            x += w + 18
+        s += arrow(626, y, 638, y, CORAL, 1.6)
+    s += rrect(24, 356, 712, 40, 8, CORAL_T, CORAL, 1.5)
+    s += text(W / 2, 381, "GUVUACC: one row per person, object and path, the path in GUVUACC_TYPE", 11.5, INK,
+              anchor="middle", weight="700")
+    s += text(W / 2, 412, "A report that reads only GURUCLS and GURUOBJ misses both group paths.", 11, MUTE,
+              anchor="middle", italic=True)
+    return s + svg_close()
+
+
+
+def l9_columns(lang: str = "en") -> str:
+    """Twelve access-review columns and the five Banner sources they come from."""
+    W, H = 760, 478
+    s = svg_open(W, H, "Twelve columns, five sources")
+    s += text(24, 32, "Twelve columns, five sources", 15.5, INK, weight="800")
+    s += text(24, 52, "one sheet per Banner area; every column has one right source", 11.5, MUTE, italic=True)
+    rows = (
+        ("GUVUACC", "the grant, by any of four paths",
+         ("BANNER_USER", "SCREEN_OR_JOB", "ACCESS_LEVEL", "GRANTED_VIA", "THROUGH_CLASS_OR_GROUP"), False),
+        ("GURAOBJ + GTVSYSI", "which part of Banner", ("BANNER_AREA",), False),
+        ("GOBEACC + SPRIDEN", "the login becomes a person", ("BANNER_ID", "LAST_NAME", "FIRST_NAME"), False),
+        ("PEBEMPL", "still employed?", ("EMPLOYMENT_STATUS", "TERM_DATE"), False),
+        ("GURLOGN + DBA_USERS", "two doors: Banner and Oracle", ("ACCOUNT_STATUS",), True),
+    )
+    y = 76
+    for source, gloss, cols, doors in rows:
+        tall = len(cols) > 3
+        h = 64 if tall else 46
+        stroke = AMBER if doors else INK
+        s += rrect(24, y, 236, h, 8, AMBER_T if doors else PAPER, stroke, 1.4)
+        s += text(38, y + h / 2 - 3, source, 11, INK, weight="800", mono=True)
+        s += text(38, y + h / 2 + 13, gloss, 10.5, AMBER_D if doors else MUTE, italic=True)
+        s += arrow(264, y + h / 2, 286, y + h / 2, CORAL, 1.5)
+        x, line_y = 296, (y + 20 if tall else y + h / 2)
+        for c in cols:
+            w = _mono_w(c, 10) + 16
+            if x + w > 736:
+                x, line_y = 296, line_y + 26
+            s += pill(x + w / 2, line_y, w, c, CORAL_T, CORAL, INK, sw=1.2, size=10, mono=True)
+            x += w + 10
+        y += h + 12
+    s += rrect(24, y + 4, 712, 52, 8, CREAM, AMBER, 1.4)
+    s += text(38, y + 24, "Never a source", 11.5, AMBER_D, weight="800")
+    s += text(38, y + 43, "GURACLS (history)  |  any _USER_ID column (the last editor)  |  a filter on INB_ACTIVE_TO",
+              11, INK, mono=True)
+    return s + svg_close()
+
+
+
+_L5_W = 760
+
+
+def _l5_w(s: str, size: float, mono: bool = True, bold: bool = False) -> float:
+    """Text width estimate: mono 0.6 x size; sans 0.55, or 0.6 when bold."""
+    return len(s) * size * (0.6 if (mono or bold) else 0.55)
+
+
+def _l5_fits(s: str, size: float, room: float, mono: bool = False, bold: bool = False) -> str:
+    need = _l5_w(s, size, mono, bold)
+    assert need <= room, f"text too wide ({need:.0f} > {room:.0f}): {s!r}"
+    assert s.isascii(), f"non-ASCII label: {s!r}"
+    return s
+
+
+def _l5_chip(x, cy, label, fill, stroke, txt, room):
+    """A chip whose LEFT edge is at x; returns (svg, width). Width = text + 16 px padding."""
+    w = _l5_w(label, 10.5) + 16
+    assert w <= room, f"chip too wide ({w:.0f} > {room:.0f}): {label!r}"
+    assert label.isascii(), f"non-ASCII label: {label!r}"
+    return pill(x + w / 2, cy, w, label, fill, stroke, txt, sw=1.3, size=10.5), w
+
+
+# request 1 of l5_run.js: rpike asks for two DataBlocks
+_L5_TARGETS = ("Section Seats by Term", "Exam Schedule by Term")
+_L5_OPT1 = {"group": "Scheduling-Office", "members": 3,
+         "extras": (("Course Roster", True), ("Cross-Listed Sections", False), ("Room Use by Term", False))}
+_L5_PLAN = (("Section Seats by Term", "Academic-Staff", "standard: holds 18 of the 19 who can run it (95%)"),
+         ("Exam Schedule by Term", "Exam-Planners", "no group holds 90% of its 11: fewest extras, +0"))
+_L5_PLAN_EXTRAS = ("Course Catalog Summary", "Enrollment by Program", "Room Use by Term", "Term Calendar")
+
+
+def l5_plan(lang: str = "en") -> str:
+    """Option 1 (one group for both targets) against the plan (one group per target), from the engine's answers."""
+    H = 458
+    PW, PH, PY = 348, 324, 70        # panel width, height, top
+    inner = PW - 32                   # 16 px padding each side
+    s = svg_open(_L5_W, H, "Two DataBlocks for a dean, two ways")
+    s += text(24, 32, _l5_fits("Two DataBlocks for a dean, two ways", 15.5, _L5_W - 48, bold=True), 15.5, INK, weight="800")
+    s += text(24, 52, _l5_fits("the engine's answers on the invented model: same person, same two targets", 11.5, _L5_W - 48),
+              11.5, MUTE, italic=True)
+
+    # ---- left: option 1, one group for both ----
+    x0 = 24
+    s += rrect(x0, PY, PW, PH, 12, PAPER, AMBER, 1.6)
+    s += text(x0 + 16, PY + 24, _l5_fits("One group for both targets", 12.5, inner, bold=True), 12.5, AMBER_D, weight="800")
+    s += text(x0 + 16, PY + 42, _l5_fits("option 1: the single group with the fewest extras", 10, inner), 10, MUTE,
+              italic=True)
+    chip, cw = _l5_chip(x0 + 16, PY + 70, _L5_OPT1["group"], CREAM, INK, INK, inner)
+    s += chip
+    s += text(x0 + 16 + cw + 10, PY + 74, _l5_fits(f"{_L5_OPT1['members']} members", 11, inner - cw - 10), 11, MUTE)
+    s += text(x0 + 16, PY + 106, _l5_fits("gives both targets", 10.5, inner, bold=True), 10.5, MUTE, weight="700")
+    for i, t in enumerate(_L5_TARGETS):
+        chip, _ = _l5_chip(x0 + 16, PY + 126 + i * 30, t, CORAL_T, CORAL, INK, inner)
+        s += chip
+    s += text(x0 + 16, PY + 192, _l5_fits(f"and {len(_L5_OPT1['extras'])} more DataBlocks", 10.5, inner, bold=True), 10.5,
+              MUTE, weight="700")
+    for i, (name, sensitive) in enumerate(_L5_OPT1["extras"]):
+        fill, stroke, txt = (AMBER_T, AMBER, AMBER_D) if sensitive else (CREAM, LINE, INK)
+        chip, cw = _l5_chip(x0 + 16, PY + 212 + i * 30, name, fill, stroke, txt, inner)
+        s += chip
+        if sensitive:
+            s += text(x0 + 16 + cw + 10, PY + 216 + i * 30, _l5_fits("sensitive: a student roster", 10, inner - cw - 10),
+                      10, AMBER_D, italic=True, weight="700")
+    s += text(x0 + 16, PY + PH - 12, _l5_fits("the fewest extras, and the wrong kind", 10.5, inner), 10.5, AMBER_D,
+              italic=True, weight="700")
+
+    # ---- right: the plan, one group per target ----
+    x0 = 388
+    s += rrect(x0, PY, PW, PH, 12, PAPER, CORAL, 1.6)
+    s += text(x0 + 16, PY + 24, _l5_fits("One group per target", 12.5, inner, bold=True), 12.5, CORAL, weight="800")
+    s += text(x0 + 16, PY + 42, _l5_fits("the plan: the standard group, else the fewest extras", 10, inner), 10, MUTE,
+              italic=True)
+    for i, (target, group, note) in enumerate(_L5_PLAN):
+        cy = PY + 70 + i * 60
+        chip, tw = _l5_chip(x0 + 16, cy, target, CORAL_T, CORAL, INK, inner)
+        s += chip
+        ax = x0 + 16 + tw
+        gw = _l5_w(group, 10.5) + 16
+        assert tw + 34 + gw <= inner, f"row too wide: {target} -> {group}"
+        s += arrow(ax + 6, cy, ax + 28, cy, INK, 1.4)
+        chip, _ = _l5_chip(ax + 34, cy, group, CREAM, INK, INK, inner)
+        s += chip
+        s += text(x0 + 16, cy + 26, _l5_fits(note, 10, inner), 10, MUTE, italic=True)
+    s += text(x0 + 16, PY + 192, _l5_fits(f"and {len(_L5_PLAN_EXTRAS)} more DataBlocks, none sensitive", 10.5, inner,
+                                       bold=True), 10.5, MUTE, weight="700")
+    for i, name in enumerate(_L5_PLAN_EXTRAS):
+        row, col = divmod(i, 2)
+        if col == 0:
+            left = x0 + 16
+        chip, cw = _l5_chip(left, PY + 212 + row * 30, name, CREAM, LINE, INK, inner)
+        s += chip
+        left += cw + 8
+        assert left - 8 <= x0 + 16 + inner, f"extras row too wide at {name!r}"
+    s += text(x0 + 16, PY + 284, _l5_fits("what every Academic-Staff member already runs", 10, inner), 10, MUTE,
+              italic=True)
+    s += text(x0 + 16, PY + PH - 12, _l5_fits("more extras, and the kind peers already hold", 10.5, inner), 10.5, CORAL,
+              italic=True, weight="700")
+
+    # ---- footer ----
+    s += text(_L5_W / 2, PY + PH + 26,
+              _l5_fits("Count the kind of access and who else holds it, not only the number of extras.", 11.5, _L5_W - 48,
+                    bold=True), 11.5, INK, anchor="middle", weight="700")
+    s += text(_L5_W / 2, PY + PH + 44,
+              _l5_fits("When a grant must be written: View on the folders of the path, Execute on the DataBlock, never "
+                    "on a folder.", 11, _L5_W - 48), 11, MUTE, anchor="middle", italic=True)
+    return s + svg_close()
+
+
+
+_L6_PAD = 16
+
+
+def _l6_w(s: str, size: float, mono: bool = False) -> float:
+    """Text width budget: mono 0.6 x size, sans 0.6 x size (the wide end of 0.55-0.6)."""
+    return len(s) * size * 0.6
+
+
+def _l6_fit(s: str, size: float, room: float, mono: bool = False) -> str:
+    """Refuse a label that would not fit its box (width + 16 px padding)."""
+    need = _l6_w(s, size, mono) + _L6_PAD
+    if need > room:
+        raise ValueError(f"label too wide: {s!r} needs {need:.0f} px, has {room:.0f}")
+    return s
+
+
+# (share of all Report.Execute rows, label inside the bar, fill, stroke, text color)
+_L6_BAR = (
+    (0.778, "people: about 4 rows in 5", CORAL_T, CORAL, CORAL),
+    (0.214, "service: 1 in 5", AMBER_T, AMBER, AMBER_D),
+    (0.008, "", INK_T, MUTE, MUTE),
+)
+_L6_PEOPLE = (
+    ("98.4%", "explained by today's grants", "the model of K6 holds", CORAL_T, CORAL, CORAL),
+    ("1.3%", "report path gone", "renamed, moved or deleted", PAPER, LINE, MUTE),
+    ("0.3%", "not explained today", "mostly ran before a replace", AMBER_T, AMBER, AMBER_D),
+)
+_L6_SERVICE = (
+    ("about 2/3", "allowed by its grants", "same rules as people", CORAL_T, CORAL, CORAL),
+    ("about 1/3", "no grant allows it", "ran anyway: API door", AMBER_T, AMBER, AMBER_D),
+)
+
+
+def _l6_card(x, y, w, h, stroke, title, subs, rows, pill_w):
+    s = rrect(x, y, w, h, 12, PAPER, stroke, 1.6)
+    s += text(x + 12, y + 24, _l6_fit(title, 13, w - 8), 13, INK, weight="800")
+    yy = y + 42
+    for sub in subs:
+        s += text(x + 12, yy, _l6_fit(sub, 10.5, w - 8), 10.5, MUTE, italic=True)
+        yy += 16
+    yy += 14
+    tx = x + 12 + pill_w + 10
+    room = x + w - 12 - tx + _L6_PAD          # free text after a pill: no box of its own, so no padding owed
+    for value, label, sub, fill, st, txt in rows:
+        s += pill(x + 12 + pill_w / 2, yy + 6, pill_w, _l6_fit(value, 11, pill_w, mono=True), fill, st, txt, sw=1.3, size=11)
+        s += text(tx, yy + 4, _l6_fit(label, 11.5, room), 11.5, INK, weight="700")
+        s += text(tx, yy + 19, _l6_fit(sub, 10.5, room), 10.5, MUTE, italic=True)
+        yy += 44
+    return s
+
+
+def l6_sorted(lang: str = "en") -> str:
+    """One month of Report.Execute rows, split by who ran them, and what each part proves."""
+    W, H = 760, 446
+    s = svg_open(W, H, "A month of audit rows, sorted by who ran them")
+    s += text(24, 32, _l6_fit("A month of Report.Execute rows, sorted by who ran them", 15.5, 712), 15.5, INK, weight="800")
+    s += text(24, 52, _l6_fit("one installation, Argos 6.13, the 30 days its warehouse kept; shares only", 11.5, 712),
+              11.5, MUTE, italic=True)
+    # the stacked bar
+    x, y0, bw, bh = 24, 68, 712, 34
+    seg = []
+    for share, label, fill, stroke, txt in _L6_BAR:
+        w = max(round(bw * share), 6)
+        s += rrect(x, y0, w, bh, 4, fill, stroke, 1.3)
+        if label:
+            s += text(x + w / 2, y0 + 22, _l6_fit(label, 12, w), 12, txt, anchor="middle", weight="800")
+        seg.append((x, w))
+        x += w
+    # three cards
+    cy, ch = 150, 214
+    (_, pw), (sx, sw_), (ax, aw) = seg
+    s += arrow(174, y0 + bh + 4, 174, cy - 6, CORAL, 1.6)                   # people: the card sits under its segment
+    s += arrow(sx + sw_ / 2, y0 + bh + 4, 466, cy - 6, AMBER, 1.6)          # service segment -> its card
+    s += arrow(ax + aw / 2, y0 + bh + 4, 672, cy - 6, INK, 1.6)             # administrators -> their card
+    s += _l6_card(24, cy, 300, ch, CORAL, "People", ("a run proves they had Execute", "replayed against today's grants"),
+               _L6_PEOPLE, 62)
+    s += _l6_card(336, cy, 260, ch, AMBER, "One local service identity",
+               ("1 row in 5, 1 run in 3", "every run on an API-enabled report"), _L6_SERVICE, 80)
+    s += rrect(608, cy, 128, ch, 12, PAPER, MUTE, 1.6)
+    s += text(620, cy + 24, _l6_fit("Administrators", 12, 128), 12, INK, weight="800")
+    for i, line in enumerate(("under 1% of rows", "not bound by", "grants, so their", "runs prove", "nothing")):
+        s += text(620, cy + 46 + i * 17, _l6_fit(line, 10.5, 128), 10.5, MUTE, italic=i > 0)
+    s += text(W / 2, 394, _l6_fit("Replay people and service identities separately. A run proves access; no run proves nothing.",
+                               11.5, 712), 11.5, INK, anchor="middle", weight="700")
+    s += text(W / 2, 414, _l6_fit("Count runs, not rows: a run from the web viewer writes two Report.Execute rows.", 10.5, 712),
+              10.5, MUTE, anchor="middle", italic=True)
+    return s + svg_close()
+
+
+# ===========================================================================
+# D5_ledger_balances - posting totals, sign rules, and reconciliation checks.
+# ===========================================================================
+def _d5_label_w(parts, size):
+    return sum(_mono_w(label, size) if mono else _k9_sans_w(label, size)
+               for label, mono in parts)
+
+
+def _d5_label(x, y, parts, size, fill=INK, anchor="start", weight="400", italic=False):
+    """Keep mixed-font labels in a single text element so they anchor together."""
+    spans = "".join(f'<tspan font-family="{MONO}">{esc(label)}</tspan>' if mono else esc(label)
+                    for label, mono in parts)
+    style = ' font-style="italic"' if italic else ""
+    return (f'  <text x="{x}" y="{y}" font-size="{size}" fill="{fill}" '
+            f'text-anchor="{anchor}" font-weight="{weight}"{style}>{spans}</text>\n')
+
+
+def _d5_canvas(height, title, subtitle, note):
+    width = math.ceil(max(780, _k9_sans_w(title, 15.5) + 48,
+                          _d5_label_w(subtitle, 11.5) + 48, _d5_label_w(note, 11) + 48))
+    s = svg_open(width, height, title)
+    s += text(24, 32, title, 15.5, weight="800")
+    s += _d5_label(24, 52, subtitle, 11.5, MUTE, italic=True)
+    s += hline(24, height - 46, width - 48)
+    s += _d5_label(width / 2, height - 22, note, 11, MUTE, anchor="middle")
+    return width, s
+
+
+def d5_three_ledgers(lang: str = "en") -> str:
+    """Roll the posting register up to the monthly and year-to-date balances."""
+    width, s = _d5_canvas(
+        430, "One account, three records",
+        (("FGBTRND", True), (", summed, must give ", False),
+         ("FGBGENL", True), (" and ", False), ("FGBOPAL", True)),
+        (("measured on one Banner installation: every key tied, two fiscal years", False),),
+    )
+    cards = (
+        ("FGBGENL", "the monthly statement", (
+            (("one row per fund, account, period", False),),
+            (("period 00 = beginning balance", False),),
+            (("SUM_PERIODIC_DR", True), (", ", False), ("SUM_PERIODIC_CR", True)),
+        )),
+        ("FGBOPAL", "the year-to-date sheet", (
+            (("one row per fund, orgn, account, program", False),),
+            (("00_YTD_ACTV ... 14_YTD_ACTV", True),),
+            (("column of period N = ending balance", False),),
+        )),
+        ("FGBTRND", "the register", (
+            (("one row per posting", False),),
+            (("ledger ", False), ("G", True), (": amount + ", False),
+             ("D", True), (" or ", False), ("C", True)),
+            (("ledger ", False), ("O", True), (", field 03: amount already signed", False)),
+        )),
+    )
+    card_w = max(312, math.ceil(max(
+        max(_mono_w(name, 15), _k9_sans_w(tag, 11), *(_d5_label_w(line, 11.5) for line in lines))
+        for name, tag, lines in cards
+    )) + 28)
+    upper_y, lower_y, card_h = 70, 253, 122
+    left_x, right_x = 24, width - 24 - card_w
+    for (name, tag, lines), (x, y) in zip(cards, (
+        (left_x, upper_y), (right_x, upper_y), ((width - card_w) / 2, lower_y),
+    )):
+        s += rrect(x, y, card_w, card_h, 8, PAPER, INK, 1.3)
+        s += text(x + 14, y + 24, name, 15, weight="800", mono=True)
+        s += text(x + 14, y + 41, tag, 11, MUTE, italic=True)
+        s += hline(x + 14, y + 51, card_w - 28)
+        for offset, line in enumerate(lines):
+            s += _d5_label(x + 14, y + 70 + 17 * offset, line, 11.5)
+
+    tie = "= every key"
+    tie_w = math.ceil(_k9_sans_w(tie, 11.5)) + 20
+    arrow_tip_y = upper_y + card_h + 4
+    for side, card_x, label in (
+        (-1, left_x, "sum by fund, account, period"),
+        (1, right_x, "sum by fund, orgn, account, program"),
+    ):
+        tip_x = card_x + card_w / 2
+        s += arrow(width / 2 + side * 73, lower_y - 2, tip_x, arrow_tip_y, CORAL, 2.0)
+        s += pill(tip_x + side * (tie_w / 2 + 12), arrow_tip_y + 13, tie_w, tie,
+                  CORAL_T, CORAL, INK, sw=1.3, size=11.5, mono=False)
+        label_w = _k9_sans_w(label, 11.5)
+        label_x = 36 if side < 0 else width - 36 - label_w
+        s += text(label_x, lower_y - 11, label, 11.5)
+    return s + svg_close()
+
+
+def d5_sign_two_ways(lang: str = "en") -> str:
+    """Read the general ledger indicator and keep the operating ledger sign."""
+    width, s = _d5_canvas(
+        400, "Same column, two rules",
+        (("FGBTRND_TRANS_AMT", True), (" read with ", False), ("FGBTRND_DR_CR_IND", True)),
+        (("invented amounts. Applied again, about one operating key in five stopped tying to ", False),
+         ("FGBOPAL", True)),
+    )
+    headers = ("LEDGER_IND", "DR_CR_IND", "TRANS_AMT")
+    rows = (
+        (141, "General ledger", ("G", "C", "500.00")),
+        (252, "Operating ledger", ("O", "-", "-500.00")),
+    )
+    label_w = math.ceil(max(_k9_sans_w(label, 13) for _, label, _ in rows)) + 24
+    cell_widths = [
+        math.ceil(max(_mono_w(header, 11), *(_mono_w(cells[i], 13) for _, _, cells in rows))) + 24
+        for i, header in enumerate(headers)
+    ]
+    row_x, row_h = 24, 58
+    row_w = label_w + sum(cell_widths)
+    cell_x = row_x + label_w
+    for header, cell_w in zip(headers, cell_widths):
+        s += text(cell_x + cell_w / 2, 94, header, 11, MUTE,
+                  anchor="middle", weight="700", mono=True)
+        cell_x += cell_w
+    for y, label, cells in rows:
+        s += rrect(row_x, y - row_h / 2, row_w, row_h, 8, PAPER, LINE, 1.2)
+        s += text(row_x + 12, y + 4, label, 13, weight="800")
+        cell_x = row_x + label_w
+        for value, cell_w in zip(cells, cell_widths):
+            s += (f'  <line x1="{cell_x}" y1="{y - 19}" x2="{cell_x}" y2="{y + 19}" '
+                  f'stroke="{LINE}" stroke-width="1"/>\n')
+            s += text(cell_x + cell_w / 2, y + 4, value, 13, anchor="middle",
+                      weight="700", mono=True)
+            cell_x += cell_w
+
+    results = (
+        (rows[0][0], 141, "apply the indicator: ", "-500.00", CORAL, CORAL_T, False),
+        (rows[1][0], 222, "read as stored: ", "-500.00", CORAL, CORAL_T, True),
+        (rows[1][0], 282, "apply it again: ", "+500.00", AMBER, AMBER_T, False),
+    )
+    tag_widths = [math.ceil(_d5_label_w(((label, False), (amount, True)), 12)) + 24
+                  + (18 if checked else 0)
+                  for _, _, label, amount, _, _, checked in results]
+    tag_x = width - 24 - max(tag_widths)
+    for (start_y, y, label, amount, color, tint, checked), tag_w in zip(results, tag_widths):
+        s += arrow(row_x + row_w + 5, start_y, tag_x - 5, y, color, 2.0)
+        s += rrect(tag_x, y - 15, tag_w, 30, 15, tint, color, 1.4)
+        s += _d5_label(tag_x + 12, y + 4, ((label, False), (amount, True)), 12,
+                       AMBER_D if color == AMBER else INK, weight="700")
+        if checked:
+            check_x = tag_x + tag_w - 23
+            s += (f'  <path d="M{check_x},{y} l3,3 6,-7" fill="none" stroke="{CORAL}" '
+                  f'stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>\n')
+    note = "turned around"
+    note_w = _k9_sans_w(note, 11)
+    s += text(tag_x + (tag_widths[-1] - note_w) / 2, 313, note, 11, AMBER_D, italic=True)
+    return s + svg_close()
+
+
+def d5_proof_chain(lang: str = "en") -> str:
+    """Show the five independent balance and report comparisons."""
+    width, s = _d5_canvas(
+        470, "Five checks, zero differences",
+        (("each one against a number computed somewhere else", False),),
+        (("measured on one Banner installation, read only; 0 differences in every check", False),),
+    )
+    rows = (
+        ((("FGBTRND", True), (" ledger G", False)),
+         (("FGBGENL", True), (" debits, credits", False)), "every key, 2 years"),
+        ((("FGBTRND", True), (" ledger O, field 03", False)),
+         (("FGBOPAL_14_YTD_ACTV", True),), "every key, 2 years"),
+        ((("debits", False),), (("credits, within each fund", False),), "every fund, 3 years"),
+        ((("Transactions, periods 01..N", False),), (("Balances ACTIVITY", False),), "every key, 5 cases"),
+        ((("Banded section, grand totals", False),), (("the cards, the two CSVs", False),), "5 cases"),
+    )
+    pill_size, tag_size, eq_size = 12, 11.5, 16
+    pill_widths = [(math.ceil(_d5_label_w(left, pill_size)) + 24,
+                    math.ceil(_d5_label_w(right, pill_size)) + 24) for left, right, _ in rows]
+    eq_w = _k9_sans_w("=", eq_size)
+    left_x = 70
+    eq_x = left_x + max(w for w, _ in pill_widths) + 16 + eq_w / 2
+    right_x = eq_x + eq_w / 2 + 16
+    for number, ((left, right, tag), (left_w, right_w)) in enumerate(zip(rows, pill_widths), 1):
+        y = 100 + 68 * (number - 1)
+        assert _k9_sans_w(str(number), 15) + 12 <= 26  # circle_num has a fixed diameter.
+        s += circle_num(37, y, number, INK)
+        for x, label, pill_w in ((left_x, left, left_w), (right_x, right, right_w)):
+            s += rrect(x, y - 13, pill_w, 26, 13, PAPER, INK, 1.3)
+            s += _d5_label(x + pill_w / 2, y + pill_size * 0.34, label, pill_size,
+                           anchor="middle", weight="700")
+        s += text(eq_x, y + 5, "=", eq_size, anchor="middle", weight="800")
+        tag_w = math.ceil(_k9_sans_w(tag, tag_size)) + 20
+        s += pill(width - 24 - tag_w / 2, y, tag_w, tag, CORAL_T, CORAL, INK,
+                  sw=1.3, size=tag_size, mono=False)
+    return s + svg_close()
+
+
 FIGURES = {
     ("A1_pidm", "pidm_ring"): a1_pidm_ring,
+    ("K1_argosexport_opened", "envelope"): k1_envelope,
+    ("K1_argosexport_opened", "escaping"): k1_escaping,
+    ("K2_datablock_payload", "anatomy"): k2_anatomy,
+    ("K3_form_as_data", "form_map"): k3_form_map,
+    ("K4_reports_inside", "banded"): k4_banded,
+    ("K5_what_travels", "travels"): k5_travels,
+    ("L1_who_can_run_sql", "tables"): l1_tables,
+    ("L2_guracls_is_history", "trail"): l2_trail,
+    ("L3_inb_active_to_switch", "switch"): l3_switch,
+    ("L4_like_ban_trap", "like"): l4_like,
+    ("L5_least_privilege", "plan"): l5_plan,
+    ("L6_audit_as_evidence", "sorted"): l6_sorted,
+    ("L7_manual_vs_runs", "matrix"): l7_matrix,
+    ("L8_banner_access_paths", "paths"): l8_paths,
+    ("L9_access_review_columns", "columns"): l9_columns,
+    ("K6_access_algorithm", "walk"): k6_walk,
+    ("K6_access_algorithm", "trap"): k6_trap,
+    ("K7_running_from_outside", "request_path"): k7_request_path,
+    ("K7_running_from_outside", "two_gates"): k7_two_gates,
+    ("K8_round_trip", "pipeline"): k8_pipeline,
+    ("K8_round_trip", "two_proofs"): k8_two_proofs,
+    ("K9_chart_clicks", "click_path"): k9_click_path,
+    ("K9_chart_clicks", "offset"): k9_offset,
     ("A2_table_names", "prefix_anatomy"): a2_prefix_anatomy,
     ("A3_validation_tables", "validation_join"): a3_validation_join,
     ("A4_schemas", "schema_map"): a4_schema_map,
@@ -6834,11 +8355,14 @@ FIGURES = {
     ("C2_sqlserver_to_oracle", "translation_table"): c2_translation_table,
     ("C3_oracle_to_postgres", "migration_table"): c3_migration_table,
     ("C4_legacy_joins", "join_translation"): c4_join_translation,
-    ("D1_argos_parameters", "parameter_scopes"): d1_parameter_scopes,
+    ("D1_argos_parameters", "variable_anatomy"): d1_variable_anatomy,
     ("D2_argos_assembles", "substitution"): d2_substitution,
     ("D2_argos_assembles", "where_assembly"): d2_where_assembly,
     ("D3_seven_patterns", "pattern_card"): d3_pattern_card,
     ("D4_shared_datablocks", "union_anatomy"): d4_union_anatomy,
+    ("D5_ledger_balances", "three_ledgers"): d5_three_ledgers,
+    ("D5_ledger_balances", "sign_two_ways"): d5_sign_two_ways,
+    ("D5_ledger_balances", "proof_chain"): d5_proof_chain,
     ("E2_spriden_change_ind", "change_ind_stack"): e2_change_ind_stack,
     ("E3_phrhist_disp", "disp_stack"): e3_disp_stack,
     ("E4_listagg_overflow", "overflow_anatomy"): e4_overflow_anatomy,

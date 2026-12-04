@@ -84,32 +84,30 @@ A financial-aid DataBlock that serves a summary view and a detail view from one 
 ```sql
 -- Shared DataBlock: one SQL feeding multiple FA report layouts.
 -- The discriminator column 'layout' tags each row's intended
--- consumer. Downstream reports filter by :main_DD_layout.
+-- consumer. Downstream reports filter on the layout column.
 
--- Branch 1: SUMMARY rows (one per student-term-fund).
+-- Branch 1: SUMMARY rows (one per student and aid year).
 SELECT 'SUMMARY'                  AS layout,
        r.rprawrd_pidm             AS pidm,
        r.rprawrd_aidy_code        AS aid_year,
-       r.rprawrd_fund_code        AS fund_code,
+       NULL                       AS fund_code,
        SUM(r.rprawrd_offer_amt)   AS amount,
-       NULL                       AS award_status,
-       NULL                       AS detail_seq
+       NULL                       AS award_status
 FROM   rprawrd r
 WHERE  r.rprawrd_aidy_code = :main_DD_aid_year
-GROUP BY r.rprawrd_pidm, r.rprawrd_aidy_code, r.rprawrd_fund_code
+GROUP BY r.rprawrd_pidm, r.rprawrd_aidy_code
 
 UNION ALL
 
--- Branch 2: DETAIL rows (one per individual award action).
+-- Branch 2: DETAIL rows (one per student, aid year and fund).
 SELECT 'DETAIL'                   AS layout,
        r.rprawrd_pidm             AS pidm,
        r.rprawrd_aidy_code        AS aid_year,
        r.rprawrd_fund_code        AS fund_code,
        r.rprawrd_offer_amt        AS amount,
-       r.rprawrd_award_status     AS award_status,
-       r.rprawrd_seq_no           AS detail_seq
+       r.rprawrd_awst_code        AS award_status
 FROM   rprawrd r
-WHERE  r.rprawrd_aidy_code = :main_DD_aid_year;
+WHERE  r.rprawrd_aidy_code = :main_DD_aid_year
 ```
 
 The summary branch aggregates; the detail branch shows individual rows. Both share the same `aid_year` filter, the same table, the same column shape. The `layout` column is the discriminator. Notice `NULL` fillers in the summary branch for columns that only the detail branch populates — that is what keeps the column shape consistent.

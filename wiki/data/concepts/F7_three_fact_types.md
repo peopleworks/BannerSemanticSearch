@@ -126,7 +126,7 @@ monthly, by term. The row is inserted on a calendar schedule, not triggered by
 an event. The same entity gets a new row every period whether or not anything
 changed. That predictability is the pattern's superpower: as-of queries are a
 simple `WHERE date_key = target`, with no aggregation over time. The
-Position-Budget star this wiki builds in [[G5_position_budget_fact]] is a
+Position-Budget star in this wiki's warehouse guide (in progress) is a
 periodic snapshot — one row per (position × fund × month), ~36,000 rows per
 year for ~600 positions. Banner examples: a monthly headcount snapshot, a
 term-end enrollment census, a fiscal-year-end fund balance. The strength is
@@ -207,8 +207,7 @@ CREATE TABLE fct_position_budget (
     actual_amt     NUMERIC(12,2),
     PRIMARY KEY (position_key, fund_key, date_key)
 );
--- See [[G2_declare_the_grain]] for the grain decision and
--- [[G5_position_budget_fact]] for the full build.
+-- One row = one position, in one fund, during one month.
 ```
 
 **Accumulating snapshot — admissions pipeline (the G8 target):**
@@ -235,7 +234,6 @@ CREATE TABLE fct_admissions_pipeline (
 );
 -- One row per applicant, revisited and UPDATED as milestones happen.
 -- Source: SARADAP and related Banner admissions tables.
--- See [[G8_second_star]] for the full build.
 ```
 
 Now ask the same business question — "how many applicants enrolled in Fall
@@ -270,7 +268,7 @@ Five lessons that take most people a year of warehouse work to learn:
 1. **Mixing two patterns in one table is the cardinal design sin.** If half your
    rows are append-only events and the other half are revisited snapshots, the
    SQL becomes unreadable and the joins produce wrong answers. Two patterns =
-   two fact tables. The grain decision in [[G2_declare_the_grain]] forces you
+   two fact tables. The grain decision forces you
    to pick one; respect it.
 
 2. **Periodic snapshots look wasteful — they are not.** The Position-Budget

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 432" width="760" height="432" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>What travels on import</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="432" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">What travels on import, and what does not</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">replacing a live DataBlock with the one in the file</text>
+  <rect x="24" y="70" width="228" height="300" rx="10" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <rect x="24" y="70" width="228" height="34" rx="10" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="138" y="92" font-size="12.5" fill="#e64a7a" text-anchor="middle" font-weight="800">Travels with the file</text>
+  <circle cx="40" cy="127" r="3.5" fill="#e64a7a"/>
+  <text x="52" y="131" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">the query and the form</text>
+  <circle cx="40" cy="177" r="3.5" fill="#e64a7a"/>
+  <text x="52" y="181" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">reports and their layouts</text>
+  <circle cx="40" cy="227" r="3.5" fill="#e64a7a"/>
+  <text x="52" y="231" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">descriptions and revisions</text>
+  <circle cx="40" cy="277" r="3.5" fill="#e64a7a"/>
+  <text x="52" y="281" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">the connection, by NAME</text>
+  <text x="52" y="296" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">a test connection comes along too</text>
+  <circle cx="40" cy="327" r="3.5" fill="#e64a7a"/>
+  <text x="52" y="331" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">its own grants, by NAME</text>
+  <text x="52" y="346" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">resolved on the target server</text>
+  <rect x="266" y="70" width="228" height="300" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
+  <rect x="266" y="70" width="228" height="34" rx="10" fill="#dde2ea" stroke="#1e293b" stroke-width="1.6"/>
+  <text x="380" y="92" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="800">Stays with the target</text>
+  <circle cx="282" cy="127" r="3.5" fill="#1e293b"/>
+  <text x="294" y="131" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">folder grants</text>
+  <text x="294" y="146" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">not in a single-object file</text>
+  <circle cx="282" cy="177" r="3.5" fill="#1e293b"/>
+  <text x="294" y="181" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">grants added on the live object</text>
+  <text x="294" y="196" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">after your copy: lost on replace</text>
+  <circle cx="282" cy="227" r="3.5" fill="#1e293b"/>
+  <text x="294" y="231" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">a Deny that lived only there</text>
+  <text x="294" y="246" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">lost, so the folder's Allow wins</text>
+  <circle cx="282" cy="277" r="3.5" fill="#1e293b"/>
+  <text x="294" y="281" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">server-side API ids</text>
+  <text x="294" y="296" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">not in the file at all</text>
+  <rect x="508" y="70" width="228" height="300" rx="10" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="508" y="70" width="228" height="34" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.6"/>
+  <text x="622" y="92" font-size="12.5" fill="#8a5208" text-anchor="middle" font-weight="800">Argos changes on arrival</text>
+  <circle cx="524" cy="127" r="3.5" fill="#f59e0b"/>
+  <text x="536" y="131" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">new Guids on every report</text>
+  <text x="536" y="146" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">match by path and name</text>
+  <circle cx="524" cy="177" r="3.5" fill="#f59e0b"/>
+  <text x="536" y="181" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">new MAPS ids</text>
+  <text x="536" y="196" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">run history starts again</text>
+  <circle cx="524" cy="227" r="3.5" fill="#f59e0b"/>
+  <text x="536" y="231" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">sometimes a copy named (2)</text>
+  <text x="536" y="246" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the original stays in use</text>
+  <circle cx="524" cy="277" r="3.5" fill="#f59e0b"/>
+  <text x="536" y="281" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">sometimes a new creation date</text>
+  <circle cx="524" cy="327" r="3.5" fill="#f59e0b"/>
+  <text x="536" y="331" font-size="11" fill="#1e293b" text-anchor="start" font-weight="700">the active revision</text>
+  <text x="536" y="346" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">stays put until set by hand</text>
+  <text x="380.0" y="400" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">Build the file from a same-day export of the target; prove the result with a fresh export.</text>
+</svg>

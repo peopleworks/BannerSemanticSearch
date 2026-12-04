@@ -2,41 +2,39 @@
 slug: E4_listagg_overflow
 track: E
 track_name: "Where intuition fails"
-title: "LISTAGG Overflow — The List That Silently Truncates"
-title_es: "Overflow de LISTAGG — la lista que se trunca en silencio"
+title: "LISTAGG Overflow: The Report That Works Until One List Gets Too Long"
+title_es: "Overflow de LISTAGG: el reporte que funciona hasta que una lista crece demasiado"
 difficulty: 2
 tags: [banner, listagg, oracle, varchar2, overflow, ora-01489, gotcha]
-related: [E1_phantom_inner_join, E2_spriden_change_ind, A1_pidm]
-hook_en: "You run a security report listing every role per user. The output looks fine — every user has a role list, every list looks plausible. But the user with 80 roles has only 47 in your output. The rest were truncated. No error fired. No warning appeared. You have shipped a report with missing data, and the only way to discover it is to count the commas by hand."
-hook_es: "Ejecutas un reporte de seguridad listando cada rol por usuario. El resultado se ve bien — cada usuario tiene su lista de roles, cada lista parece plausible. Pero el usuario con 80 roles solo muestra 47 en tu salida. El resto fue truncado. No hubo error. No apareció advertencia. Has entregado un reporte con datos faltantes, y la única forma de descubrirlo es contar las comas a mano."
-takeaway_en: "LISTAGG silently truncates when the concatenated string exceeds 4000 bytes. Use `LISTAGG(...) ON OVERFLOW TRUNCATE WITH COUNT` on every LISTAGG that could grow. The `(N more)` indicator is the difference between a known incomplete list and an invisible one."
-takeaway_es: "LISTAGG trunca silenciosamente cuando el string concatenado excede 4000 bytes. Usa `LISTAGG(...) ON OVERFLOW TRUNCATE WITH COUNT` en cada LISTAGG que pueda crecer. El indicador `(N más)` es la diferencia entre una lista incompleta conocida y una invisible."
+related: [B5_security_join, E2_spriden_change_ind, C3_oracle_to_postgres]
+hook_en: "A DataBlock lists every Banner form each user can open, one comma-separated string per user. It runs fine for months. Then one power user is given a few more forms, and the whole report stops with ORA-01489. Not just that user's row: every row."
+hook_es: "Un DataBlock lista cada forma de Banner que cada usuario puede abrir, en un solo texto separado por comas por usuario. Funciona bien durante meses. Un día un usuario avanzado recibe unas pocas formas más y todo el reporte se detiene con ORA-01489. No solo la fila de ese usuario: todas."
+takeaway_en: "LISTAGG never shortens a list on its own: past 4000 bytes it raises ORA-01489 and the whole query fails. On Oracle 12.2 and later, add ON OVERFLOW TRUNCATE WITH COUNT so a long list ends in ...(N) instead of stopping the report, or build the list as a CLOB when every value matters."
+takeaway_es: "LISTAGG nunca acorta una lista por su cuenta: al pasar de 4000 bytes lanza ORA-01489 y falla toda la consulta. En Oracle 12.2 o posterior, agrega ON OVERFLOW TRUNCATE WITH COUNT para que una lista larga termine en ...(N) en vez de detener el reporte, o arma la lista como CLOB cuando cada valor importa."
 figures:
   - id: hero
     kind: raster
     beat: "the everyday analogy"
     aspect: "16:9"
     text_in_image: none
-    caption: "A yellow school bus pulling away from a curb, full to capacity; a handful of children left standing at the curb watching the bus leave. A sign on the bus reads 'CAPACITY 60'; the kids on the curb count to 15."
+    caption: "A full school bus pulls away and the children who did not fit wait at the curb next to a handwritten sign that says how many were left behind. That sign is what WITH COUNT adds to a truncated list."
     scene: >-
       A small-town curb in front of an elementary school at afternoon light,
       a long yellow school bus pulling away from the curb mid-frame, dust
-      rising in its wake. The bus windows are full of seated children — every
-      seat taken. On the curb, fifteen children stand alone, backpacks on,
-      watching the bus leave — a few with raised hands as if to flag it down.
-      A coral chalkboard-style sign on the back of the bus reads "CAPACITY
-      60." A small handwritten cardboard sign propped on the sidewalk reads
-      "+12 left behind" in amber pencil. Deep navy shadows under the school's
-      corrugated awning, amber afternoon sun raking down the street between
-      trees. The children are silhouettes or seen from behind — no clearly
-      visible faces. Painterly, small-town-American aesthetic. Conveys: the
-      bus took everyone it could fit; the rest were left behind silently with
-      no announcement — exactly what LISTAGG does pre-12.2.
+      rising in its wake. The bus windows are full of seated children, every
+      seat taken. On the curb, a handful of children stand with backpacks,
+      watching the bus leave. A small handwritten cardboard sign propped on
+      the sidewalk reads "+12 left behind" in amber pencil, so everyone knows
+      the count. Deep navy shadows under the school's corrugated awning, amber
+      afternoon sun. The children are silhouettes or seen from behind, no
+      clearly visible faces. Painterly, small-town-American aesthetic.
+      Conveys: the bus took everyone it could fit and left a visible count of
+      who did not board, which is what ON OVERFLOW TRUNCATE WITH COUNT does.
   - id: overflow_anatomy
     kind: svg
     beat: "what it really is"
     builder: e4_overflow_anatomy
-    caption: "A horizontal bar at 4000 bytes; below it, 75 small chips (roles) being concatenated left-to-right; the chips that fit are coral, the chips that overflow are amber and gray, with a small '(15 more)' tail appended where the ON OVERFLOW TRUNCATE WITH COUNT clause would emit."
+    caption: "A ruler marks the 4000-byte limit. Values concatenate left to right; the ones that fit are coral, the ones past the limit are amber. Without the overflow clause the query fails with ORA-01489; with ON OVERFLOW TRUNCATE WITH COUNT the string ends after the last whole value that fits, followed by ...(15)."
 status: written
 author: "Pedro Hernández"
 created: 2026-05-26
@@ -44,85 +42,108 @@ created: 2026-05-26
 
 ## The hook
 
-You run a security report listing every role per user. The output looks fine — every user has a role list, every list looks plausible. But the user with 80 roles has only 47 in your output. The rest were truncated. No error fired. No warning appeared. You have shipped a report with missing data, and the only way to discover it is to count the commas by hand.
+A DataBlock lists every Banner form each user can open, one comma-separated string per user. It runs fine for months. Then one power user is given a few more forms, and the whole report stops with `ORA-01489: result of string concatenation is too long`. Not just that user's row: every row. Nothing else in the data changed, and the error does not say which user broke it.
 
 ## The everyday analogy
 
-The yellow school bus pulls up at the elementary school at 3 PM. The bus has 60 seats. There are 60 kids waiting at the curb — perfect. Everyone gets on, the driver pulls away, every parent picks up their kid at the next stop.
+A school elevator has a weight limit. When too many people step in, it does not quietly leave with some of them. The alarm sounds, the doors stay open, and nobody goes anywhere until someone steps out. That is `LISTAGG` by default: one group that is too long stops the whole query.
 
-Now picture the same bus on the first day of the new school year. Enrollment was higher than the district planned. There are 75 kids at the curb. The driver does not have time to call dispatch. He waves the kids on. Sixty climb aboard. The driver closes the door and pulls away. **The remaining 15 kids stand at the curb watching the bus leave.** The driver does not announce "I left 15 kids behind." The bus goes about its route. The parents at the next stop see their kids and go home satisfied — until a phone call from the abandoned 15 at the original school's office an hour later.
+Now picture a school bus with 60 seats and 75 children at the curb. A careful driver takes 60, and before pulling away leaves a sign on the curb: "15 still waiting." Nobody is surprised later, because the count is right there. That is `ON OVERFLOW TRUNCATE WITH COUNT`: the list stops at a whole value and says how many it left out.
 
 {{figure:hero}}
 
-`LISTAGG` is the bus. The 4000-byte `VARCHAR2` limit is the 60 seats. The rows being concatenated are the kids. On a small dataset everyone fits — no problem visible. On a big dataset, some rows silently fall off the back of the result. Pre-12.2 Oracle is the driver who waves people on and pulls away without counting. Post-12.2 Oracle is the dispatcher who calls the driver and says "stop, there's a problem" — louder, but the bus stops moving until you fix it.
-
-The fix is the same the bus district would adopt: a sign saying "12 students could not board." That is `LISTAGG(...) ON OVERFLOW TRUNCATE WITH COUNT` — the truncated output ends with `(12 more)` so at least you know data was dropped.
+What you never want is a third driver, the one who takes 60 and leaves no sign. Oracle only behaves like that driver if you ask it to, with `WITHOUT COUNT`.
 
 ## What it really is
 
-`LISTAGG(expr, separator) WITHIN GROUP (ORDER BY ...)` is Oracle's aggregate that concatenates rows into a delimited string. It is used like `SUM` or `COUNT` but produces a string — a comma-separated list of courses per student, roles per user, fund codes per position, advisors per term. Security reports (`GURACLS`-based role listings) hit this limit constantly because a single user can belong to dozens of classes.
+`LISTAGG(expr, separator) WITHIN GROUP (ORDER BY ...)` concatenates the rows of a group into one delimited string. It is an aggregate like `SUM` or `COUNT`, but the result is text: courses per student, forms per user, fund codes per position.
 
-**The 4000-byte limit** comes from `VARCHAR2`'s SQL-context maximum length. PL/SQL allows 32K, but SQL contexts — including Argos DataBlock SQL and most reporting tools — cap at 4000 bytes. A concatenated list that exceeds this triggers the overflow.
+**The limit.** The result is a `VARCHAR2`. In SQL that means 4000 bytes, unless the database runs with `MAX_STRING_SIZE = EXTENDED`, where it is 32767. Argos DataBlocks run plain SQL, so the SQL limit applies.
 
-**Pre-12.2 behavior:** silent truncation. The result string is whatever fit in 4000 bytes. No warning. No error. The report looks correct because every row has a value; the reader has no signal that the value is incomplete. The only way to detect the truncation is to count the items yourself.
+**The default, in every version since LISTAGG appeared in Oracle 11g Release 2:** when a group's string would pass the limit, Oracle raises `ORA-01489` and the whole statement fails. It never returns a shortened string on its own.
 
-**Post-12.2 default behavior:** Oracle raises `ORA-01489: result of string concatenation is too long` and the query fails. Loud failure beats silent failure — but neither is acceptable in production.
-
-**The fix:** `ON OVERFLOW TRUNCATE [WITH COUNT | WITHOUT COUNT]`. Gracefully truncates at the byte limit. `WITH COUNT` appends a `(N)` indicator showing how many rows were dropped. `TRUNCATE` is the keyword every report writer should use on any LISTAGG that could grow beyond a handful of rows.
+**Oracle 12.2 added the overflow clause:** `ON OVERFLOW ERROR` (the default, the same failure) or `ON OVERFLOW TRUNCATE ['indicator'] [WITH COUNT | WITHOUT COUNT]`. With `TRUNCATE`, Oracle keeps as many whole values as fit, then appends the indicator (`...` by default) and, with `WITH COUNT` (also the default), the number of values left out: `...(15)`.
 
 {{figure:overflow_anatomy}}
 
-Real Banner places where LISTAGG hits the limit: security reports listing roles per user, advisor lists per student over multiple terms, course lists per student (`SHRGRDE` aggregated), fund lists per position (`NBRPLBD`), historical name lists per PIDM (`SPRIDEN` without `change_ind` — see [[E2_spriden_change_ind]]).
+Banner lists that grow past the limit: forms per user from `GUVUACC` (at about 10 bytes per form name and separator, 400 forms already pass 4000 bytes, and power users can reach many more), courses per student across many terms, fund codes per position, and names per PIDM when the `SPRIDEN_CHANGE_IND` filter is missing (see [[E2_spriden_change_ind]]).
 
 ## See it — the diagram
 
-The 4000-byte bar is the hard ceiling. Seventy-five chips — each a role code — are being concatenated left-to-right, comma-separated. The first ~55 chips fit inside the bar, coral-colored, visible in the output. The chips beyond the bar are amber and gray — concatenated, but dropped. With the `ON OVERFLOW TRUNCATE WITH COUNT` clause, a small `(15 more)` tail is appended at the truncation point. Without it, the string just stops. The diagram is the same for both Oracle versions; only whether the truncation is silent or accompanied by the `(N)` indicator changes.
+The ruler is the 4000-byte ceiling. Each chip is one value plus its separator. The coral chips fit; the amber chips would push the string past the limit. Without the overflow clause, the query stops with `ORA-01489` and returns nothing. With `ON OVERFLOW TRUNCATE WITH COUNT`, the string ends after the last whole value that fits, followed by `...(15)`, so the reader knows the list is incomplete and by how much.
 
 ## Show me the code
 
-**The bug — naive LISTAGG, no overflow handling:**
+**The trap: a list that works until it does not.**
 
 ```sql
--- WRONG: silently truncates if the role list exceeds 4000 bytes.
--- (Pre-12.2 Oracle.) Post-12.2 Oracle errors with ORA-01489.
--- Either way, the report breaks invisibly or loudly.
-SELECT g.guracls_userid,
-       LISTAGG(g.guracls_class_code, ', ')
-         WITHIN GROUP (ORDER BY g.guracls_class_code) AS role_list
-FROM   guracls g
-GROUP BY g.guracls_userid;
+-- Forms each Banner user can open, one list per user.
+-- GUVUACC can repeat a form when a user reaches it by more than one path,
+-- so take DISTINCT pairs first.
+-- Works on small lists; fails with ORA-01489, for the whole query,
+-- as soon as one user's list passes 4000 bytes.
+SELECT u.guvuacc_user,
+       LISTAGG(u.guvuacc_object, ', ')
+         WITHIN GROUP (ORDER BY u.guvuacc_object) AS forms
+  FROM (SELECT DISTINCT guvuacc_user, guvuacc_object
+          FROM bansecr.guvuacc) u
+ GROUP BY u.guvuacc_user;
 ```
 
-**The fix — ON OVERFLOW TRUNCATE WITH COUNT:**
+**Fix 1, Oracle 12.2 and later: the list ends in ...(N) instead of failing.**
 
 ```sql
--- RIGHT: truncates gracefully, appends '(N more)' so the reader
--- knows data was dropped. Available in Oracle 12.2 and later.
-SELECT g.guracls_userid,
-       LISTAGG(g.guracls_class_code, ', '
-               ON OVERFLOW TRUNCATE '...' WITH COUNT)
-         WITHIN GROUP (ORDER BY g.guracls_class_code) AS role_list
-FROM   guracls g
-GROUP BY g.guracls_userid;
+SELECT u.guvuacc_user,
+       COUNT(*) AS form_count,
+       LISTAGG(u.guvuacc_object, ', ' ON OVERFLOW TRUNCATE '...' WITH COUNT)
+         WITHIN GROUP (ORDER BY u.guvuacc_object) AS forms
+  FROM (SELECT DISTINCT guvuacc_user, guvuacc_object
+          FROM bansecr.guvuacc) u
+ GROUP BY u.guvuacc_user;
 ```
 
-**Check your Oracle version before assuming `ON OVERFLOW` works:**
+**Fix 2, when every value matters: build the list as a CLOB.**
 
 ```sql
-SELECT version, version_full FROM product_component_version
-WHERE  product LIKE 'Oracle%';
+-- XMLAGG returns a CLOB, so there is no 4000-byte limit.
+-- XML escapes & < and > in the values; check that your report tool shows CLOB columns.
+SELECT u.guvuacc_user,
+       RTRIM(XMLAGG(XMLELEMENT(e, u.guvuacc_object || ', ')
+                    ORDER BY u.guvuacc_object).EXTRACT('//text()').getClobVal(),
+             ', ') AS forms
+  FROM (SELECT DISTINCT guvuacc_user, guvuacc_object
+          FROM bansecr.guvuacc) u
+ GROUP BY u.guvuacc_user;
+```
+
+**Before you trust any LISTAGG: how close is your biggest group?**
+
+```sql
+-- Bytes the longest list would need (each value plus a 2-byte separator).
+SELECT MAX(list_bytes) AS longest_list_bytes
+  FROM (SELECT guvuacc_user, SUM(LENGTHB(guvuacc_object) + 2) AS list_bytes
+          FROM (SELECT DISTINCT guvuacc_user, guvuacc_object
+                  FROM bansecr.guvuacc)
+         GROUP BY guvuacc_user);
+
+-- Which Oracle version are you on? (VERSION_FULL exists only from 18c; VERSION works everywhere.)
+SELECT product, version FROM product_component_version;
 ```
 
 ## Where intuition fails
 
-1. **The truncation is silent pre-12.2.** Reports built before a database upgrade hide the bug. Post-upgrade, those same reports start raising `ORA-01489` and operations teams scramble. Audit every LISTAGG in your codebase before the upgrade — add `ON OVERFLOW TRUNCATE` defensively.
+1. **It never failed in testing.** `LISTAGG` works on every group until one group is too long. Test with your biggest group (the user with the most access, the student with the most terms), not a sample. The byte query above tells you how close you are.
 
-2. **`WITH COUNT` vs `WITHOUT COUNT` matters for reconciliation.** `WITH COUNT` ends the truncated list with `... (12)` — a visible signal that data was dropped. `WITHOUT COUNT` just stops, no indicator. Use `WITH COUNT` unless the consumer report's display logic cannot handle the trailing indicator.
+2. **One row takes down every row.** `ORA-01489` is not a problem in one row of the output: the statement fails, so the whole Argos report fails, including every user whose list was short.
 
-3. **The 4000-byte limit is bytes, not characters.** Multi-byte characters (UTF-8 accented characters in Spanish names) count for more than one byte. A list of 600 names in plain ASCII might fit; the same 600 names with accents may overflow. Test with your actual data character set.
+3. **The limit is in bytes, not characters.** In a UTF-8 database an accented letter takes two bytes. A list of names that fits in plain ASCII can overflow once the accents are counted.
 
-4. **Sorting affects which rows survive truncation.** `WITHIN GROUP (ORDER BY x)` controls the concatenation order. The truncated output keeps the FIRST rows by that ordering and drops the LAST. If the business cares about specific items appearing (e.g. "always show the primary advisor"), sort to put those first — or filter to the most-important subset before aggregating.
+4. **TRUNCATE keeps the first values in the WITHIN GROUP order.** The values dropped are the last ones. Sort so the values that matter most come first, or filter the group before you aggregate.
+
+5. **WITHOUT COUNT is the silent version.** The list ends in `...` with no number. Use it only when the report already shows the count in another column, as Fix 1 does.
+
+6. **On Banner SaaS the limit goes away and the clause breaks.** PostgreSQL's `STRING_AGG` returns `text`, with no 4000-byte limit, and PostgreSQL has no `ON OVERFLOW` clause. Remove it when you convert the DataBlock (see [[C3_oracle_to_postgres]]).
 
 ## The one-sentence takeaway
 
-`LISTAGG` silently truncates when the concatenated string exceeds 4000 bytes. Use `LISTAGG(...) ON OVERFLOW TRUNCATE WITH COUNT` on every LISTAGG that could grow. The `(N more)` indicator is the difference between a known incomplete list and an invisible one.
+`LISTAGG` never shortens a list on its own: past 4000 bytes it raises `ORA-01489` and the whole query fails. On Oracle 12.2 and later, add `ON OVERFLOW TRUNCATE WITH COUNT` so a long list ends in `...(N)` instead of stopping the report, or build the list as a CLOB when every value matters.

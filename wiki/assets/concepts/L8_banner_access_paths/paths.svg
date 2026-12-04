@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Four ways into a Banner object</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="420" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Four ways in</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">from a person to a form, and the tables each path crosses</text>
+  <rect x="24" y="74" width="96" height="268" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.5"/>
+  <text x="72" y="204" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="800">person</text>
+  <rect x="640" y="74" width="96" height="268" rx="10" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="688" y="196" font-size="12" fill="#e64a7a" text-anchor="middle" font-weight="800">object</text>
+  <text x="688" y="212" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="400">+ role</text>
+  <line x1="120" y1="104" x2="640" y2="104" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="136" y="90" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="800" font-style="italic">Class</text>
+  <rect x="341.0" y="91.0" width="58.0" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="370.0" y="107.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GURUCLS</text>
+  <rect x="417.0" y="91.0" width="46.0" height="26" rx="13.0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="440.0" y="107.4" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">class</text>
+  <rect x="481.0" y="91.0" width="58.0" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="510.0" y="107.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GURUOBJ</text>
+  <line x1="626" y1="104" x2="638" y2="104" stroke="#e64a7a" stroke-width="1.6" marker-end="url(#ah-coral)"/>
+  <line x1="120" y1="170" x2="640" y2="170" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="136" y="156" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="800" font-style="italic">Direct</text>
+  <rect x="411.0" y="157.0" width="58.0" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="440.0" y="173.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GURUOBJ</text>
+  <line x1="626" y1="170" x2="638" y2="170" stroke="#e64a7a" stroke-width="1.6" marker-end="url(#ah-coral)"/>
+  <line x1="120" y1="236" x2="640" y2="236" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="136" y="222" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="800" font-style="italic">Group Class</text>
+  <rect x="271.0" y="223.0" width="58.0" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="300.0" y="239.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GURUGRP</text>
+  <rect x="347.0" y="223.0" width="46.0" height="26" rx="13.0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="370.0" y="239.4" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">group</text>
+  <rect x="411.0" y="223.0" width="58.0" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="440.0" y="239.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GURCGRP</text>
+  <rect x="487.0" y="223.0" width="46.0" height="26" rx="13.0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="510.0" y="239.4" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">class</text>
+  <rect x="551.0" y="223.0" width="58.0" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="580.0" y="239.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GURUOBJ</text>
+  <line x1="626" y1="236" x2="638" y2="236" stroke="#e64a7a" stroke-width="1.6" marker-end="url(#ah-coral)"/>
+  <line x1="120" y1="302" x2="640" y2="302" stroke="#cbd5e1" stroke-width="1.4"/>
+  <text x="136" y="288" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="800" font-style="italic">Group Direct</text>
+  <rect x="341.0" y="289.0" width="58.0" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="370.0" y="305.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GURUGRP</text>
+  <rect x="417.0" y="289.0" width="46.0" height="26" rx="13.0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="440.0" y="305.4" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">group</text>
+  <rect x="481.0" y="289.0" width="58.0" height="26" rx="13.0" fill="#fffdf8" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="510.0" y="305.4" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">GUROGRP</text>
+  <line x1="626" y1="302" x2="638" y2="302" stroke="#e64a7a" stroke-width="1.6" marker-end="url(#ah-coral)"/>
+  <rect x="24" y="356" width="712" height="40" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.5"/>
+  <text x="380.0" y="381" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">GUVUACC: one row per person, object and path, the path in GUVUACC_TYPE</text>
+  <text x="380.0" y="412" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="400" font-style="italic">A report that reads only GURUCLS and GURUOBJ misses both group paths.</text>
+</svg>

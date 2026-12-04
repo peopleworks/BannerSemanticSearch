@@ -120,6 +120,7 @@ Status: ✅ written · ✍️ drafted · ⬜ planned   ·   ★ = Slice 1 (start
 | `D2_argos_assembles` | How Argos assembles your query — filters on the WHERE | BSS · Argos behavior · §6 of the SQL deep-dive |
 | `D3_seven_patterns` | Seven patterns every Argos report needs | BSS · Argos Cheatsheet (the 7 copy-ready patterns) |
 | `D4_shared_datablocks` | Shared DataBlocks — one SQL, many reports | a financial aid multi-layout report family (UNION ALL + discriminator) |
+| `D5_ledger_balances` | Ledger balances you can prove: FGBGENL, FGBOPAL and FGBTRND, the operating sign, five checks, the All funds box with Auto Select, a Banded report's print flags | written 2026-12-04, from the Harmony Falls Ledger Balances and Ledger Transactions DataBlocks (a GASB question on the Evisions forum) |
 
 ### Track E — Where intuition fails
 
@@ -170,6 +171,43 @@ Status: ✅ written · ✍️ drafted · ⬜ planned   ·   ★ = Slice 1 (start
 | ★ `I3_guids_vs_pidm` | GUIDs vs PIDM — the impedance Banner SQL writers feel first; `GORGUID` and shadow columns | ✅ written |
 | `I4_when_ethos_when_sql` | When Ethos, when SQL/Argos — the honest decision frame | ✅ written |
 | `I5_transcript_import_pattern` | Transcript import end-to-end — the concrete pattern (`/qapi/transfer-*`, `/api/transfer-*-maintenance`, SHRTRIT/SHRTRCE) | ✅ written |
+
+### Track K: Argos inside and out
+
+> Track K was added 2026-11-16 (Pedro: publish everything, the .argosexport explained in full). Every snippet comes
+> from an invented specimen or a generic Banner table; every claim is labeled measured (Argos 6.13, one installation,
+> shares not counts), observed or documented; every article ends with a check the reader can run on their own export.
+> Plan, measuring scripts and the name guard: request/Wiki_ArgosInside/ (local).
+
+| Slug | Article | Status |
+|---|---|---|
+| ★ `K1_argosexport_opened` | The .argosexport, opened: envelope, two parses, element order, grants by name, dates | written |
+| `K2_datablock_payload` | Inside the payload: six parts, free SQL vs designer model, version stamp, markers, hidden variables | written |
+| `K3_form_as_data` | The parameter form is data: VariableName is the contract, Enabled has no NOT, DataAware, list SQL escaped three times | written |
+| `K4_reports_inside` | Reports inside the file: CSV filter and sort, Banded = Delphi layout in base64 bound by name | written |
+| `K5_what_travels` | What travels on import, and what does not | written |
+| `K6_access_algorithm` | The algorithm behind Argos access (measured against real runs) | written (group vs group: 700+ real runs, 11-17) |
+| `K7_running_from_outside` | Running a DataBlock from outside: Datablock.Run | written |
+| `K8_round_trip` | Writing an .argosexport from a spec: what a generator must refuse | written |
+
+### Track L: Argos security, measured
+
+> Added 2026-11-17. Sources: the Argos Access Helper engine (validated against real runs), Evisions' MAPS Security
+> Overview (precedence rules, documented) and Reporting Against MAPS and Argos Databases (tables), the MAPS DW copy.
+
+| Slug | Article | Status |
+|---|---|---|
+| ★ `L1_who_can_run_sql` | Who can run what: one SQL query over the MAPS Data Warehouse (equal to the engine on 53,314 of 53,314 pairs) | written |
+| `L2_guracls_is_history` | GURACLS is history, not a second grant table | written |
+| `L3_inb_active_to_switch` | INB_ACTIVE_TO is a switch, not a window | written |
+| `L4_like_ban_trap` | Two traps in one LIKE: 'BAN_%' and the module by its first letter | written |
+| `L5_least_privilege` | Least privilege in practice: one group per target, the peer norm | written |
+| `L6_audit_as_evidence` | The audit as evidence: every run proves a permission; count runs, not rows (a web run writes two) | written |
+| `L7_manual_vs_runs` | What the manual says, and what a month of runs shows (people 99.7%; API-enabled reports as a door of their own) | written |
+| `L8_banner_access_paths` | Banner security in one picture: four ways in, and the column that is not the user | written |
+| `L9_access_review_columns` | The Banner access review, column by column (two doors: Banner and Oracle) | written |
+| `L10_access_debt` | Access debt: change rights on modules nobody uses | planned |
+| `L11_security_scorecard` | A security scorecard in SQL | planned |
 
 ### Track G — Building a college warehouse · ordered playbook
 

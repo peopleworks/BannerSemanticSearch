@@ -62,7 +62,7 @@ And like the library catalog, SCBCRSE is effective-dated. If the English departm
 
 **`SCBCRSE`** — the course catalog table.
 - Key: `(subj_code, crse_numb, eff_term)`. Effective-dated.
-- Holds: title, credit hours, course level (UG/GR), subject, department, prerequisites (in `SCRPREQ`).
+- Holds: title, credit hours, course level (UG/GR), subject, department, prerequisites (in `SCRRTST`).
 - One LOGICAL course = many catalog rows over time.
 
 **`SSBSECT`** — the section master table.

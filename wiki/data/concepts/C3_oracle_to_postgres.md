@@ -2,144 +2,170 @@
 slug: C3_oracle_to_postgres
 track: C
 track_name: "From generic SQL to Banner"
-title: "From Oracle to PostgreSQL — the Banner SaaS Migration"
-title_es: "De Oracle a PostgreSQL — la migración a Banner SaaS"
+title: "From Oracle to PostgreSQL: the Loud Breaks and the Quiet Ones"
+title_es: "De Oracle a PostgreSQL: los errores que avisan y los que no"
 difficulty: 2
-tags: [oracle, postgresql, dialect-translation, banner-saas, migration, empty-string-null]
+tags: [oracle, postgresql, dialect-translation, banner-saas, migration, empty-string-null, argos]
 related: [C1_oracle_idioms, C2_sqlserver_to_oracle, C4_legacy_joins, E2_spriden_change_ind]
-hook_en: "Ellucian's cloud Banner targets PostgreSQL, not Oracle. Every Argos DataBlock you write today in Oracle SQL will eventually run against a PostgreSQL database. Some of the SQL translates mechanically. Some doesn't. And one difference — `'' = NULL` — will silently change what rows your query returns without raising an error."
-hook_es: "El Banner cloud de Ellucian apunta a PostgreSQL, no a Oracle. Cada DataBlock de Argos que escribes hoy en SQL de Oracle eventualmente correrá contra una base de datos PostgreSQL. Parte del SQL se traduce mecánicamente. Otra parte no. Y una diferencia — `'' = NULL` — cambiará silenciosamente las filas que tu consulta devuelve sin lanzar un error."
-takeaway_en: "Oracle-to-PostgreSQL translation is mostly mechanical: `SYSDATE`→`CURRENT_TIMESTAMP`, `NVL`→`COALESCE`, `DECODE`→`CASE`, `ROWNUM`→`LIMIT`, `ADD_MONTHS`→`+ INTERVAL`. The semantic minefields: (1) `'' = NULL` in Oracle but `'' ≠ NULL` in PostgreSQL — audit every `IS NULL` and `= ''`; (2) unquoted identifiers fold to lowercase in PostgreSQL; (3) `(+)` outer joins are not supported — every one must be rewritten to ANSI JOIN before migration; (4) `MERGE`→`INSERT ... ON CONFLICT` is a rewrite, not a substitution."
-takeaway_es: "La traducción de Oracle a PostgreSQL es mayormente mecánica: `SYSDATE`→`CURRENT_TIMESTAMP`, `NVL`→`COALESCE`, `DECODE`→`CASE`, `ROWNUM`→`LIMIT`, `ADD_MONTHS`→`+ INTERVAL`. Los campos minados semánticos: (1) `'' = NULL` en Oracle pero `'' ≠ NULL` en PostgreSQL — audita cada `IS NULL` y `= ''`; (2) identificadores sin comillas se pliegan a minúsculas en PostgreSQL; (3) los outer joins `(+)` no son soportados — cada uno debe reescribirse a ANSI JOIN antes de la migración; (4) `MERGE`→`INSERT ... ON CONFLICT` es una reescritura, no una sustitución."
+hook_en: "Argos does not translate Oracle SQL when a DataBlock moves to a PostgreSQL connection. Most of what breaks breaks loudly: PostgreSQL stops with an error and you fix one line. The expensive part is quiet: a concatenation with a NULL runs fine and returns blank values. You can find those before the move without reading a single row."
+hook_es: "Argos no traduce el SQL de Oracle cuando un DataBlock pasa a una conexión PostgreSQL. Casi todo lo que se rompe avisa: PostgreSQL se detiene con un error y se arregla una línea. Lo caro es lo silencioso: una concatenación con un NULL corre sin error y devuelve valores en blanco. Se puede encontrar antes de la migración sin leer una sola fila."
+takeaway_en: "Fix the loud terms with the replacements Argos accepts (COALESCE, CASE, CAST(NOW() AS timestamp), LIMIT, LEFT JOIN), but hunt the quiet ones first: list the columns your reports concatenate, check their NULL counts in Oracle's optimizer statistics, and wrap them in COALESCE(column, ''), which changes nothing on Oracle and can ship today."
+takeaway_es: "Arregle los términos que avisan con los reemplazos que Argos acepta (COALESCE, CASE, CAST(NOW() AS timestamp), LIMIT, LEFT JOIN), pero busque primero los silenciosos: liste las columnas que sus reportes concatenan, revise cuántos NULL tienen en las estadísticas del optimizador de Oracle y envuélvalas en COALESCE(columna, ''), que no cambia nada en Oracle y se puede aplicar hoy."
 figures:
   - id: hero
     kind: raster
     beat: "the everyday analogy"
     aspect: "16:9"
     text_in_image: none
-    caption: "An American passport stamped with a Spanish residency visa on a wooden desk beside a Spanish phrasebook open to a 'cultural differences' page; a half-unpacked moving box visible in the background."
+    caption: "Moving abroad: the money and the vocabulary change at the border, where everyone notices. The habits that look the same and are not are the ones that surprise you months later."
     scene: >-
       An apartment kitchen in a Spanish coastal city at warm evening light, a
       wooden table holding several emigration artifacts: an American passport
-      open to a page stamped with a "RESIDENCIA / Spain" visa, a
-      Spanish-English phrasebook open to a two-column page showing "vocabulary"
-      entries (gas/gasolina, pharmacy/farmacia) on the left and "cultural
-      differences" notes (lunch hours, business negotiation style, healthcare
-      system) on the right. A half-unpacked cardboard moving box sits in the
-      background with "FRAGILE" printed on its side. A glass of red wine and a
-      notebook with the day's to-do list rest on the table. Deep navy evening
-      shadows from the open window, warm amber kitchen light, coral accents on
-      the visa stamp and the cultural-differences notes. No people. Painterly,
-      emigration-evening aesthetic.
+      open to a page stamped with a residency visa, a Spanish-English
+      phrasebook open to a two-column page, a half-unpacked cardboard moving
+      box in the background. A glass of red wine and a notebook rest on the
+      table. Deep navy evening shadows from the open window, warm amber kitchen
+      light, coral accents on the visa stamp. No people, no readable text.
+      Painterly, emigration-evening aesthetic.
   - id: migration_table
     kind: svg
     beat: "what it really is"
     builder: c3_migration_table
-    caption: "Three-column comparison: Oracle | PostgreSQL | mechanical-or-semantic flag. Rows highlighting `SYSDATE`/`CURRENT_TIMESTAMP` (mechanical), `NVL`/`COALESCE` (mechanical), `(+)`/`ANSI JOIN` (semantic — rewrite), `''=NULL`/`''!=NULL` (semantic — audit), `ROWNUM`/`LIMIT` (mechanical), `MERGE`/`ON CONFLICT` (semantic)."
+    caption: "Eight Oracle terms as Argos meets them on PostgreSQL. Six stop with an error and take one line to fix; the last two run without an error and return different values."
 status: written
 author: "Pedro Hernández"
 created: 2026-05-26
+updated: 2026-11-24
 ---
 
 ## The hook
 
-Ellucian's cloud Banner targets PostgreSQL, not Oracle. Every Argos DataBlock you write today in Oracle SQL will eventually run against a PostgreSQL database. Some of the SQL translates mechanically. Some doesn't. And one difference — `'' = NULL` — will silently change what rows your query returns without raising an error.
+When a DataBlock's connection changes from Oracle to PostgreSQL, Argos does not translate the SQL. Evisions says so plainly in its own guide (article 000004133, November 2026): Visual Design rewrites the joins, and everything typed by hand stays as it was written.
+
+We ran the question over our whole library before reading that guide. More than half of the queries we scanned used at least one Oracle-only term. That sounds like a large project, and it is the cheap part: those terms make PostgreSQL stop with an error, so nothing gets past unnoticed. The part that costs is the one that does not stop. A concatenation with a NULL runs fine and returns a blank where a name used to be.
 
 ## The everyday analogy
 
-An American moves to Spain for a new job. Their professional skills carry — they are still a competent project manager, still able to read a budget, still able to lead a meeting. But the daily life around their work changes in dozens of ways. The currency is euros, not dollars — a clean substitution. The address format puts the postcode in a different position — translatable. The driving rules are metric kph instead of mph — translatable but easy to misread.
+Someone moves from the United States to Spain. At the border the obvious things change: dollars become euros, the phone needs a new plan, the car's speedometer reads kilometers. Nobody misses those, because the shop refuses the dollars and the phone has no signal. Each one fails loudly, and each one takes an afternoon to fix.
 
-And then there are the deeper differences. The work day starts and ends later. The default lunch is two hours, not thirty minutes. Negotiation styles favor relationship-first conversation. Healthcare is public and tax-funded, not employer-tied. These are not vocabulary substitutions — they are semantic shifts. The person who treats them as "just translate the words" will end up with problems that look like miscommunication but are actually genre-level mismatch.
+The surprises come later, from habits that look the same and are not. Dinner at seven finds the restaurant empty. A "see you tomorrow" from a colleague means sometime next week. Nothing refuses you. Things just turn out differently, and you notice only when somebody asks why.
 
 {{figure:hero}}
 
-Moving Oracle SQL to PostgreSQL is the same shape of move. Most translations are mechanical: `SYSDATE` → `CURRENT_TIMESTAMP`, `NVL` → `COALESCE`, `DECODE` → `CASE WHEN`. Like swapping currencies. But scattered through Oracle's idioms are semantic differences — the deepest one being Oracle's treatment of empty string as NULL, which PostgreSQL does NOT share. An Oracle query that worked correctly for ten years because `''` and NULL were interchangeable will silently break in PostgreSQL where they are distinct values. The query still RUNS. It just stops returning the right rows. That is the kind of bug you do not catch until users notice the report's numbers drifted.
-
-The translation guide is essential. The warning list is critical.
+Oracle SQL moving to PostgreSQL has the same two kinds of change. Most are border changes: the query fails, the error names the problem, and a one-line replacement fixes it. A few are habits that look the same: the query runs, and some values come back different.
 
 ## What it really is
 
-Translations by category, each marked **mechanical** (1:1 substitute) or **semantic** (rewrite needed):
+**The loud terms.** These make PostgreSQL stop with an error such as `function nvl(character varying, unknown) does not exist`. The replacements below are the ones Evisions tested in Argos, which matters because a replacement that works in plain PostgreSQL can still fail inside Argos.
 
-**Date/time (mostly mechanical):** `SYSDATE` → `CURRENT_TIMESTAMP` (or `NOW()`, or `LOCALTIMESTAMP`). `ADD_MONTHS(d, n)` → `d + n * INTERVAL '1 month'`. `MONTHS_BETWEEN(d1, d2)` → no direct equivalent; compute via `EXTRACT(YEAR FROM age(d1,d2))*12 + EXTRACT(MONTH FROM age(d1,d2))`. `TRUNC(date_col)` → `DATE_TRUNC('day', date_col)::date`.
-
-**NULL handling (mostly mechanical):** `NVL(a, b)` → `COALESCE(a, b)` — clean substitute. **SEMANTIC: `'' = NULL` in Oracle, `'' ≠ NULL` in PostgreSQL.** See gotcha #1.
-
-**String operations (mechanical):** `||` for concat works in both. `INSTR(s, sub)` → `POSITION(sub IN s)` (note argument order change). `SUBSTR` → `SUBSTRING` or `SUBSTR` (PostgreSQL supports both).
-
-**Conditional (mechanical):** `DECODE(...)` → `CASE WHEN ... THEN ... ELSE ... END`.
-
-**Result limiting (mechanical):** `WHERE ROWNUM <= 10` → `LIMIT 10` (add ORDER BY to make it deterministic). `FETCH FIRST N ROWS ONLY` works in both.
-
-**Quote / case sensitivity (semantic):** Oracle folds unquoted identifiers to UPPERCASE; PostgreSQL folds to LOWERCASE. `SPRIDEN_PIDM` in Oracle is `spriden_pidm` in PostgreSQL. Cross-platform code should use quoted identifiers or rely consistently on the fold.
+- `NVL(a, b)` becomes `COALESCE(a, b)`. COALESCE also runs on Oracle, so this change can be made now.
+- `DECODE(x, a, b, c)` becomes `CASE WHEN x = a THEN b ELSE c END`. DECODE treats NULL as equal to NULL; in CASE, test it with `WHEN x IS NULL`.
+- `SYSDATE` becomes `CAST(NOW() AS timestamp)`. A plain `NOW()` returns a type Argos cannot display, and `NOW()` does not exist on Oracle, so this one changes at cut-over.
+- `WHERE ROWNUM <= n` becomes `ORDER BY ... LIMIT n`. `LISTAGG` becomes `STRING_AGG`; two-argument `INSTR` becomes `STRPOS`; `FROM DUAL` is deleted.
+- `(+)` outer joins become `LEFT JOIN ... ON`. In Visual Design, Argos does this itself when the connection's SQL Format is ANSI SQL-92; typed SQL has to be rewritten by hand (see C4).
+- In Argos, avoid PostgreSQL's `::` cast shorthand. Argos reads the colon as the start of a parameter and stops with "Unexpected ':'". Write `CAST(value AS type)`.
 
 {{figure:migration_table}}
 
-**`MERGE` / UPSERT (semantic):** Oracle's `MERGE INTO ... USING ...` → PostgreSQL's `INSERT ... ON CONFLICT (...) DO UPDATE SET ...`. Different syntax, similar semantics — a rewrite, not a substitution.
+**The quiet terms.** These raise no error:
 
-**`(+)` outer joins (semantic, mandatory rewrite):** PostgreSQL does NOT support `(+)`. Every legacy Oracle query using `(+)` must be rewritten to ANSI JOIN before migration. See [[C4_legacy_joins]].
+- **Concatenation with NULL.** Oracle treats an empty string as NULL and skips NULLs in `||`, so `'A' || NULL` is `'A'`. PostgreSQL returns NULL for the whole expression. `last_name || ', ' || first_name || ' ' || middle_initial` comes back empty for everyone without a middle initial.
+- **Empty string versus NULL in conditions.** `'' IS NULL` is true in Oracle and false in PostgreSQL. A filter written as `WHERE x IS NULL` stops catching empty strings.
+- **Integer division.** `7 / 2` is 3.5 in Oracle and 3 in PostgreSQL when both values are integers. A rate computed from two counts can drop to zero.
 
-**DUAL (mechanical removal):** Oracle's `SELECT SYSDATE FROM dual` → PostgreSQL's `SELECT CURRENT_TIMESTAMP` (no FROM needed).
+The loud list is long and cheap. The quiet list is short and expensive, because nothing tells you which reports it touches. The way to find them is the next section.
 
-**Sequence semantics (mechanical):** Oracle's `SEQ.NEXTVAL` → PostgreSQL's `nextval('seq')`. Slightly different syntax; same semantics.
+## See it: the diagram
 
-## See it — the diagram
-
-A three-column reference card: "Oracle," "PostgreSQL," and a "mechanical or semantic" flag in the third column. Mechanical rows in ink: `SYSDATE`/`CURRENT_TIMESTAMP`, `NVL`/`COALESCE`, `DECODE`/`CASE`, `ROWNUM`/`LIMIT`. Semantic rows in coral: `(+)`/`ANSI JOIN` (rewrite), `''=NULL`/`''≠NULL` (audit every occurrence), `MERGE`/`ON CONFLICT` (rewrite). The visual says: most of the migration is a phrasebook; the flagged rows are where you stop translating and start auditing.
+The table above sorts eight Oracle terms by how they fail. The first six rows stop with an error the first time the DataBlock runs on PostgreSQL. The last two rows run, and only someone comparing numbers would see the difference. A migration plan that counts errors measures the first group well and the second group not at all.
 
 ## Show me the code
 
-**Oracle version:**
-```sql
--- Oracle: a typical Banner-flavored query.
-SELECT s.spriden_id,
-       s.spriden_last_name || ', ' ||
-         NVL(s.spriden_first_name, '(blank)')  AS full_name,
-       TO_CHAR(p.phrhist_activity_date, 'YYYY-MM-DD') AS posted_dt,
-       p.phrhist_gross
-FROM   phrhist p
-JOIN   spriden s
-       ON  s.spriden_pidm        = p.phrhist_pidm
-       AND s.spriden_change_ind  IS NULL
-       AND s.spriden_entity_ind  = 'P'
-WHERE  p.phrhist_disp        = 'P'
-  AND  p.phrhist_activity_date >= ADD_MONTHS(SYSDATE, -12)
-  AND  ROWNUM <= 100
-ORDER BY p.phrhist_activity_date DESC;
+**Step 1: list the columns your reports concatenate.** This reads an `.argosexport` and counts every column that sits next to `||`, inside each DataBlock's SQL (revision-controlled DataBlocks included):
+
+```python
+import collections
+import re
+import sys
+import xml.etree.ElementTree as ET
+
+OPERAND = re.compile(r"(?:\|\|\s*([a-z_][\w$#]*\.)?([a-z_][\w$#]*)\b(?!\s*\()|([a-z_][\w$#]*\.)?([a-z_][\w$#]*)\s*\|\|)", re.I)
+WORDS = {"null", "and", "or", "then", "else", "end", "as", "case", "when", "select", "from", "where"}
+
+
+def sql_texts(path):
+    """Yield (DataBlock name, SQL text) for every DataBlock in an .argosexport."""
+    root = ET.parse(path).getroot()
+    for db in root.iter("DataBlock"):
+        seen = set()
+        for data in db.iter("Data"):          # revision-controlled DataBlocks keep theirs in a revision
+            if not data.text or not data.text.lstrip().startswith("<"):
+                continue
+            try:
+                inner = ET.fromstring(data.text)
+            except ET.ParseError:
+                continue
+            for node in inner.iter():
+                if node.tag in ("Sql", "Lines") and node.text and "||" in node.text and node.text not in seen:
+                    seen.add(node.text)
+                    yield db.get("Name"), node.text
+
+
+counts, blocks = collections.Counter(), collections.defaultdict(set)
+for name, sql in sql_texts(sys.argv[1]):
+    sql = re.sub(r"--[^\n]*|'[^']*'", " ", sql)          # drop comments and string literals
+    for m in OPERAND.finditer(sql):
+        col = (m.group(2) or m.group(4) or "").upper()
+        if col and col.lower() not in WORDS and "_" in col:
+            counts[col] += 1
+            blocks[col].add(name)
+for col, n in counts.most_common(40):
+    print(f"{col:32} used next to || {n:4} times in {len(blocks[col]):3} DataBlocks")
 ```
 
-**PostgreSQL translation:**
+**Step 2: ask Oracle which of those columns hold NULLs, without reading a row.** The optimizer statistics already count them. Put the column names from step 1 in the list:
+
 ```sql
--- PostgreSQL: NVL→COALESCE, SYSDATE→CURRENT_TIMESTAMP,
--- ADD_MONTHS→INTERVAL arithmetic, ROWNUM→LIMIT.
-SELECT s.spriden_id,
-       s.spriden_last_name || ', ' ||
-         COALESCE(s.spriden_first_name, '(blank)') AS full_name,
-       TO_CHAR(p.phrhist_activity_date, 'YYYY-MM-DD') AS posted_dt,
-       p.phrhist_gross
-FROM   phrhist p
-JOIN   spriden s
-       ON  s.spriden_pidm        = p.phrhist_pidm
-       AND s.spriden_change_ind  IS NULL
-       AND s.spriden_entity_ind  = 'P'
-WHERE  p.phrhist_disp        = 'P'
-  AND  p.phrhist_activity_date >= CURRENT_TIMESTAMP - INTERVAL '12 months'
-ORDER BY p.phrhist_activity_date DESC
-LIMIT 100;
+-- NULL counts from optimizer statistics: no table rows are read
+SELECT c.table_name, c.column_name, c.num_nulls, t.num_rows,
+       ROUND(100 * c.num_nulls / NULLIF(t.num_rows, 0), 1) AS pct_null,
+       c.last_analyzed
+  FROM all_tab_col_statistics c
+  JOIN all_tab_statistics t
+    ON t.owner = c.owner AND t.table_name = c.table_name
+ WHERE c.owner = 'SATURN'
+   AND c.column_name IN ('SPRIDEN_MI', 'SPRIDEN_FIRST_NAME', 'SPRADDR_STREET_LINE2')
+   AND c.num_nulls > 0
+ ORDER BY pct_null DESC
 ```
+
+Statistics are estimates as of `last_analyzed`, good enough to rank the work. A column with a high share of NULLs, concatenated in many DataBlocks, goes to the top of the list.
+
+**Step 3: fix it now, on Oracle.** Wrap each nullable operand:
+
+```sql
+SELECT s.spriden_last_name || ', ' || s.spriden_first_name || ' ' ||
+       COALESCE(s.spriden_mi, '') AS full_name
+  FROM spriden s
+ WHERE s.spriden_change_ind IS NULL
+```
+
+On Oracle, `COALESCE(s.spriden_mi, '')` returns exactly what `s.spriden_mi` returned, because the empty string it falls back to is itself NULL there. The output does not change, so the fix can go into Production today and be ready when the connection moves.
 
 ## Where intuition fails
 
-1. **`'' = NULL` in Oracle but NOT in PostgreSQL — the most dangerous gotcha.** Oracle treats empty string `''` as NULL. `WHERE x = ''` returns NO rows in Oracle (NULL is never equal to anything). The same query in PostgreSQL returns rows where `x` is literally an empty string. Conversely, `WHERE x IS NULL` in Oracle catches both NULL and empty string; in PostgreSQL it catches only NULL. Audit every `IS NULL` and `= ''` in Banner SQL before migration.
+**"Half the queries break, so the migration is huge."** Most of those breaks are one-line replacements, and the error finds them for you. Count the quiet ones separately; that number decides the effort.
 
-2. **Unquoted identifier case-folding is opposite.** Oracle folds to UPPERCASE; PostgreSQL folds to LOWERCASE. A column created as `Spriden_Pidm` becomes `SPRIDEN_PIDM` in Oracle and `spriden_pidm` in PostgreSQL. Use either consistently lowercase or quote every identifier for cross-database code.
+**"If it runs without an error, it works."** A concatenation with a NULL runs and returns a blank. A rate from two integer counts runs and returns zero. Compare row counts and a few values between Oracle and PostgreSQL, as Evisions recommends, not only whether the DataBlock opens.
 
-3. **`DATEDIFF`-style intervals are easier in PostgreSQL.** `CURRENT_TIMESTAMP - INTERVAL '12 months'` is clean and readable. The Oracle `ADD_MONTHS` equivalent is more verbose. Use the interval syntax in PostgreSQL.
+**"COALESCE changes the report, so it needs a full retest."** On Oracle, `COALESCE(column, '')` gives back the same value, NULL included. We compared old and patched output on Oracle row by row and found no difference.
 
-4. **`MERGE` syntax differs fundamentally.** Oracle's `MERGE INTO target USING source ON (...) WHEN MATCHED THEN UPDATE WHEN NOT MATCHED THEN INSERT` becomes PostgreSQL's `INSERT ... ON CONFLICT (...) DO UPDATE SET ...`. The semantics are similar but the syntax is a rewrite.
+**"NOW() is PostgreSQL's SYSDATE."** In plain PostgreSQL it is. Inside Argos, a plain `NOW()` returns a type Argos cannot display; use `CAST(NOW() AS timestamp)`, and for a month start `CAST(date_trunc('month', NOW()) AS date)`.
 
-5. **`(+)` outer joins are not supported.** PostgreSQL has no equivalent for Oracle's `(+)` syntax. Every Banner query using `(+)` must be rewritten to ANSI JOIN before it will run. See [[C4_legacy_joins]] — audit your DataBlocks early; this is a common SaaS migration blocker.
+**"Visual Design converts my DataBlocks."** It rewrites the joins it built. Calculated fields, conditions, text joins, free-type queries and the SQL behind list boxes stay as written.
+
+**How we know.** The loud terms and their Argos replacements come from Evisions' article 000004133, tested in Argos against PostgreSQL. The scan of our own library (more than half of the queries used at least one Oracle-only term), the statistics method and the row-by-row COALESCE check were run on our Oracle Banner, read only, with no row of data leaving it. PostgreSQL behavior is standard; check the replacements on your own Argos version before a cut-over.
 
 ## The one-sentence takeaway
 
-Oracle-to-PostgreSQL translation is mostly mechanical: `SYSDATE`→`CURRENT_TIMESTAMP`, `NVL`→`COALESCE`, `DECODE`→`CASE`, `ROWNUM`→`LIMIT`, `ADD_MONTHS`→`+ INTERVAL`. The semantic minefields: (1) `'' = NULL` in Oracle but `'' ≠ NULL` in PostgreSQL — audit every `IS NULL` and `= ''`; (2) unquoted identifiers fold to lowercase in PostgreSQL; (3) `(+)` outer joins are not supported — every one must be rewritten to ANSI JOIN before migration; (4) `MERGE`→`INSERT ... ON CONFLICT` is a rewrite, not a substitution.
+Fix the loud terms with the replacements Argos accepts, but hunt the quiet ones first: list the columns your reports concatenate, check their NULL counts in Oracle's optimizer statistics, and wrap them in `COALESCE(column, '')`, which changes nothing on Oracle and can ship today.

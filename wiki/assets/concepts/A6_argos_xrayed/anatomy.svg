@@ -39,7 +39,7 @@
   <rect x="508" y="98" width="140" height="30" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.2"/>
   <rect x="518" y="105" width="22" height="16" rx="4" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.0"/>
   <text x="529" y="117" font-size="9" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">[]</text>
-  <text x="548" y="112" font-size="8.8" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:main_DA_as_of</text>
+  <text x="548" y="112" font-size="8.8" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">:main_DT_as_of</text>
   <text x="548" y="124" font-size="8.4" fill="#6b7280" text-anchor="start" font-weight="700">date-picker</text>
   <rect x="44" y="190" width="632" height="82" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
   <text x="62" y="217" font-size="13" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">REPORT</text>

@@ -18,16 +18,16 @@
   <rect x="50" y="46" width="636" height="304" rx="18" fill="#dde2ea" stroke="#dde2ea" stroke-width="0"/>
   <rect x="42" y="38" width="636" height="304" rx="18" fill="#fffdf8" stroke="#1e293b" stroke-width="2.0"/>
   <rect x="42" y="38" width="636" height="54" rx="18" fill="#e64a7a" stroke="#e64a7a" stroke-width="0"/>
-  <text x="360.0" y="72" font-size="17" fill="#fdf6ec" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">OPTIONAL MULTI-VALUE (checkbox)</text>
-  <text x="70" y="118" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="800" font-style="italic">When the user may check zero or more values:</text>
-  <text x="70" y="136" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="800" font-style="italic">omit the entire predicate when no boxes are checked.</text>
+  <text x="360.0" y="72" font-size="17" fill="#fdf6ec" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">OPTIONAL MULTI-SELECT (list)</text>
+  <text x="70" y="118" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="800" font-style="italic">When the user may pick some values, or all of them:</text>
+  <text x="70" y="136" font-size="12.2" fill="#6b7280" text-anchor="start" font-weight="800" font-style="italic">the list carries a * row, and the predicate lets * through.</text>
   <rect x="80" y="164" width="560" height="88" rx="12" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="1.4"/>
-  <text x="102" y="194" font-size="14" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">{{!IF :main_MC_ecls != ''}}</text>
-  <text x="102" y="217" font-size="14" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">  AND pe.pebempl_ecls_code IN (:main_MC_ecls)</text>
-  <text x="102" y="240" font-size="14" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">{{!ENDIF}}</text>
+  <text x="102" y="194" font-size="14" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">WHERE (:main_MC_ecls = '*'</text>
+  <text x="102" y="217" font-size="14" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">    OR pe.pebempl_ecls_code = :main_MC_ecls)</text>
+  <text x="102" y="240" font-size="14" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">-- several picks: write =, Argos sends the list</text>
   <rect x="66" y="268" width="588" height="58" rx="12" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.8"/>
-  <text x="84" y="289" font-size="10.7" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace" font-style="italic">WARNING: Naive form WHERE x IN (:multi) OR :multi IS NULL</text>
-  <text x="84" y="307" font-size="10.7" fill="#8a5208" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace" font-style="italic">looks plausible, but ('A','B') IS NULL is FALSE;</text>
-  <text x="84" y="323" font-size="10.7" fill="#8a5208" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace" font-style="italic">empty selection produces an IN () syntax error.</text>
-  <text x="360.0" y="366" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.5">safe recipe: include the IN predicate only when values exist</text>
+  <text x="84" y="289" font-size="10.7" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace" font-style="italic">WARNING: x IN (:multi) OR :multi IS NULL looks natural,</text>
+  <text x="84" y="307" font-size="10.7" fill="#8a5208" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace" font-style="italic">but the estate writes = (260 of 270 multi-selects)</text>
+  <text x="84" y="323" font-size="10.7" fill="#8a5208" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace" font-style="italic">and makes 'all' an explicit * row.</text>
+  <text x="360.0" y="366" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="700" letter-spacing="0.5">safe recipe: a * row for all, and = against the list</text>
 </svg>

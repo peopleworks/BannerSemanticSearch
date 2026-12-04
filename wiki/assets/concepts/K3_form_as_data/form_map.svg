@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" width="760" height="452" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>The parameter form as data</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="452" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">One property crosses to the SQL</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">what the user sees, and what the file keeps for it</text>
+  <rect x="24" y="72" width="304" height="236" rx="10" fill="#fffdf8" stroke="#1e293b" stroke-width="1.3"/>
+  <text x="36" y="92" font-size="12" fill="#6b7280" text-anchor="start" font-weight="800">On screen</text>
+  <text x="40" y="124" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Enter Term Code:</text>
+  <rect x="214" y="108" width="98" height="26" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="224" y="126" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">202610</text>
+  <text x="40" y="164" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Enter Subject (optional):</text>
+  <rect x="214" y="148" width="98" height="26" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.1"/>
+  <rect x="40" y="188" width="14" height="14" rx="3" fill="#ffffff" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="62" y="200" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">Only sections with open seats</text>
+  <rect x="40" y="222" width="272" height="26" rx="4" fill="#ffffff" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="50" y="240" font-size="12" fill="#1e293b" text-anchor="start" font-weight="400">202610 - Spring 2026</text>
+  <path d="M292,231 L302,231 L297,238 z" fill="#1e293b"/>
+  <text x="40" y="284" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">captions are Label controls of their own,</text>
+  <text x="40" y="298" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">tied to their box only by position</text>
+  <rect x="360" y="80" width="376" height="58" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="372" y="101" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Label</text>
+  <text x="452" y="101" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Text = Enter Term Code:</text>
+  <text x="372" y="123" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">Left, Top, Font, AutoSize: screen only</text>
+  <rect x="360" y="146" width="376" height="58" rx="8" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="372" y="167" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">Edit</text>
+  <text x="452" y="167" font-size="10.5" fill="#e64a7a" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">VariableName = main_EB_term_code</text>
+  <text x="372" y="189" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">Left 196, Top 168, Width 129, Tahoma 10</text>
+  <rect x="360" y="212" width="376" height="58" rx="8" fill="#fffdf8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="372" y="233" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">CheckBox</text>
+  <text x="452" y="233" font-size="10.5" fill="#e64a7a" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">VariableName = main_CB_open_only</text>
+  <text x="372" y="255" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">CheckedValue 1, no UnCheckedValue</text>
+  <rect x="360" y="278" width="376" height="58" rx="8" fill="#fffdf8" stroke="#1e293b" stroke-width="1.1"/>
+  <text x="372" y="299" font-size="11" fill="#1e293b" text-anchor="start" font-weight="800" font-family="Consolas, Menlo, Monaco, monospace">DropDown</text>
+  <text x="452" y="299" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">ShowField: shown / ChooseField: bound</text>
+  <text x="372" y="321" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400">Choices = a list query of its own</text>
+  <line x1="328" y1="121" x2="358" y2="109" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="328" y1="161" x2="358" y2="175" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="328" y1="195" x2="358" y2="241" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <line x1="328" y1="235" x2="358" y2="307" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <rect x="360" y="352" width="376" height="46" rx="8" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.8"/>
+  <text x="372" y="380" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">WHERE ss.ssbsect_term_code = :main_EB_term_code</text>
+  <path d="M736,175 L750,175 L750,375 L740,375" fill="none" stroke="#e64a7a" stroke-width="2" marker-end="url(#ah-coral)"/>
+  <text x="24" y="340" font-size="11.5" fill="#1e293b" text-anchor="start" font-weight="700">The SQL reads only the spelling of the name:</text>
+  <text x="24" y="358" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400">rename the variable and the bind asks for the old one;</text>
+  <text x="24" y="374" font-size="11" fill="#6b7280" text-anchor="start" font-weight="400">leave a control behind and users fill it in for nothing.</text>
+  <text x="380.0" y="430" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="600">Captions, pixels and fonts are for the screen. Only the VariableName reaches the SQL.</text>
+</svg>

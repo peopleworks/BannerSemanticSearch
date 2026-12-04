@@ -7,7 +7,7 @@ order: 5
 title: "Build the Position-Budget Fact — The Center of the First Star"
 title_es: "Construir el hecho Position-Budget — el centro de la primera estrella"
 difficulty: 3
-tags: [warehouse, kimball, fact-table, position-budget, periodic-snapshot, nbbposn, nbrplbd, upsert]
+tags: [warehouse, kimball, fact-table, position-budget, periodic-snapshot, nbbposn, nbrptot, nbrplbd, upsert]
 related: [G2_declare_the_grain, G3_date_dimension, G4_position_dimension, F4_slowly_changing, F5_etl_from_banner, F7_three_fact_types, B3_effective_max]
 hook_en: "Everything in the warehouse exists to support one thing: a fact table you can query without thinking about Banner. This is the step that builds it. After this, an analyst can answer 'budgeted vs actual by department by month' with three joins and no MAX subquery — a five-second query against a star that did not exist yesterday."
 hook_es: "Todo en el warehouse existe para sostener una sola cosa: una tabla de hechos que puedes consultar sin pensar en Banner. Este es el paso que la construye. Después de esto, un analista puede responder 'presupuesto vs gasto real por departamento por mes' con tres joins y sin subquery MAX — una consulta de cinco segundos contra una estrella que ayer no existía."
@@ -23,7 +23,7 @@ figures:
     kind: svg
     beat: "build it"
     builder: g5_load_flow
-    caption: "The monthly load — extract NBBPOSN × NBRPLBD changes since the watermark, resolve surrogate keys against the dim tables, UPSERT into the fact keyed on (position_key, fund_key, date_key), advance the watermark on success."
+    caption: "The monthly load — extract NBRPTOT × NBRPLBD changes since the watermark, resolve surrogate keys against the dim tables, UPSERT into the fact keyed on (position_key, fund_key, date_key), advance the watermark on success."
 status: drafted
 author: "Pedro Hernández"
 created: 2026-05-26
@@ -74,15 +74,20 @@ You should have:
   Banner view that materializes employee attributes from PEBEMPL +
   SPRIDEN). For each, an "Unknown" sentinel row with `_key = -1`
   exists, ready to absorb NULL source FKs.
-- **Familiarity with `NBRPLBD`** — the position labor distribution
-  table. One row per (position, suffix, fund, account, effective
-  date) declaring what percentage of the position's labor is charged
-  against each funding source. The amount per fund per month is
-  derived: `(annual_salary × percent / 12) / 100`. Verify the exact
-  formula with your Banner Finance team before shipping the load.
-- **An ETL watermark row** for `NBRPLBD` and one for `NBBPOSN` in
+- **Familiarity with `NBRPTOT` and `NBRPLBD`.** `NBRPTOT` holds each
+  position's budget for a fiscal year: one row per position and year
+  (in one production estate, 14,881 of 14,882 position-years have a
+  single row; the open year is status `A`, closed years `C`).
+  `NBRPLBD` splits that budget across funding lines (FOAPAL) for the
+  same fiscal year, with a percent and an amount per line. Neither is
+  effective-dated: a fiscal year is a set of rows, and a mid-year
+  change updates them in place. `NBBFISC` gives each fiscal year's
+  begin and end dates. The amount per line per month is derived:
+  `nbrplbd_budget / 12`. Verify the formula with your Budget Office
+  before shipping the load.
+- **An ETL watermark row** for `NBRPLBD`, `NBRPTOT` and `NBBPOSN` in
   the `etl_watermark` table (see [[F5_etl_from_banner]] for the
-  watermark pattern). On day one both can be a far-past sentinel
+  watermark pattern). On day one all three can be a far-past sentinel
   like `'1900-01-01'`.
 
 You do *not* need `PHRHIST` (payroll transaction history — that
@@ -150,41 +155,52 @@ holds whichever employee was current at the snapshot date — the
 SCD Type 2 row of `dim_employee` resolves correctly because we
 look it up using the snapshot date.
 
-**Extract.** The source is `NBBPOSN` × `NBRPLBD`. `NBBPOSN` is the
+**Extract.** The source is `NBRPTOT` × `NBRPLBD`, plus `NBBPOSN` for
+the position's attributes. `NBBPOSN` is the
 position master (already feeding `dim_position` per
-[[G4_position_dimension]]); `NBRPLBD` is the labor distribution
-table — one row per (position, suffix, fund, account, effective
-date) declaring how the position's labor is split. The extract
+[[G4_position_dimension]]); `NBRPTOT` is the position's
+budget for the fiscal year, and `NBRPLBD` splits it into funding lines
+for that same year. The extract
 pulls only rows changed since the last successful load:
 
 ```sql
--- Extract: pull NBRPLBD distribution rows changed since the watermark.
--- Each row tells us a percent allocation of a position's labor to a fund.
+-- Extract: the funding lines of the fiscal year that contains the
+-- snapshot date, for positions whose budget, split or attributes changed.
 SELECT  pld.nbrplbd_posn         AS position_code,
-        pld.nbrplbd_suff         AS suffix,
+        pld.nbrplbd_fisc_code    AS fiscal_year,
         pld.nbrplbd_fund_code    AS fund_code,
         pld.nbrplbd_orgn_code    AS org_code,
         pld.nbrplbd_acct_code    AS account_code,
         pld.nbrplbd_percent      AS distribution_percent,
-        pld.nbrplbd_effective_date AS effective_date,
-        pld.nbrplbd_activity_date  AS activity_date,
-        -- position attributes that drive the budget calculation
-        pos.nbbposn_salary_table AS salary_table,
-        pos.nbbposn_salary_grade AS salary_grade,
+        pld.nbrplbd_budget       AS line_budget,
+        tot.nbrptot_budget       AS annual_budget,
+        tot.nbrptot_status       AS budget_status,
+        -- position attributes for the dimension lookup
+        pos.nbbposn_table        AS salary_table,
+        pos.nbbposn_grade        AS salary_grade,
         pos.nbbposn_step         AS salary_step,
-        pos.nbbposn_budget       AS annual_budget,
-        pos.nbbposn_eclass_code  AS eclass_code
+        pos.nbbposn_ecls_code    AS eclass_code
 FROM    nbrplbd  pld
+JOIN    nbbfisc  fy
+        ON  fy.nbbfisc_code = pld.nbrplbd_fisc_code
+        AND :snapshot_date BETWEEN fy.nbbfisc_begin_date AND fy.nbbfisc_end_date
+JOIN    nbrptot  tot
+        ON  tot.nbrptot_posn      = pld.nbrplbd_posn
+        AND tot.nbrptot_fisc_code = pld.nbrplbd_fisc_code
 JOIN    nbbposn  pos
         ON  pos.nbbposn_posn = pld.nbrplbd_posn
-WHERE   pld.nbrplbd_activity_date > :watermark_nbrplbd
-   OR   pos.nbbposn_activity_date > :watermark_nbbposn
-ORDER BY pld.nbrplbd_posn, pld.nbrplbd_suff, pld.nbrplbd_fund_code;
+WHERE   pld.nbrplbd_change_ind IS NULL
+  AND  (pld.nbrplbd_activity_date > :watermark_nbrplbd
+     OR tot.nbrptot_activity_date > :watermark_nbrptot
+     OR pos.nbbposn_activity_date > :watermark_nbbposn)
+ORDER BY pld.nbrplbd_posn, pld.nbrplbd_fund_code
 ```
 
-Notice the `OR` in the WHERE — a change to EITHER the labor
-distribution OR the position itself triggers a re-snapshot of the
-affected position. Two watermarks advance independently.
+Notice the `OR` in the WHERE: a change to the split, to the budget,
+or to the position itself triggers a re-snapshot of the affected
+position. Three watermarks advance independently. `change_ind IS NULL`
+keeps the current lines (in one production estate, 184 lines carry
+`'D'`; check what your site uses it for).
 
 **Transform.** For each extracted row, resolve the surrogate keys
 and compute the monthly amount. The position-key lookup uses the
@@ -200,8 +216,8 @@ WITH snapshot_rows AS (
     SELECT  e.position_code,
             e.fund_code,
             e.org_code,
-            -- per-position-fund monthly budget = annual × pct ÷ 100 ÷ 12
-            ROUND(e.annual_budget * e.distribution_percent / 100.0 / 12.0, 2)
+            -- per-line monthly budget = the line's annual budget ÷ 12
+            ROUND(e.line_budget / 12.0, 2)
               AS budgeted_amt,
             :snapshot_date AS snapshot_date
     FROM    extract_staging e
@@ -263,7 +279,7 @@ SET     employee_key     = EXCLUDED.employee_key,
 ```sql
 UPDATE etl_watermark
 SET    last_loaded_at = :max_activity_date_in_batch
-WHERE  source_table IN ('NBRPLBD', 'NBBPOSN');
+WHERE  source_table IN ('NBRPLBD', 'NBRPTOT', 'NBBPOSN');
 ```
 
 **Wrap it in a Windmill flow.** The full sequence — extract,
@@ -348,15 +364,13 @@ Five traps that catch teams loading their first fact:
    feature — it catches every grain bug at load time instead of
    in a confused VP's email three months later.
 
-2. **`NBRPLBD` is effective-dated.** Multiple rows per
-   (position, fund) with different `nbrplbd_effective_date`
-   values. The extract must use the MAX-effective pattern from
-   [[B3_effective_max]] anchored at the snapshot date — not just
-   the latest row. A reorganization mid-year that re-allocates a
-   position's funding split is real; the snapshot for January
-   should use January's split, not today's. The transform's WHERE
-   needs `nbrplbd_effective_date = (SELECT MAX(...) WHERE
-   effective_date <= snapshot_date AND same position/fund)`.
+2. **The split is per fiscal year, and it is updated in place.**
+   `NBRPLBD` and `NBRPTOT` have no effective date to anchor on: a
+   reorganization mid-year that re-allocates a position's funding
+   overwrites that year's lines. The periodic snapshot is what keeps
+   the history: January's rows hold the split as it was when January
+   was loaded. Never reload past months from today's Banner unless
+   you mean to restate them, and say so when you do.
 
 3. **Percent × salary ÷ 12 has rounding error — anchor the
    reconciliation.** Each monthly row rounds the cents. Summing

@@ -92,3 +92,9 @@ wiki/briefs/
 
 # Institution-specific text and rules (internal build overlay, public guard). Never pushed.
 data/private/
+
+# Playwright MCP page snapshots and console logs (can hold private page content)
+.playwright-mcp/
+
+# Evisions sample database and DataBlocks (downloaded from the CO-OP 2026-12-02): Evisions content, never published
+Sample Database and DataBlocks/

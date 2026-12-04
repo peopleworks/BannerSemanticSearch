@@ -107,16 +107,27 @@ WHERE  r.sfrstcr_term_code = '202610';
 
 **Grade history for a section — same compound join:**
 ```sql
+-- Academic history: SHRTCKN holds the course (term + CRN), SHRTCKG the grade.
+-- SHRTCKG keeps every grade change, so take the latest one.
 SELECT s.spriden_id,
-       g.shrgrde_grde_code_final,
-       g.shrgrde_credit_hours
-FROM   shrgrde g
+       g.shrtckg_grde_code_final,
+       g.shrtckg_credit_hours
+FROM   shrtckn n
+JOIN   shrtckg g
+       ON  g.shrtckg_pidm        = n.shrtckn_pidm
+       AND g.shrtckg_term_code   = n.shrtckn_term_code
+       AND g.shrtckg_tckn_seq_no = n.shrtckn_seq_no
 JOIN   spriden s
-       ON  s.spriden_pidm        = g.shrgrde_pidm
+       ON  s.spriden_pidm        = n.shrtckn_pidm
        AND s.spriden_change_ind  IS NULL
        AND s.spriden_entity_ind  = 'P'
-WHERE  g.shrgrde_term_code = '202610'
-  AND  g.shrgrde_crn       = '12345';
+WHERE  n.shrtckn_term_code = '202610'
+  AND  n.shrtckn_crn       = '12345'
+  AND  g.shrtckg_seq_no = (SELECT MAX(g2.shrtckg_seq_no)
+                           FROM   shrtckg g2
+                           WHERE  g2.shrtckg_pidm        = g.shrtckg_pidm
+                             AND  g2.shrtckg_term_code   = g.shrtckg_term_code
+                             AND  g2.shrtckg_tckn_seq_no = g.shrtckg_tckn_seq_no);
 ```
 
 ## Where intuition fails

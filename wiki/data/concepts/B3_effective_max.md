@@ -166,7 +166,8 @@ student registered, not the catalog row that is current today:
 
 ```sql
 -- Course title and credits as they were WHEN THE STUDENT TOOK THE COURSE.
--- Correlation: (subj_code, crse_numb). Bound: <= the registration's term.
+-- Correlation: (subj_code, crse_numb), reached through the section (SSBSECT).
+-- Bound: <= the registration's term.
 SELECT sr.sfrstcr_term_code,
        sr.sfrstcr_crn,
        sc.scbcrse_subj_code,
@@ -174,9 +175,12 @@ SELECT sr.sfrstcr_term_code,
        sc.scbcrse_title,
        sc.scbcrse_credit_hr_low
 FROM   sfrstcr sr
+JOIN   ssbsect ss
+       ON ss.ssbsect_term_code = sr.sfrstcr_term_code
+      AND ss.ssbsect_crn       = sr.sfrstcr_crn
 JOIN   scbcrse sc
-       ON sc.scbcrse_subj_code = sr.sfrstcr_subj_code
-      AND sc.scbcrse_crse_numb = sr.sfrstcr_crse_numb
+       ON sc.scbcrse_subj_code = ss.ssbsect_subj_code
+      AND sc.scbcrse_crse_numb = ss.ssbsect_crse_numb
       AND sc.scbcrse_eff_term = (
           SELECT MAX(sc2.scbcrse_eff_term)
           FROM   scbcrse sc2
@@ -201,7 +205,7 @@ effective column is a `DATE`, not a term code:
 SELECT nj.nbrjobs_pidm,
        nj.nbrjobs_posn        AS position_code,
        nj.nbrjobs_suff        AS suffix,
-       nj.nbrjobs_salary      AS current_salary,
+       nj.nbrjobs_ann_salary  AS current_salary,
        nj.nbrjobs_effective_date
 FROM   nbrjobs nj
 WHERE  nj.nbrjobs_effective_date = (
@@ -218,7 +222,7 @@ it to any effective-dated Banner table without looking it up.
 
 ## Where intuition fails
 
-Five lessons that will save you from the most common Banner SQL disasters:
+Six lessons that will save you from the most common Banner SQL disasters:
 
 1. **Wrong correlation columns = wrong row, no error message.** For `NBRJOBS`,
    correlating only on `pidm` — forgetting `posn` and `suff` — makes the
@@ -257,6 +261,32 @@ Five lessons that will save you from the most common Banner SQL disasters:
    `MAX()` subquery returns both, and your row count is silently inflated. Add
    a tiebreaker: `ROW_NUMBER() OVER (PARTITION BY entity ORDER BY eff DESC,
    activity_date DESC)` with `WHERE rn = 1`, or fix the source data.
+
+6. **`<=` belongs inside the subquery, never outside it.** Inside, `<=` picks
+   the latest version as of the term. Outside, as in `s.eff_column <= (SELECT
+   MAX(...))`, the condition keeps every version up to that latest one, so
+   each older version joins again. Rows repeat, and any SUM counts the same
+   hours twice or more. There is no error, and a person with a single version
+   looks right, which is why it survives testing. We found this shape on
+   `SIBINST` in a faculty assignments DataBlock that many sites run. Before
+   you trust a report with it, count the instructors assigned in the term who
+   have more than one version up to that term:
+
+   ```sql
+   -- Instructors assigned in a term with more than one SIBINST version up to it (counts only).
+   SELECT COUNT(*) AS instructors,
+          SUM(CASE WHEN v.versions > 1 THEN 1 ELSE 0 END) AS with_history
+   FROM  (SELECT i.sibinst_pidm, COUNT(*) AS versions
+          FROM   sibinst i
+          WHERE  i.sibinst_term_code_eff <= '202610'
+            AND  i.sibinst_pidm IN (SELECT a.sirasgn_pidm
+                                    FROM   sirasgn a
+                                    WHERE  a.sirasgn_term_code = '202610')
+          GROUP  BY i.sibinst_pidm) v;
+   ```
+
+   If `with_history` is above zero, those instructors' assignments repeat. The
+   fix is one character: `=` on the outside, `<=` kept inside the subquery.
 
 ## The one-sentence takeaway
 

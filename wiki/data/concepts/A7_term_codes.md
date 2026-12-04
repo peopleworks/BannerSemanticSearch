@@ -91,9 +91,9 @@ Joining to `STVTERM` is how you turn a code like `'202610'` into a human-readabl
 
 **Term codes appear in MANY columns across Banner, each with its own semantic:**
 
-- **Effective markers:** `SGBSTDN_TERM_CODE_EFF`, `SCBCRSE_EFF_TERM`, `NBRJOBS_EFF_TERM`, `SGRADVR_TERM_CODE_EFF` — "the term this version took effect."
-- **Transaction markers:** `SFRSTCR_TERM_CODE` (registrations), `SHRGRDE_TERM_CODE` (grades), `TBRACCD_TERM_CODE` (accounts receivable) — "the term this event belongs to."
-- **Admissions pipeline:** `SARADAP_TERM_CODE` — "the term the applicant is applying to."
+- **Effective markers:** `SGBSTDN_TERM_CODE_EFF`, `SCBCRSE_EFF_TERM`, `SCRATTR_EFF_TERM`, `SGRADVR_TERM_CODE_EFF` — "the term this version took effect."
+- **Transaction markers:** `SFRSTCR_TERM_CODE` (registrations), `SHRTCKN_TERM_CODE` (academic history), `TBRACCD_TERM_CODE` (accounts receivable) — "the term this event belongs to."
+- **Admissions pipeline:** `SARADAP_TERM_CODE_ENTRY` — "the term the applicant is applying to."
 
 Each column answers a different question, but the format is universal. The time semantics differ — effective vs. transactional vs. target — but `'202610'` always means Fall 2026, everywhere.
 

@@ -265,7 +265,7 @@ Five lessons that cost most teams at least one painful rebuild:
    the new Type 2 row with `effective_start_date = 2024-09-01`, but the old row
    was still flagged current (`effective_end_date IS NULL`, `current_flag =
    TRUE`) — and now two versions overlap on September 1–11. The partial unique
-   index on `current_flag` (see [[G4_position_dimension]]) refuses the write,
+   index on `current_flag` refuses the write,
    which is the *good* failure mode. The pragmatic fix is to detect
    `nbbposn_activity_date < CURRENT_DATE`, log it, and either back-date the old
    row's `effective_end_date` or accept "we learned about the change today" as

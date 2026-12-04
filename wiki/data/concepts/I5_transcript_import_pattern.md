@@ -220,13 +220,26 @@ A few production-grade notes from this sequence:
   levels.
 - The Banner-side tables to read back after the writes are `SHRTRIT`
   (the institution), `SHRTRCR` (the source course detail), `SHRTRCE`
-  (the equivalency rule). A SQL sanity check against your test
+  (the equivalent course posted to the student). The articulation rules
+  themselves live in `SHBTATC`. A SQL sanity check against your test
   environment is a strong habit before you trust the writes in prod:
   ```sql
-  SELECT *
-  FROM   saturn.shrtrce
-  WHERE  shrtrce_sbgi_code   = 'NORTHERN_STATE_U'
-    AND  shrtrce_tcrs_course = 'CHEM 101';
+  SELECT i.shrtrit_sbgi_code,
+         c.shrtrcr_trans_course_name,
+         c.shrtrcr_trans_course_numbers,
+         e.shrtrce_subj_code,
+         e.shrtrce_crse_numb,
+         e.shrtrce_grde_code
+  FROM   saturn.shrtrit i
+  JOIN   saturn.shrtrcr c
+         ON  c.shrtrcr_pidm        = i.shrtrit_pidm
+         AND c.shrtrcr_trit_seq_no = i.shrtrit_seq_no
+  JOIN   saturn.shrtrce e
+         ON  e.shrtrce_pidm        = c.shrtrcr_pidm
+         AND e.shrtrce_trit_seq_no = c.shrtrcr_trit_seq_no
+         AND e.shrtrce_tram_seq_no = c.shrtrcr_tram_seq_no
+         AND e.shrtrce_trcr_seq_no = c.shrtrcr_seq_no
+  WHERE  i.shrtrit_pidm = :pidm;
   ```
 - A 200-course transcript with no existing articulations is 200 `/qapi/`
   queries + 400 `/api/` writes = 600 round trips. At 10-50 rows/second

@@ -162,7 +162,7 @@ current curriculum (target = all terms up to today):
 
 ```sql
 -- RIGHT: the topmost stratum — the student's current curriculum.
--- See [[B3_effective_max]] for a deeper dive on this SQL idiom.
+-- The B3 article (the effective-MAX subquery) goes deeper on this idiom.
 SELECT s.sgbstdn_pidm,
        s.sgbstdn_majr_code_1     AS current_major,
        s.sgbstdn_term_code_eff   AS effective_since

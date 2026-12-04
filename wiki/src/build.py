@@ -41,8 +41,23 @@ SITE_TAGLINE = ("Plain-English, diagram-rich explanations of how Banner "
                 "and Argos actually work.")
 SITE_KICKER = "Banner &amp; Argos Feynman Wiki"
 SITE_FOOTER = ("Banner &amp; Argos Feynman Wiki &middot; the learning "
-               "companion to Banner Semantic Search &middot; built by "
-               "src/build.py")
+               "companion to <a href=\"https://bss.peopleworksservices.com/\">"
+               "Banner Schema Search</a> &middot; text and code under the "
+               "MIT License &middot; created by Pedro Hern&aacute;ndez &middot; "
+               "<a href=\"https://github.com/peopleworks\" target=\"_blank\" "
+               "rel=\"noopener\">GitHub</a> &middot; "
+               "<a href=\"https://www.linkedin.com/in/pedrohernandez2020/\" "
+               "target=\"_blank\" rel=\"noopener\">LinkedIn</a>")
+
+# "Start here" doors on the landing page: (label, slug, one line).
+START_DOORS = [
+    ("New to Banner?", "A1_pidm",
+     "Start with the number behind every person, and every join after it."),
+    ("Writing reports in Argos?", "E1_phantom_inner_join",
+     "The quiet bug that turns a LEFT JOIN into an INNER JOIN."),
+    ("Want to build your own?", "J1_how_we_built_bss",
+     "Three dictionary queries and a short Python build."),
+]
 
 # Public URL the wiki is hosted at - used for share links and OpenGraph.
 # Leave empty to fall back to the visitor's current location at runtime.
@@ -60,6 +75,8 @@ TRACKS = {
     "H": "DataBlock architecture & engineering decisions",
     "I": "Beyond direct SQL — Ethos & the integration layer",
     "J": "Under the hood: build your own",
+    "K": "Argos inside and out",
+    "L": "Argos security, measured",
 }
 
 # Tracks whose articles form an ordered playbook (read step-by-step) instead
@@ -183,15 +200,25 @@ def guide_neighbors(meta: dict, articles: list[dict]):
 
 
 def render_inline(s: str) -> str:
-    """Inline markup: `code`, **bold**, *italic*, [[xref]]."""
+    """Inline markup: `code`, **bold**, *italic*, [[xref]].
+
+    Code spans are set aside first, so bold or italic can wrap them
+    (**`SPRIDEN_CHANGE_IND IS NULL` is mandatory.**) and markers inside
+    code stay literal.
+    """
+    codes: list[str] = []
+
+    def _stash(m):
+        codes.append(m.group(1))
+        return f"\x00{len(codes) - 1}\x00"
+
     out = []
-    for part in re.split(r"(`[^`]+`)", s):
-        if len(part) >= 2 and part[0] == "`" and part[-1] == "`":
-            out.append(f"<code>{esc(part[1:-1])}</code>")
-            continue
+    for part in [re.sub(r"`([^`]+)`", _stash, s)]:
         t = esc(part)
-        t = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", t)
-        t = re.sub(r"(?<!\*)\*([^*]+)\*(?!\*)", r"<em>\1</em>", t)
+        # Bold may contain a lone * (STV* tables); italic needs a word-boundary *
+        # on both sides, so a * right after a name (STV*) never opens one.
+        t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t, flags=re.S)
+        t = re.sub(r"(?<![\w*])\*(?=\S)([^*]+?)(?<=\S)\*(?![\w*])", r"<em>\1</em>", t)
 
         def _xref(m):
             slug = m.group(1)
@@ -213,7 +240,18 @@ def render_inline(s: str) -> str:
             t,
         )
         out.append(t)
-    return "".join(out)
+    html_out = "".join(out)
+    return re.sub(r"\x00(\d+)\x00",
+                  lambda m: f"<code>{esc(codes[int(m.group(1))])}</code>", html_out)
+
+
+def plain_md(s: str) -> str:
+    """Markdown to plain text for cards and search snippets (no tags)."""
+    t = re.sub(r"\[\[([\w-]+)\]\]", lambda m: TITLES.get(m.group(1), pretty_slug(m.group(1))), str(s))
+    t = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", t)
+    t = t.replace("**", "")
+    t = re.sub(r"(?<![\w*])\*([^*\n]+)\*(?![\w*])", r"\1", t)
+    return t.replace("`", "")
 
 
 def make_svg_responsive(svg: str) -> str:
@@ -354,8 +392,15 @@ def render_beat_body(raw: str, figures: list, slug: str) -> str:
         if _BULLET_RE.match(stripped):
             flush()
             items: list[str] = []
-            while i < len(lines) and _BULLET_RE.match(lines[i].strip()):
-                items.append(re.sub(r"^[\-\*]\s+", "", lines[i].strip()))
+            while i < len(lines):
+                st = lines[i].strip()
+                if _BULLET_RE.match(st):
+                    items.append(re.sub(r"^[\-\*]\s+", "", st))
+                elif (items and st and lines[i][:1] in (" ", "\t")
+                      and not _NUMBERED_RE.match(st)):
+                    items[-1] += " " + st  # indented continuation of the item
+                else:
+                    break
                 i += 1
             out.append(
                 "<ul>"
@@ -367,11 +412,20 @@ def render_beat_body(raw: str, figures: list, slug: str) -> str:
         if _NUMBERED_RE.match(stripped):
             flush()
             items = []
-            while i < len(lines) and _NUMBERED_RE.match(lines[i].strip()):
-                items.append(re.sub(r"^\d+\.\s+", "", lines[i].strip()))
+            # Items split by blank lines become separate lists: keep the written number so they do not all show "1."
+            first = int(stripped.split(".", 1)[0])
+            while i < len(lines):
+                st = lines[i].strip()
+                if _NUMBERED_RE.match(st):
+                    items.append(re.sub(r"^\d+\.\s+", "", st))
+                elif (items and st and lines[i][:1] in (" ", "\t")
+                      and not _BULLET_RE.match(st)):
+                    items[-1] += " " + st  # indented continuation of the item
+                else:
+                    break
                 i += 1
             out.append(
-                "<ol>"
+                ("<ol>" if first == 1 else f'<ol start="{first}">')
                 + "".join(f"<li>{render_inline(it)}</li>" for it in items)
                 + "</ol>")
             continue
@@ -557,7 +611,7 @@ def render_card(meta: dict) -> str:
                   else '<div class="thumb thumb-empty"></div>')
     tags = "".join(f'<span class="tag">{esc(t)}</span>'
                    for t in meta.get("tags", [])[:3])
-    search = " ".join([meta.get("title", ""), meta.get("hook_en", ""),
+    search = " ".join([meta.get("title", ""), plain_md(meta.get("hook_en", "")),
                        track_name, " ".join(meta.get("tags", []))]).lower()
     return (
         f'<a class="card" href="#/{esc(slug)}" '
@@ -567,7 +621,7 @@ def render_card(meta: dict) -> str:
         f'<div class="card-k">Track {esc(track)} &middot; '
         f"{esc(track_name)}</div>"
         f'<div class="card-title">{esc(meta.get("title", slug))}</div>'
-        f'<p class="card-hook">{esc(meta.get("hook_en", ""))}</p>'
+        f'<p class="card-hook">{esc(plain_md(meta.get("hook_en", "")))}</p>'
         f'<div class="tags">{tags}</div>'
         f"</div></a>"
     )
@@ -580,7 +634,7 @@ def render_step(meta: dict, n: int, total: int) -> str:
     track_name = TRACKS.get(track, "")
     tags = "".join(f'<span class="tag">{esc(t)}</span>'
                    for t in meta.get("tags", [])[:3])
-    search = " ".join([meta.get("title", ""), meta.get("hook_en", ""),
+    search = " ".join([meta.get("title", ""), plain_md(meta.get("hook_en", "")),
                        track_name, " ".join(meta.get("tags", []))]).lower()
     return (
         f'<li class="step-li"><a class="step" href="#/{esc(slug)}" '
@@ -589,7 +643,7 @@ def render_step(meta: dict, n: int, total: int) -> str:
         f'<span class="step-body">'
         f'<span class="step-kicker">Step {n} of {total}</span>'
         f'<span class="step-title">{esc(meta.get("title", slug))}</span>'
-        f'<span class="step-hook">{esc(meta.get("hook_en", ""))}</span>'
+        f'<span class="step-hook">{esc(plain_md(meta.get("hook_en", "")))}</span>'
         f'<span class="tags">{tags}</span>'
         f"</span></a></li>"
     )
@@ -629,6 +683,21 @@ def render_catalog(articles: list[dict]) -> str:
                 f"{esc(name)}</h2>"
                 f'<div class="grid">{cards}</div></section>')
 
+    published = {a["slug"] for a in articles}
+    doors = "".join(
+        f'<a class="door" href="#/{esc(slug)}">'
+        f'<span class="door-k">{esc(label)}</span>'
+        f'<span class="door-t">{esc(TITLES.get(slug, slug))}</span>'
+        f'<span class="door-s">{esc(line)}</span></a>'
+        for label, slug, line in START_DOORS if slug in published)
+    start_band = (
+        f'<div class="start-band"><div class="start-h">Start here</div>'
+        f'<div class="doors">{doors}</div>'
+        f'<div class="start-tool">Looking for a specific table or column? '
+        f'<a href="https://bss.peopleworksservices.com/">Banner Schema Search</a> '
+        f'finds it, checks your SQL and builds the join.</div></div>'
+    ) if doors else ""
+
     count = len(articles)
     return (
         f'<div class="catalog" id="catalog">'
@@ -644,6 +713,7 @@ def render_catalog(articles: list[dict]) -> str:
         f'<code>esc</code> to clear &middot; <code>&uarr;</code> '
         f'<code>&darr;</code> to navigate results</div>'
         f'<div id="browse">'
+        f'{start_band}'
         f'<div class="chips">{"".join(chips)}</div>'
         f'<div class="count" id="count">{count} article'
         f'{"" if count == 1 else "s"}</div>'
@@ -658,6 +728,11 @@ def render_catalog(articles: list[dict]) -> str:
 # ===========================================================================
 # PAGE SHELL  -  CSS + JS + assembly
 # ===========================================================================
+# Faint drawing behind the home page: raw Banner with its traps on the left (amber),
+# the explanation on the right (coral). Shown on the catalog only, hidden while searching.
+HOME_BACKDROP = '<div class="home-backdrop" aria-hidden="true"><svg class="bd-side bd-in" viewBox="0 0 760 1000" preserveAspectRatio="xMinYMin slice" focusable="false"><rect class="t" x="40" y="40" width="300" height="152" rx="3"/><line class="t" x1="40" y1="70" x2="340" y2="70"/><text class="n" x="54" y="61">SGBSTDN</text><text x="54" y="92">sgbstdn_stst_code</text><text x="54" y="114">sgbstdn_styp_code</text><text x="54" y="136">sgbstdn_term_code_eff</text><text x="54" y="158">sgbstdn_majr_code_1</text><line class="f" x1="40" y1="164" x2="340" y2="164"/><text x="54" y="184">what is STST? STYP?</text><rect class="t" x="60" y="260" width="260" height="30" rx="3"/><text x="74" y="280">term_code_eff=202310  BIOL</text><rect class="t" x="60" y="300" width="260" height="30" rx="3"/><text x="74" y="320">term_code_eff=202420  NURS</text><rect class="t" x="60" y="340" width="260" height="30" rx="3"/><text x="74" y="360">term_code_eff=202610  NURS</text><text x="60" y="396">which row is current?</text><text class="q" x="48" y="470">SELECT s.spriden_id, a.spraddr_city</text><text class="q" x="48" y="500">FROM   spriden s</text><text class="q" x="48" y="530">LEFT JOIN spraddr a</text><text class="q" x="48" y="560">       ON a.spraddr_pidm = s.spriden_pidm</text><text class="q" x="48" y="590">WHERE  a.spraddr_atyp_code = \'MA\'</text><text class="q" x="48" y="620">-- 4,812 rows yesterday, 3,977 today?</text><text x="48" y="690">ORA-00942: table or view does not exist</text><text x="48" y="714">ORA-01489: result of string concatenation is too long</text><rect class="t" x="40" y="760" width="300" height="130" rx="3"/><line class="t" x1="40" y1="790" x2="340" y2="790"/><text class="n" x="54" y="781">PHRHIST</text><text x="54" y="812">phrhist_pidm</text><text x="54" y="834">phrhist_payno</text><text x="54" y="856">phrhist_disp</text><line class="f" x1="40" y1="862" x2="340" y2="862"/><text x="54" y="882">disp = \'42\'? \'70\'?</text><rect class="t" x="400" y="60" width="220" height="108" rx="3"/><line class="t" x1="400" y1="90" x2="620" y2="90"/><text class="n" x="414" y="81">STVRSTS</text><text x="414" y="112">RE  registered</text><text x="414" y="134">DD  dropped</text><text x="414" y="156">DW  withdrawn</text></svg><svg class="bd-side bd-out" viewBox="0 0 760 1000" preserveAspectRatio="xMaxYMin slice" focusable="false"><rect class="t" x="400" y="40" width="340" height="250" rx="8"/><text class="n" x="418" y="68">E1  The Phantom Inner Join</text><line class="f" x1="400" y1="80" x2="740" y2="80"/><circle class="t" cx="428" cy="100" r="9"/><text x="424" y="104">1</text><text x="446" y="104">The hook</text><circle class="t" cx="428" cy="125" r="9"/><text x="424" y="129">2</text><text x="446" y="129">The everyday analogy</text><circle class="t" cx="428" cy="150" r="9"/><text x="424" y="154">3</text><text x="446" y="154">What it really is</text><circle class="t" cx="428" cy="175" r="9"/><text x="424" y="179">4</text><text x="446" y="179">See it: the diagram</text><circle class="t" cx="428" cy="200" r="9"/><text x="424" y="204">5</text><text x="446" y="204">Show me the code</text><circle class="t" cx="428" cy="225" r="9"/><text x="424" y="229">6</text><text x="446" y="229">Where intuition fails</text><circle class="t" cx="428" cy="250" r="9"/><text x="424" y="254">7</text><text x="446" y="254">The one-sentence takeaway</text><circle class="s" cx="530" cy="390" r="64"/><circle class="t" cx="530" cy="390" r="64"/><circle class="t" cx="610" cy="390" r="64"/><text x="494" y="394">spriden</text><text x="616" y="394">spraddr</text><text x="452" y="482">keep every person, even with no address</text><text class="q" x="400" y="540">LEFT JOIN spraddr a</text><text class="q" x="400" y="570">       ON a.spraddr_pidm = s.spriden_pidm</text><text class="q" x="400" y="600">      AND a.spraddr_atyp_code = \'MA\'</text><path class="t" d="M402 636 L408 642 L420 628"/><text x="430" y="642">same rows every day</text><rect class="t" x="400" y="680" width="340" height="120" rx="8"/><text class="n" x="418" y="708">The takeaway</text><text x="418" y="736">A LEFT JOIN promises to keep the row;</text><text x="418" y="758">a WHERE on the right table breaks</text><text x="418" y="780">that promise in silence.</text><rect class="t" x="400" y="830" width="160" height="34" rx="17"/><text x="418" y="852">A  What is it</text><rect class="t" x="572" y="830" width="168" height="34" rx="17"/><text x="588" y="852">E  Intuition fails</text><rect class="t" x="400" y="876" width="160" height="34" rx="17"/><text x="418" y="898">B  The joins</text><rect class="t" x="572" y="876" width="168" height="34" rx="17"/><text x="588" y="898">F  Warehouse</text></svg></div>'
+
+
 def css() -> str:
     t = THEME
     return f""":root{{
@@ -705,6 +780,19 @@ a{{color:inherit;}}
   color:#fff;font-size:15px;}}
 .grid{{display:grid;gap:18px;
   grid-template-columns:repeat(auto-fill,minmax(290px,1fr));}}
+.start-band{{max-width:1100px;margin:0 auto 26px;}}
+.start-h{{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--coral);text-align:center;margin-bottom:10px;}}
+.doors{{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;}}
+.door{{display:flex;flex-direction:column;gap:4px;background:var(--paper);
+  border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;
+  text-decoration:none;color:var(--ink);transition:.16s;}}
+.door:hover{{transform:translateY(-2px);border-color:var(--coral);}}
+.door-k{{font-size:12px;font-weight:800;color:var(--coral);}}
+.door-t{{font-size:15.5px;font-weight:800;line-height:1.3;}}
+.door-s{{font-size:13.5px;color:var(--mute);line-height:1.5;}}
+.start-tool{{text-align:center;font-size:14px;color:var(--mute);margin-top:12px;}}
+.start-tool a{{color:var(--coral);font-weight:700;}}
 .card{{display:flex;flex-direction:column;background:var(--paper);
   border:1.5px solid var(--line);border-radius:14px;overflow:hidden;
   text-decoration:none;transition:.16s;}}
@@ -926,6 +1014,40 @@ pre.code code{{background:none;border:none;padding:0;color:inherit;}}
 }}
 
 /* ---- search: "in space" cosmic feel ---- */
+/* home backdrop (same technique as the BSS home) */
+body{{isolation:isolate;}}
+.home-backdrop{{--bd-in:color-mix(in srgb,var(--amber) 10%,var(--cream));
+  --bd-out:color-mix(in srgb,var(--coral) 8%,var(--cream));
+  --bd-grid:color-mix(in srgb,var(--line) 70%,transparent);
+  position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background-image:linear-gradient(var(--bd-grid) 1px,transparent 1px),
+    linear-gradient(90deg,var(--bd-grid) 1px,transparent 1px);
+  background-size:40px 40px;background-position:center top;
+  opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s;}}
+body.on-home .home-backdrop{{opacity:1;visibility:visible;transition:opacity .4s ease;}}
+body.on-home.searching .home-backdrop{{opacity:0;}}
+.home-backdrop::before,.home-backdrop::after{{content:"";position:absolute;
+  inset-block:0;width:50%;}}
+.home-backdrop::before{{left:0;background:linear-gradient(90deg,var(--bd-in),transparent 92%);}}
+.home-backdrop::after{{right:0;background:linear-gradient(270deg,var(--bd-out),transparent 92%);}}
+.bd-side{{position:absolute;top:0;height:100%;width:50%;z-index:1;}}
+.bd-in{{left:0;color:#b45309;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 26%,rgba(0,0,0,.3) 38%,rgba(0,0,0,.12) 62%,transparent 92%);
+  mask-image:linear-gradient(90deg,#000 0,#000 26%,rgba(0,0,0,.3) 38%,rgba(0,0,0,.12) 62%,transparent 92%);}}
+.bd-out{{right:0;color:var(--coral);
+  -webkit-mask-image:linear-gradient(270deg,#000 0,#000 26%,rgba(0,0,0,.3) 38%,rgba(0,0,0,.12) 62%,transparent 92%);
+  mask-image:linear-gradient(270deg,#000 0,#000 26%,rgba(0,0,0,.3) 38%,rgba(0,0,0,.12) 62%,transparent 92%);}}
+.bd-side *{{vector-effect:non-scaling-stroke;}}
+.bd-side .t{{fill:none;stroke:currentColor;stroke-width:1.1;opacity:.22;}}
+.bd-side .f{{fill:none;stroke:currentColor;stroke-width:.8;opacity:.16;}}
+.bd-side .s{{fill:currentColor;opacity:.1;}}
+.bd-side text{{fill:currentColor;font-family:Consolas,Menlo,monospace;font-size:12px;
+  opacity:.26;white-space:pre;font-variant-ligatures:none;}}
+.bd-side text.n{{font-weight:700;opacity:.36;}}
+.bd-side text.q{{font-size:13px;opacity:.28;}}
+@media(max-width:900px){{.bd-side{{opacity:.5;}}.bd-side text.q{{display:none;}}}}
+@media print{{.home-backdrop{{display:none!important;}}}}
+
 .starfield{{position:fixed;inset:0;pointer-events:none;z-index:0;
   opacity:0;transition:opacity .55s ease;
   background-image:
@@ -1299,6 +1421,7 @@ def javascript() -> str:
       target = document.getElementById('article-' + h);
     }
     articles.forEach(function(a){ a.classList.remove('on'); });
+    document.body.classList.toggle('on-home', !target);
     if(target){
       catalog.style.display = 'none';
       target.classList.add('on');
@@ -1439,6 +1562,7 @@ def build_page(articles: list[dict], search_index: dict) -> str:
 <style>{css()}</style>
 </head>
 <body>
+{HOME_BACKDROP}
 <div class="starfield" aria-hidden="true"></div>
 <header class="masthead">
   <div class="mast-k">{SITE_KICKER}</div>
@@ -1490,14 +1614,17 @@ def main() -> None:
         TITLES[meta["slug"]] = meta.get("title", meta["slug"])
         print(f"  parsed {path.name}  ({meta.get('status', '?')})")
 
-    DOCS.mkdir(parents=True, exist_ok=True)
-    out = DOCS / "index.html"
+    #  --out PATH writes a preview elsewhere (a --drafts build must never land in docs/, which is what gets uploaded)
+    out = Path(sys.argv[sys.argv.index("--out") + 1]) if "--out" in sys.argv else DOCS / "index.html"
+    if include_drafts and out.resolve() == (DOCS / "index.html").resolve():
+        sys.exit("  --drafts needs --out PATH: docs/index.html is the published page")
+    out.parent.mkdir(parents=True, exist_ok=True)
     search_index = build_search_index(articles)
     out.write_text(build_page(articles, search_index), encoding="utf-8")
 
     kb = out.stat().st_size / 1024
     print("-" * 52)
-    print(f"  {len(articles)} article(s) -> {out.relative_to(ROOT).as_posix()}"
+    print(f"  {len(articles)} article(s) -> {out.as_posix()}"
           f"  ({kb:.0f} KB)")
 
 

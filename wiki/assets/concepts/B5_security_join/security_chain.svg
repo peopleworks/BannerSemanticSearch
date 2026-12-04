@@ -16,20 +16,19 @@
 </defs>
   <rect width="720" height="360" rx="16" fill="#fdf6ec"/>
   <rect x="32" y="84" width="176" height="136" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
-  <text x="45" y="109" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GURACLS</text>
+  <text x="45" y="109" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GURUCLS</text>
   <line x1="44" y1="120" x2="196" y2="120" stroke="#cbd5e1" stroke-width="1.5"/>
   <rect x="44" y="128" width="152" height="21" rx="6" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
   <text x="54" y="144" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">userid</text>
   <text x="54" y="166" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">class_code</text>
   <text x="54" y="188" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">activity_date</text>
-  <rect x="272" y="84" width="176" height="136" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
+  <rect x="272" y="84" width="176" height="114" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.8"/>
   <text x="285" y="109" font-size="12.5" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GOBEACC</text>
   <line x1="284" y1="120" x2="436" y2="120" stroke="#cbd5e1" stroke-width="1.5"/>
   <rect x="284" y="128" width="152" height="21" rx="6" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.0"/>
-  <text x="294" y="144" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">userid</text>
+  <text x="294" y="144" font-size="10.4" fill="#e64a7a" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">username</text>
   <rect x="284" y="150" width="152" height="21" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.0"/>
   <text x="294" y="166" font-size="10.4" fill="#8a5208" text-anchor="start" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">pidm</text>
-  <text x="294" y="188" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">status_ind</text>
   <rect x="512" y="84" width="176" height="202" rx="12" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.8"/>
   <text x="525" y="109" font-size="12.5" fill="#f59e0b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">SPRIDEN</text>
   <line x1="524" y1="120" x2="676" y2="120" stroke="#cbd5e1" stroke-width="1.5"/>
@@ -42,10 +41,10 @@
   <text x="534" y="254" font-size="10.4" fill="#1e293b" text-anchor="start" font-weight="600" font-family="Consolas, Menlo, Monaco, monospace">entity_ind</text>
   <line x1="214" y1="138" x2="266" y2="138" stroke="#e64a7a" stroke-width="2.4" marker-end="url(#ah-coral)"/>
   <line x1="454" y1="160" x2="506" y2="138" stroke="#f59e0b" stroke-width="2.4" marker-end="url(#ah-amber)"/>
-  <text x="240" y="113" font-size="9.0" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">ON userid</text>
+  <text x="240" y="113" font-size="9.0" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">= username</text>
   <text x="480" y="118" font-size="8.2" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">ON pidm</text>
   <text x="480" y="130" font-size="8.2" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">+ 3-cond</text>
-  <text x="360" y="248" font-size="10.2" fill="#8a5208" text-anchor="middle" font-weight="850" font-family="Consolas, Menlo, Monaco, monospace">+ AND gobeacc_status_ind = 'A'</text>
-  <text x="360" y="264" font-size="10.2" fill="#8a5208" text-anchor="middle" font-weight="800" font-style="italic">(active accounts only)</text>
-  <text x="360.0" y="328" font-size="11.6" fill="#6b7280" text-anchor="middle" font-weight="850" font-style="italic">GURACLS is keyed by userid, not PIDM - route through GOBEACC to reach SPRIDEN.</text>
+  <text x="360" y="232" font-size="10.2" fill="#8a5208" text-anchor="middle" font-weight="850" font-style="italic">GOBEACC has no status column:</text>
+  <text x="360" y="248" font-size="10.2" fill="#8a5208" text-anchor="middle" font-weight="800" font-style="italic">employment is in PEBEMPL, Banner login in GURLOGN</text>
+  <text x="360.0" y="328" font-size="11.6" fill="#6b7280" text-anchor="middle" font-weight="850" font-style="italic">GURUCLS holds today's members; GURACLS is only its change log.</text>
 </svg>

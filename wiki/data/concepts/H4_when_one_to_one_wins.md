@@ -215,31 +215,31 @@ coordination exercise. The "fewer files" win is real. The
 
 ## Show me the code
 
-Here is one of the cases the H2 similarity tool surfaced — "FY
-End Salary Increase Comparison - Admin and Staff" and "FY End
-Salary Increase Comparison - FT Faculty" — that look like obvious
+Here is one of the cases the H2 similarity tool surfaced — "Year-End
+Raise Comparison - Staff" and "Year-End Raise
+Comparison - Faculty" — that look like obvious
 consolidation candidates at 1.000 score. The 1:1 versions:
 
 ```sql
--- DataBlock A — FY End Salary Increase, Admin and Staff
+-- DataBlock A — Year-End Raise, Staff
 SELECT s.spriden_id, s.spriden_last_name,
-       j.nbrjobs_salary, j.nbrjobs_eclass_code
+       j.nbrjobs_ann_salary, j.nbrjobs_ecls_code
 FROM   nbrjobs j
 JOIN   spriden s ON s.spriden_pidm = j.nbrjobs_pidm
                  AND s.spriden_change_ind IS NULL
                  AND s.spriden_entity_ind = 'P'
-WHERE  j.nbrjobs_eclass_code IN ('AD', 'ST')
-  AND  j.nbrjobs_effective_date = (SELECT MAX(...) ... );
+WHERE  j.nbrjobs_ecls_code IN ('AD', 'ST')
+  AND  j.nbrjobs_effective_date = (SELECT MAX(...) ... )
 
--- DataBlock B — FY End Salary Increase, FT Faculty
+-- DataBlock B — Year-End Raise, Faculty
 SELECT s.spriden_id, s.spriden_last_name,
-       j.nbrjobs_salary, j.nbrjobs_eclass_code
+       j.nbrjobs_ann_salary, j.nbrjobs_ecls_code
 FROM   nbrjobs j
 JOIN   spriden s ON s.spriden_pidm = j.nbrjobs_pidm
                  AND s.spriden_change_ind IS NULL
                  AND s.spriden_entity_ind = 'P'
-WHERE  j.nbrjobs_eclass_code IN ('FF')
-  AND  j.nbrjobs_effective_date = (SELECT MAX(...) ... );
+WHERE  j.nbrjobs_ecls_code IN ('FF')
+  AND  j.nbrjobs_effective_date = (SELECT MAX(...) ... )
 ```
 
 Two DataBlocks. One-line filter difference. The consolidated
@@ -248,17 +248,17 @@ alternative collapses them with a discriminator parameter:
 ```sql
 -- Consolidated alternative — one DataBlock, two consumers
 SELECT s.spriden_id, s.spriden_last_name,
-       j.nbrjobs_salary, j.nbrjobs_eclass_code,
+       j.nbrjobs_ann_salary, j.nbrjobs_ecls_code,
        :main_DD_audience AS audience
 FROM   nbrjobs j
 JOIN   spriden s ON s.spriden_pidm = j.nbrjobs_pidm
                  AND s.spriden_change_ind IS NULL
                  AND s.spriden_entity_ind = 'P'
 WHERE  ( (:main_DD_audience = 'AdminStaff'
-            AND j.nbrjobs_eclass_code IN ('AD', 'ST'))
+            AND j.nbrjobs_ecls_code IN ('AD', 'ST'))
       OR (:main_DD_audience = 'FTFaculty'
-            AND j.nbrjobs_eclass_code IN ('FF')) )
-  AND  j.nbrjobs_effective_date = (SELECT MAX(...) ... );
+            AND j.nbrjobs_ecls_code IN ('FF')) )
+  AND  j.nbrjobs_effective_date = (SELECT MAX(...) ... )
 ```
 
 The consolidated version saves one DataBlock. The cost: the WHERE

@@ -143,7 +143,7 @@ across five years. This is the kind of question a dean asks every September:
 -- Three tables, plus a correlated MAX subquery to land on the right
 -- SGBSTDN row per (pidm, term). Holds shared locks on SFRSTCR for the
 -- duration of the scan. The MAX subquery is the canonical Banner pain;
--- see [[B3_effective_max]] for why it has to be there.
+-- the B3 article (the effective-MAX subquery) explains why it has to be there.
 SELECT t.stvterm_code,
        s.sgbstdn_program_1            AS program,
        COUNT(DISTINCT r.sfrstcr_pidm) AS headcount

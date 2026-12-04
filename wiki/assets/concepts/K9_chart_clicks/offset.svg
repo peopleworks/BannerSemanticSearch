@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 570" width="780" height="570" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>Eighteen bars, then fifteen</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="780" height="570" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">Eighteen bars, then fifteen</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">web viewers, horizontal bars: after a parameter cuts the rows, a click still counts 18 rows from the top</text>
+  <line x1="24" y1="524" x2="756" y2="524" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="390.0" y="548" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="400">the miss equals 18 - 15 = 3; the desktop client, vertical bars and pies read the right row</text>
+  <rect x="24.0" y="72" width="358.0" height="446" rx="9" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="38.0" y="95" font-size="13" fill="#1e293b" text-anchor="start" font-weight="800">First run: 18 bars</text>
+  <text x="368.0" y="95" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="400" font-style="italic">a click reads</text>
+  <line x1="24.0" y1="105" x2="382.0" y2="105" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="92.0" y1="114" x2="92.0" y2="510" stroke="#6b7280" stroke-width="1"/>
+  <text x="84.0" y="128.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 18</text>
+  <rect x="92.0" y="121.0" width="187.56" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <rect x="300.78000000000003" y="116.0" width="58.0" height="18" rx="6" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="329.78000000000003" y="128.5" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 18</text>
+  <text x="84.0" y="150.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 17</text>
+  <rect x="92.0" y="143.0" width="178.29176470588234" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="150.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 17</text>
+  <text x="84.0" y="172.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 16</text>
+  <rect x="92.0" y="165.0" width="169.0235294117647" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="172.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 16</text>
+  <text x="84.0" y="194.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 15</text>
+  <rect x="92.0" y="187.0" width="159.75529411764705" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <rect x="300.78000000000003" y="182.0" width="58.0" height="18" rx="6" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="329.78000000000003" y="194.5" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 15</text>
+  <text x="84.0" y="216.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 14</text>
+  <rect x="92.0" y="209.0" width="150.48705882352942" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="216.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 14</text>
+  <text x="84.0" y="238.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 13</text>
+  <rect x="92.0" y="231.0" width="141.21882352941176" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="238.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 13</text>
+  <text x="84.0" y="260.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 12</text>
+  <rect x="92.0" y="253.0" width="131.9505882352941" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="260.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 12</text>
+  <text x="84.0" y="282.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 11</text>
+  <rect x="92.0" y="275.0" width="122.68235294117646" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="282.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 11</text>
+  <text x="84.0" y="304.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 10</text>
+  <rect x="92.0" y="297.0" width="113.41411764705882" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="304.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 10</text>
+  <text x="84.0" y="326.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 09</text>
+  <rect x="92.0" y="319.0" width="104.14588235294117" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="326.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 09</text>
+  <text x="84.0" y="348.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 08</text>
+  <rect x="92.0" y="341.0" width="94.87764705882353" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="348.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 08</text>
+  <text x="84.0" y="370.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 07</text>
+  <rect x="92.0" y="363.0" width="85.60941176470588" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="370.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 07</text>
+  <text x="84.0" y="392.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 06</text>
+  <rect x="92.0" y="385.0" width="76.34117647058824" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="392.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 06</text>
+  <text x="84.0" y="414.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 05</text>
+  <rect x="92.0" y="407.0" width="67.07294117647058" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="414.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 05</text>
+  <text x="84.0" y="436.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 04</text>
+  <rect x="92.0" y="429.0" width="57.80470588235294" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <rect x="300.78000000000003" y="424.0" width="58.0" height="18" rx="6" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.1"/>
+  <text x="329.78000000000003" y="436.5" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 04</text>
+  <text x="84.0" y="458.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 03</text>
+  <rect x="92.0" y="451.0" width="48.53647058823529" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="458.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 03</text>
+  <text x="84.0" y="480.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 02</text>
+  <rect x="92.0" y="473.0" width="39.268235294117645" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="480.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 02</text>
+  <text x="84.0" y="502.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 01</text>
+  <rect x="92.0" y="495.0" width="30.0" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="329.78000000000003" y="502.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 01</text>
+  <rect x="398.0" y="72" width="358.0" height="446" rx="9" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="412.0" y="95" font-size="13" fill="#1e293b" text-anchor="start" font-weight="800">After the parameter: 15 bars</text>
+  <text x="742.0" y="95" font-size="10.5" fill="#6b7280" text-anchor="end" font-weight="400" font-style="italic">a click reads</text>
+  <line x1="398.0" y1="105" x2="756.0" y2="105" stroke="#cbd5e1" stroke-width="1.5"/>
+  <line x1="466.0" y1="114" x2="466.0" y2="444" stroke="#6b7280" stroke-width="1"/>
+  <rect x="408.0" y="450" width="249.55999999999995" height="58" rx="5" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <text x="532.78" y="481.0" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="400" font-style="italic">rows no click can reach</text>
+  <text x="458.0" y="128.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 15</text>
+  <rect x="466.0" y="121.0" width="159.75529411764703" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <circle cx="643.755294117647" cy="125.0" r="13" fill="#fffdf8" stroke="#8a5208" stroke-width="2"/>
+  <text x="643.755294117647" y="130.0" font-size="15" fill="#8a5208" text-anchor="middle" font-weight="800">1</text>
+  <rect x="674.78" y="116.0" width="58.0" height="18" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="703.78" y="128.5" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="400" font-style="italic">nothing</text>
+  <text x="458.0" y="150.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 14</text>
+  <rect x="466.0" y="143.0" width="150.48705882352937" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="150.5" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="400" font-style="italic">nothing</text>
+  <text x="458.0" y="172.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 13</text>
+  <rect x="466.0" y="165.0" width="141.21882352941174" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="172.5" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="400" font-style="italic">nothing</text>
+  <text x="458.0" y="194.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 12</text>
+  <rect x="466.0" y="187.0" width="131.95058823529408" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <circle cx="615.950588235294" cy="191.0" r="13" fill="#fffdf8" stroke="#8a5208" stroke-width="2"/>
+  <text x="615.950588235294" y="196.0" font-size="15" fill="#8a5208" text-anchor="middle" font-weight="800">2</text>
+  <rect x="674.78" y="182.0" width="58.0" height="18" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="703.78" y="194.5" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 15</text>
+  <text x="458.0" y="216.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 11</text>
+  <rect x="466.0" y="209.0" width="122.68235294117643" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="216.5" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 14</text>
+  <text x="458.0" y="238.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 10</text>
+  <rect x="466.0" y="231.0" width="113.41411764705879" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="238.5" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 13</text>
+  <text x="458.0" y="260.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 09</text>
+  <rect x="466.0" y="253.0" width="104.14588235294116" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="260.5" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 12</text>
+  <text x="458.0" y="282.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 08</text>
+  <rect x="466.0" y="275.0" width="94.87764705882351" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="282.5" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 11</text>
+  <text x="458.0" y="304.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 07</text>
+  <rect x="466.0" y="297.0" width="85.60941176470587" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="304.5" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 10</text>
+  <text x="458.0" y="326.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 06</text>
+  <rect x="466.0" y="319.0" width="76.34117647058821" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="326.5" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 09</text>
+  <text x="458.0" y="348.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 05</text>
+  <rect x="466.0" y="341.0" width="67.07294117647058" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="348.5" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 08</text>
+  <text x="458.0" y="370.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 04</text>
+  <rect x="466.0" y="363.0" width="57.804705882352934" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="370.5" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 07</text>
+  <text x="458.0" y="392.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 03</text>
+  <rect x="466.0" y="385.0" width="48.53647058823529" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="392.5" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 06</text>
+  <text x="458.0" y="414.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 02</text>
+  <rect x="466.0" y="407.0" width="39.268235294117645" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <text x="703.78" y="414.5" font-size="10" fill="#8a5208" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 05</text>
+  <text x="458.0" y="436.5" font-size="10" fill="#1e293b" text-anchor="end" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 01</text>
+  <rect x="466.0" y="429.0" width="30.0" height="8" rx="2" fill="#dde2ea" stroke="none" stroke-width="2.0"/>
+  <circle cx="514.0" cy="433.0" r="13" fill="#fffdf8" stroke="#8a5208" stroke-width="2"/>
+  <text x="514.0" y="438.0" font-size="15" fill="#8a5208" text-anchor="middle" font-weight="800">3</text>
+  <rect x="674.78" y="424.0" width="58.0" height="18" rx="6" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.1"/>
+  <text x="703.78" y="436.5" font-size="10" fill="#1e293b" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 04</text>
+  <text x="703.78" y="458.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 03</text>
+  <text x="703.78" y="480.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 02</text>
+  <text x="703.78" y="502.5" font-size="10" fill="#6b7280" text-anchor="middle" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">Item 01</text>
+</svg>

@@ -27,7 +27,7 @@ figures:
       "100%", "94%") and a "Review" button. Beside the phone, a printed CSV
       spreadsheet lies face-up on the desk, ruled into columns showing pairs of
       DataBlock names with similarity scores ("Adjunct Faculty Degree Info | FT
-      Faculty Degree Info | 0.986", "Argos Report Security-HR | Argos Report
+      Faculty Degree Info | 0.986", "Report Security - HR | Report
       Security | 1.000"). A coral pen and a reading lamp at the corner. Deep
       navy office shadows, amber lamp light pooling on the desk. No people.
       Painterly, modern-office aesthetic. Conveys: the same "rank similar
@@ -71,7 +71,7 @@ The tool scores every pair of DataBlocks on four similarity dimensions, combines
 
 3. **`field_jaccard` × 0.20** — Jaccard on the set of visible output fields the DataBlock declares. Two DataBlocks exposing the same columns are likely serving similar consumer reports.
 
-4. **`param_jaccard` × 0.10** — Jaccard on the set of `:main_*`, `:lcl_*`, `:dbn_*` parameter names extracted from the SQL. Parameters carry the user-input contract — two DataBlocks with the same parameters are likely meant to be consumed by similar reports. Weighted lowest because many DataBlocks share trivial parameter names (`:main_DD_term`, `:main_DD_pidm`) without being genuine duplicates.
+4. **`param_jaccard` × 0.10** — Jaccard on the set of Argos variable names (`:main_DD_term_code` and the like) extracted from the SQL. Parameters carry the user-input contract — two DataBlocks with the same parameters are likely meant to be consumed by similar reports. Weighted lowest because many DataBlocks share trivial parameter names (`:main_DD_term`, `:main_DD_pidm`) without being genuine duplicates.
 
 **Why weight SQL highest?** SQL token overlap is the most precise signal. Table overlap alone is a weaker signal — hundreds of DataBlocks query `SPRIDEN`; that does not make them consolidation candidates. But two DataBlocks whose SQL token bags overlap 96% share the same join graph, the same filter structure, the same output shape. That is a consolidation candidate.
 
@@ -91,9 +91,9 @@ A weighted layer cake: four horizontal bars stacked vertically, each representin
 
 ```text
 rank  score  datablock_a                                  datablock_b
-   1  1.000  Argos Report Security-HR                     Argos Report Security
+   1  1.000  Report Security - HR                         Report Security      
    2  1.000  Finance Security Classes with Users          Security Classes with Users
-   3  1.000  FY End Salary Increase - Admin and Staff     FY End Salary Increase - FT Faculty
+   3  1.000  Year-End Raise - Staff                       Year-End Raise - Faculty
    4  0.991  Finance Security Classes with Users          Student Security Classes with Users
    5  0.991  Security Classes with Users                  Student Security Classes with Users
 ```

@@ -97,25 +97,22 @@ compares them and emits a verdict.
 ### Query 1 — the Banner-side reference
 
 Lift the SQL from the Budget Office's existing Position
-Control report. For our college, this typically looks like:
+Control report if there is one. A starting point:
 
 ```sql
--- Banner reference: total budgeted dollars per fiscal year,
--- aggregated from the same source tables fct_position_budget
--- reads from. Run via the read-only Banner connection.
-SELECT  pld.nbrplbd_fund_code     AS fund_code,
-        ftvfyr_fyear              AS fiscal_year,
-        SUM(pos.nbbposn_budget *
-            pld.nbrplbd_percent / 100.0)  AS banner_annual_budget
+-- Banner reference: total budgeted dollars per fund for one fiscal
+-- year, from the same tables fct_position_budget reads.
+-- Run via the read-only Banner connection.
+SELECT  pld.nbrplbd_fund_code      AS fund_code,
+        pld.nbrplbd_fisc_code      AS fiscal_year,
+        SUM(pld.nbrplbd_budget)    AS banner_annual_budget
 FROM    nbrplbd pld
-JOIN    nbbposn pos
-        ON pos.nbbposn_posn = pld.nbrplbd_posn
-JOIN    ftvfyr
-        ON ftvfyr.ftvfyr_fyear = :fiscal_year
-WHERE   pld.nbrplbd_effective_date <= ftvfyr.ftvfyr_end_date
-  AND   pld.nbrplbd_effective_date >= ftvfyr.ftvfyr_start_date
-  AND   pos.nbbposn_status = 'A'
-GROUP BY pld.nbrplbd_fund_code, ftvfyr_fyear;
+JOIN    nbrptot tot
+        ON  tot.nbrptot_posn      = pld.nbrplbd_posn
+        AND tot.nbrptot_fisc_code = pld.nbrplbd_fisc_code
+WHERE   pld.nbrplbd_fisc_code = :fiscal_year
+  AND   pld.nbrplbd_change_ind IS NULL
+GROUP BY pld.nbrplbd_fund_code, pld.nbrplbd_fisc_code
 ```
 
 This query is **owned by Banner**, not by the warehouse. If

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif">
+  <title>The walk from the root to the report</title>
+<defs>
+  <marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#1e293b"/>
+  </marker>
+  <marker id="ah-coral" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#e64a7a"/>
+  </marker>
+  <marker id="ah-amber" viewBox="0 0 10 10" refX="8.5" refY="5"
+          markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/>
+  </marker>
+</defs>
+  <rect width="760" height="560" rx="16" fill="#fdf6ec"/>
+  <text x="24" y="32" font-size="15.5" fill="#1e293b" text-anchor="start" font-weight="800">jdiaz runs Grade Changes - CSV</text>
+  <text x="24" y="52" font-size="11.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">the engine's walk on the invented model, level by level, top to bottom</text>
+  <text x="36" y="80" font-size="11" fill="#6b7280" text-anchor="start" font-weight="800">Level</text>
+  <text x="212" y="80" font-size="11" fill="#6b7280" text-anchor="start" font-weight="800">Grants that apply to this person</text>
+  <text x="566" y="80" font-size="11" fill="#6b7280" text-anchor="start" font-weight="800">Resolved so far</text>
+  <rect x="24" y="92" width="712" height="52" rx="9" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="36" y="112" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800">(root)</text>
+  <text x="36" y="128" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">folder</text>
+  <text x="212" y="110" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">no grant for this person</text>
+  <rect x="566.0" y="105.0" width="53.8" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="592.9" y="121.57" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Read=-</text>
+  <rect x="627.8" y="105.0" width="72.69999999999999" height="26" rx="13.0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.3"/>
+  <text x="664.15" y="121.57" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Execute=-</text>
+  <line x1="150" y1="144" x2="150" y2="152" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ah-ink)"/>
+  <rect x="24" y="152" width="712" height="52" rx="9" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="36" y="172" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800">Live</text>
+  <text x="36" y="188" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">folder</text>
+  <text x="212" y="170" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">group Everyone Read=A Execute=D</text>
+  <rect x="566.0" y="165.0" width="53.8" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="592.9" y="181.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Read=A</text>
+  <rect x="627.8" y="165.0" width="72.69999999999999" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="664.15" y="181.57" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Execute=D</text>
+  <line x1="150" y1="204" x2="150" y2="212" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ah-ink)"/>
+  <rect x="24" y="212" width="712" height="52" rx="9" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="36" y="232" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800">Student</text>
+  <text x="36" y="248" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">folder</text>
+  <text x="212" y="230" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">no grant for this person</text>
+  <text x="212" y="248" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">nothing here: keep what came from above</text>
+  <rect x="566.0" y="225.0" width="53.8" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="592.9" y="241.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Read=A</text>
+  <rect x="627.8" y="225.0" width="72.69999999999999" height="26" rx="13.0" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.3"/>
+  <text x="664.15" y="241.57" font-size="10.5" fill="#8a5208" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Execute=D</text>
+  <line x1="150" y1="264" x2="150" y2="272" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ah-ink)"/>
+  <rect x="24" y="272" width="712" height="52" rx="9" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="36" y="292" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800">Registrar</text>
+  <text x="36" y="308" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">folder</text>
+  <text x="212" y="290" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">group Everyone Read=D</text>
+  <text x="212" y="304" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">group Registrar-Staff Read=A Execute=A</text>
+  <text x="212" y="317" font-size="10" fill="#e64a7a" text-anchor="start" font-weight="700" font-style="italic">same level: Allow wins over Deny</text>
+  <rect x="566.0" y="285.0" width="53.8" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="592.9" y="301.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Read=A</text>
+  <rect x="627.8" y="285.0" width="72.69999999999999" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="664.15" y="301.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Execute=A</text>
+  <line x1="150" y1="324" x2="150" y2="332" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ah-ink)"/>
+  <rect x="24" y="332" width="712" height="52" rx="9" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.6"/>
+  <text x="36" y="352" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800">Restricted</text>
+  <text x="36" y="368" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">folder</text>
+  <text x="212" y="350" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">group Registrar-Staff Execute=D</text>
+  <text x="212" y="364" font-size="10.5" fill="#1e293b" text-anchor="start" font-weight="400" font-family="Consolas, Menlo, Monaco, monospace">user jdiaz (by name) Execute=A</text>
+  <text x="212" y="377" font-size="10" fill="#e64a7a" text-anchor="start" font-weight="700" font-style="italic">same level: the by-name Allow wins</text>
+  <rect x="566.0" y="345.0" width="53.8" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="592.9" y="361.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Read=A</text>
+  <rect x="627.8" y="345.0" width="72.69999999999999" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="664.15" y="361.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Execute=A</text>
+  <line x1="150" y1="384" x2="150" y2="392" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ah-ink)"/>
+  <rect x="24" y="392" width="712" height="52" rx="9" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="36" y="412" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800">Grade Changes</text>
+  <text x="36" y="428" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">DataBlock</text>
+  <text x="212" y="410" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">no grant for this person</text>
+  <rect x="566.0" y="405.0" width="53.8" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="592.9" y="421.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Read=A</text>
+  <rect x="627.8" y="405.0" width="72.69999999999999" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="664.15" y="421.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Execute=A</text>
+  <line x1="150" y1="444" x2="150" y2="452" stroke="#1e293b" stroke-width="1.4" marker-end="url(#ah-ink)"/>
+  <rect x="24" y="452" width="712" height="52" rx="9" fill="#fffdf8" stroke="#cbd5e1" stroke-width="1.1"/>
+  <text x="36" y="472" font-size="12" fill="#1e293b" text-anchor="start" font-weight="800">Grade Changes - CSV</text>
+  <text x="36" y="488" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400">report</text>
+  <text x="212" y="470" font-size="10.5" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">no grant for this person</text>
+  <text x="212" y="488" font-size="10" fill="#6b7280" text-anchor="start" font-weight="400" font-style="italic">Execute=A at the end: the run is allowed</text>
+  <rect x="566.0" y="465.0" width="53.8" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="592.9" y="481.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Read=A</text>
+  <rect x="627.8" y="465.0" width="72.69999999999999" height="26" rx="13.0" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.3"/>
+  <text x="664.15" y="481.57" font-size="10.5" fill="#e64a7a" text-anchor="middle" font-weight="700" font-family="Consolas, Menlo, Monaco, monospace">Execute=A</text>
+  <text x="380.0" y="530" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">At each level: any Allow wins, else any Deny, else keep what came from above.</text>
+  <text x="380.0" y="548" font-size="11" fill="#6b7280" text-anchor="middle" font-weight="400" font-style="italic">A privilege uses its own value, or Full when its own is not set.</text>
+</svg>

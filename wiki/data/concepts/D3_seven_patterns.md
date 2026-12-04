@@ -7,8 +7,8 @@ title_es: "Siete patrones que todo reporte de Argos necesita"
 difficulty: 2
 tags: [argos, parameters, where-clause, patterns, recipes, optional-filters, multi-value]
 related: [D1_argos_parameters, D2_argos_assembles, E2_spriden_change_ind]
-hook_en: "You have written the same WHERE clause a hundred times. Required filter, optional filter, multi-checkbox, date range, partial-text search, toggle, cascading dropdown. You debug the NULL edge case and the empty-selection syntax error from scratch every time. You don't need to. There are exactly seven patterns. Learn them once, copy them forever."
-hook_es: "Has escrito el mismo WHERE cien veces. Filtro obligatorio, filtro opcional, multi-checkbox, rango de fechas, búsqueda parcial, toggle, dropdown en cascada. Depuras el caso NULL y el error de sintaxis por selección vacía desde cero cada vez. No necesitas hacerlo. Hay exactamente siete patrones. Apréndelos una vez, cópialos para siempre."
+hook_en: "You have written the same WHERE clause a hundred times. Required filter, optional filter, multi-select list, date range, partial-text search, toggle, cascading dropdown. You debug the NULL edge case and the empty-selection syntax error from scratch every time. You don't need to. There are exactly seven patterns. Learn them once, copy them forever."
+hook_es: "Has escrito el mismo WHERE cien veces. Filtro obligatorio, filtro opcional, lista de selección múltiple, rango de fechas, búsqueda parcial, toggle, dropdown en cascada. Depuras el caso NULL y el error de sintaxis por selección vacía desde cero cada vez. No necesitas hacerlo. Hay exactamente siete patrones. Apréndelos una vez, cópialos para siempre."
 takeaway_en: "Seven canonical WHERE-clause patterns cover every Argos report you will ever write: required, optional, multi-value, date range, LIKE search, toggle, and cascading. Each has a safe form that handles the empty-selection edge case correctly. Copy the recipe. Ship the report. Move on."
 takeaway_es: "Siete patrones canónicos de WHERE cubren cada reporte Argos que escribirás: obligatorio, opcional, multi-valor, rango de fechas, búsqueda LIKE, toggle y cascada. Cada uno tiene una forma segura que maneja correctamente el caso de selección vacía. Copia la receta. Entrega el reporte. Avanza."
 figures:
@@ -47,7 +47,7 @@ created: 2026-05-26
 
 ## The hook
 
-You have written the same WHERE clause a hundred times. Required filter, optional filter, multi-checkbox, date range, partial-text search, toggle, cascading dropdown. You debug the NULL edge case and the empty-selection syntax error from scratch every time. You don't need to. There are exactly seven patterns. Learn them once, copy them forever.
+You have written the same WHERE clause a hundred times. Required filter, optional filter, multi-select list, date range, partial-text search, toggle, cascading dropdown. You debug the NULL edge case and the empty-selection syntax error from scratch every time. You don't need to. There are exactly seven patterns. Learn them once, copy them forever.
 
 ## The everyday analogy
 
@@ -68,12 +68,14 @@ The seven patterns all share one principle: **the template must handle the empty
 The seven base patterns, in catalog order:
 
 1. **REQUIRED single-value** — the user must pick something. No empty-case handling needed; the widget validation enforces it.
-2. **OPTIONAL single-value** — the user may leave it empty. The `NVL(:param, column)` trick makes the predicate a no-op when empty.
-3. **OPTIONAL multi-value** (checkbox group) — zero or more checked. Needs a conditional block to omit the predicate entirely when zero; `IN ()` is a syntax error.
-4. **DATE RANGE** — start + end, typically both optional. Sentinel dates (`1900-01-01` / `9999-12-31`) bound the open ends.
+2. **OPTIONAL single value** — the user may pick "all". The common way is a `*`: the list carries a `*` row or the edit box defaults to `*`, and the predicate is `(:v = '*' OR col = :v)`.
+3. **OPTIONAL multi-select** — the same `*` row on a multi-column list, compared with `=`. Argos handles several picks.
+4. **DATE RANGE** — two dates and a `BETWEEN`. Sentinel dates (`1900-01-01` / `9999-12-31`) bound an end the user may leave blank.
 5. **PARTIAL-TEXT SEARCH** — `LIKE '%' || :param || '%'`. Naturally tolerant of empty input because `'%%'` matches everything.
-6. **TOGGLE filter** — a radio or dropdown that switches between categories (Active/Inactive/All). Uses explicit OR branches with a sentinel value.
-7. **CASCADING parent-child** — a child dropdown whose options depend on the parent's selection. The child's options query references the parent parameter.
+6. **TOGGLE** — a check box that widens or narrows the result, compared with its checked value (`'1'` or `'Y'`).
+7. **CASCADING lists** — a second list whose query uses the first list's variable.
+
+The counts in this article come from one production estate of about 1,150 DataBlocks.
 
 You do not need all seven in every report. Most reports use two or three. But every report you will ever write fits into this catalog.
 
@@ -99,30 +101,31 @@ Simplest possible filter. No sentinel. No NULL handling. The dropdown forces a c
 
 ---
 
-**Pattern 2 — OPTIONAL single-value.** The `NVL` trick makes the predicate a no-op when empty.
+**Pattern 2 — OPTIONAL single value.** A `*` stands for "all".
 
 ```sql
--- Pattern 2: OPTIONAL single-value. When the user picks nothing,
--- NVL returns the column's own value and the equality is always true.
-WHERE NVL(pe.pebempl_ecls_code, 'X') = NVL(:main_DD_ecls, NVL(pe.pebempl_ecls_code, 'X'))
+-- Pattern 2: OPTIONAL single value. The drop-down's first row is * (All).
+-- When the user leaves it there, the first branch is true for every row.
+WHERE (:main_DD_ecls = '*' OR pe.pebempl_ecls_code = :main_DD_ecls)
 ```
 
-Naive wrong form: `WHERE pe.pebempl_ecls_code = NVL(:main_DD_ecls, pe.pebempl_ecls_code)`. This can fail when the column itself is NULL — NULL equals nothing, and the filter silently drops NULL rows instead of keeping them. The double-NVL form above handles NULLs on both sides.
+The most common optional filter in the estate: about 85 predicates on single values, in either order. When the control is an edit box the user may leave blank, wrap it: `(NVL(:main_EB_id, '*') = '*' OR s.spriden_id = :main_EB_id)` (19 uses). A bonus of the `*` form: rows where the column is NULL still come through when the user picks "all".
+
+Naive wrong form: `WHERE pe.pebempl_ecls_code = NVL(:main_DD_ecls, pe.pebempl_ecls_code)`. When the column itself is NULL, NULL equals nothing, and the filter silently drops those rows.
 
 ---
 
-**Pattern 3 — OPTIONAL multi-value (multi-checkbox).** Use a conditional block to omit the predicate when zero boxes are checked.
+**Pattern 3 — OPTIONAL multi-select.** The same `*` row, on a multi-column list, compared with `=`.
 
 ```sql
--- Pattern 3: OPTIONAL multi-value. The conditional omits the entire
--- predicate when the user checks no boxes. Without this, IN () is a
--- syntax error and the naive OR :param IS NULL never fires for multi-value.
-{{!IF :main_MC_ecls != ''}}
-  AND pe.pebempl_ecls_code IN (:main_MC_ecls)
-{{!ENDIF}}
+-- Pattern 3: OPTIONAL multi-select. The list's query returns a * row first.
+-- Several picks are fine: the template says =, and Argos handles the list.
+WHERE (:main_MC_ecls = '*' OR pe.pebempl_ecls_code = :main_MC_ecls)
 ```
 
-Naive wrong form: `WHERE pe.pebempl_ecls_code IN (:main_MC_ecls) OR :main_MC_ecls IS NULL`. The substituted `('F', 'P') IS NULL` is always FALSE, and `IN ()` with zero values is a syntax error. The conditional block is the only safe form for multi-value.
+Write `=`, not `IN`. Of 270 multi-select variables in the estate, 260 are compared with `=` and one with `IN (...)`. The list gets its `*` row from its own query, for example `SELECT '*' AS code, 'All' AS description FROM dual UNION ALL SELECT ...`.
+
+Naive wrong form: `IN (:main_MC_ecls) OR :main_MC_ecls IS NULL`. It fights how Argos handles a multi-select, and whether a list with no picks arrives as NULL is not something to build a report on.
 
 ---
 
@@ -132,9 +135,11 @@ Naive wrong form: `WHERE pe.pebempl_ecls_code IN (:main_MC_ecls) OR :main_MC_ecl
 -- Pattern 4: DATE RANGE. Each side independently optional. The
 -- sentinel dates are far enough outside real data to be safe.
 WHERE st.stvterm_start_date BETWEEN
-        NVL(:main_DA_from, DATE '1900-01-01')
-    AND NVL(:main_DA_to,   DATE '9999-12-31')
+        NVL(:main_DT_from, DATE '1900-01-01')
+    AND NVL(:main_DT_to,   DATE '9999-12-31')
 ```
+
+In the estate, `BETWEEN` with two variables appears 239 times: 83 with date pickers (`DT`) and 156 with plain edit boxes (`EB`). An edit box holds text, so convert it explicitly with `TO_DATE` and the format the form asks for.
 
 Naive wrong form: constructing the BETWEEN with concatenated SQL strings or leaving one side NULL (BETWEEN with a NULL operand returns zero rows, not all rows). The sentinels guarantee the range is always bounded.
 
@@ -152,40 +157,43 @@ No special-case handling needed. `'%%'` is a valid LIKE pattern that matches eve
 
 ---
 
-**Pattern 6 — TOGGLE filter.** Explicit OR branches with a sentinel "ALL" value.
+**Pattern 6 — TOGGLE.** A check box that widens the result.
 
 ```sql
--- Pattern 6: TOGGLE filter. A radio button or dropdown with options
--- "All", "Active", "Inactive". The 'ALL' sentinel is the no-op.
-WHERE (:main_RB_active = 'ALL'
-    OR (:main_RB_active = 'ACTIVE'   AND pe.pebempl_empl_status = 'A')
-    OR (:main_RB_active = 'INACTIVE' AND pe.pebempl_empl_status = 'T'))
+-- Pattern 6: TOGGLE. Check box "Include terminated employees".
+-- Compare it with its own checked value; NVL covers a box with no off value.
+WHERE (NVL(:main_CB_include_term, '0') = '1'
+    OR pe.pebempl_empl_status <> 'T')
 ```
 
-Naive wrong form: using a CASE expression or dynamic SQL to swap the predicate. The explicit OR branches are readable, predictable, and survive substitution without surprises. Add a new status by adding an OR branch — the pattern extends cleanly.
+Check boxes in the estate are compared with `'1'` (100 times), `1` (60), `'Y'` (17) and `'N'` (9). Look at the box's checked value before you write the test: a box that sends `'Y'` never equals `'1'`, and the filter silently stays on.
+
+Naive wrong form: assuming every box sends `'Y'`/`'N'`, or comparing a box whose off value is not declared without `NVL`.
 
 ---
 
 **Pattern 7 — CASCADING parent-child.** The child's options query references the parent parameter.
 
 ```sql
--- Pattern 7: CASCADING dropdowns. The child dropdown's options query
--- (defined in the Argos designer) is filtered by the parent's selection.
-
--- Child DataBlock options query (in Argos designer, not in report SQL):
-SELECT ssbsect_crn || ' - ' || ssbsect_subj_code
-       || ' ' || ssbsect_crse_numb AS label,
-       ssbsect_crn                  AS value
+-- Pattern 7: CASCADING lists. The CRN drop-down's own query, stored on the
+-- control (not in the DataBlock SQL), is filtered by the term drop-down.
+SELECT ssbsect_crn AS code,
+       ssbsect_crn || ' - ' || ssbsect_subj_code
+       || ' ' || ssbsect_crse_numb AS description
 FROM   ssbsect
-WHERE  ssbsect_term_code = :main_DD_term_code   -- parent's selection
-ORDER BY ssbsect_subj_code, ssbsect_crse_numb;
+WHERE  ssbsect_term_code = :main_DD_term_code
+ORDER BY ssbsect_subj_code, ssbsect_crse_numb
+```
 
--- Child DataBlock's main SQL uses the child's selected value:
+```sql
+-- The DataBlock SQL then uses both picks.
 SELECT *
 FROM   sfrstcr
 WHERE  sfrstcr_term_code = :main_DD_term_code
-  AND  sfrstcr_crn       = :main_DD_crn;         -- child's selection
+  AND  sfrstcr_crn       = :main_DD_crn
 ```
+
+In the estate, 550 list controls are filled by a query, and 59 of those queries use another variable: that is the cascade.
 
 Naive wrong form: hardcoding the child's options list without filtering by the parent. The dropdown shows every CRN from every term — thousands of rows — and the user picks a CRN that doesn't belong to the selected term. The report returns zero rows and nobody knows why. The parent filter on the child's options query prevents the mismatch.
 
@@ -193,16 +201,16 @@ Naive wrong form: hardcoding the child's options list without filtering by the p
 
 Five lessons that catch report writers using these patterns:
 
-1. **Don't `OR :param IS NULL` for multi-value.** The naive "make-it-optional" recipe is `WHERE x = :p OR :p IS NULL`. For single-value parameters this works. For multi-value, the substituted `('A', 'B') IS NULL` is always FALSE — the OR branch never fires. The predicate becomes mandatory when you intended optional. Use Pattern 3 (the conditional block) instead.
+1. **Write `=` for a multi-select, and make "all" a `*`.** `IN (:var)` and `OR :var IS NULL` look natural and are what other SQL dialects teach. The estate does it the other way, 260 to 1: `=` against the list, and a `*` row for "all" (Patterns 2 and 3).
 
 2. **NVL sentinels must outlast real data.** Pattern 4 uses `DATE '1900-01-01'` and `DATE '9999-12-31'` as sentinels. If your real data contains those dates — legacy imports sometimes use `1900-01-01` as a "missing date" marker — the sentinel collides with real rows. Pick sentinels outside any plausible real range and document the choice in the DataBlock description.
 
 3. **LIKE with a leading wildcard cannot use an index.** Pattern 5's `LIKE '%...%'` forces a full table scan — Oracle cannot seek into an index when the pattern starts with `%`. For small tables like `SPRIDEN` this is fine. For large tables like `PHRHIST` or `GURFEED`, constrain the query with a required filter (term, year range, status) before the LIKE so the scan lands on a manageable subset.
 
-4. **Toggle filters need the "ALL" option in the widget.** Pattern 6 depends on the radio or dropdown including a literal `'ALL'` option. If the widget's options query doesn't return it, the pattern cannot no-op. Add `'ALL'` as the first row in the widget's static list or options query, and make it the default selection.
+4. **The `*` has to exist.** Patterns 2 and 3 only work if the list returns a `*` row or the edit box defaults to `*`. In the estate, 45 lists carry the row and 48 edit boxes default to `*`. Add it as the first row of the list (`SELECT '*' AS code, 'All' AS description FROM dual UNION ALL ...`) and make it the default.
 
-5. **Cascading dropdowns share one page refresh.** Pattern 7 relies on the child DataBlock re-running its options query when the parent changes. In some Argos versions this refresh is automatic; in others you must configure it in the designer (a "cascading parameter" checkbox or dependency setting). If the child's options don't refresh, the user picks from a stale list and the report silently returns no rows. Test by changing the parent dropdown twice and verifying the child's list updates both times.
+5. **Test the cascade, both ways.** Pattern 7 relies on the second list re-running its query when the first one changes. If it does not refresh, the user picks from a stale list and the report silently returns no rows. Change the first list twice and check that the second list updates both times.
 
 ## The one-sentence takeaway
 
-Seven canonical WHERE-clause patterns cover every Argos report you will ever write: required, optional single-value, optional multi-value, date range, LIKE search, toggle, and cascading. Each has a safe form that handles the empty-selection edge case correctly. Copy the recipe. Ship the report. Move on.
+Seven WHERE-clause patterns cover almost every Argos report: required, optional single value, optional multi-select, date range, LIKE search, toggle, and cascading lists. Write them the way the estate does: a `*` for "all", `=` for a multi-select, and the check box's own checked value. Copy the recipe. Ship the report. Move on.

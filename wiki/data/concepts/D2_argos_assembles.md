@@ -9,8 +9,8 @@ tags: [argos, parameters, substitution, mail-merge, bind-variables, where-clause
 related: [D1_argos_parameters, D3_seven_patterns, E2_spriden_change_ind, C1_oracle_idioms]
 hook_en: "You type `:main_DD_term_code` in your DataBlock SQL, the user picks 'Fall 2026' from a dropdown, and Oracle runs the query. What happens between the click and the execution is not parameter binding — it is string substitution, like a mail merge. The distinction explains every performance surprise, every silent breakage, and every 'it worked yesterday' your Argos users have ever reported."
 hook_es: "Escribes `:main_DD_term_code` en tu SQL de DataBlock, el usuario elige 'Fall 2026' de un dropdown, y Oracle ejecuta la consulta. Lo que pasa entre el clic y la ejecución no es parameter binding — es sustitución de strings, como un mail merge. La distinción explica cada sorpresa de rendimiento, cada rotura silenciosa y cada 'ayer funcionaba' que tus usuarios de Argos han reportado."
-takeaway_en: "Argos assembles queries by string substitution, not bind variables. Every parameter value is spliced into the SQL text before Oracle sees it. The template is a mail merge. The SQL Oracle receives changes every run. Plan cache, quoting, optional filters, and multi-value expansion all follow from this one fact."
-takeaway_es: "Argos ensambla consultas por sustitución de strings, no con bind variables. Cada valor de parámetro se empalma en el texto SQL antes de que Oracle lo vea. El template es un mail merge. El SQL que Oracle recibe cambia en cada ejecución. El plan cache, el quoting, los filtros opcionales y la expansión multi-valor derivan de este único hecho."
+takeaway_en: "Argos assembles queries by string substitution, not bind variables. Every parameter value is spliced into the SQL text before Oracle sees it. The template is a mail merge. The SQL Oracle receives changes every run. Plan cache, quoting, optional filters, and multi-select handling all follow from this one fact."
+takeaway_es: "Argos ensambla consultas por sustitución de strings, no con bind variables. Cada valor de parámetro se empalma en el texto SQL antes de que Oracle lo vea. El template es un mail merge. El SQL que Oracle recibe cambia en cada ejecución. El plan cache, el quoting, los filtros opcionales y el manejo de las listas de selección múltiple derivan de este único hecho."
 figures:
   - id: hero
     kind: raster
@@ -46,7 +46,7 @@ figures:
     kind: svg
     beat: "see it — the diagram"
     builder: d2_where_assembly
-    caption: "Three optional filters in a WHERE clause: term (required, substituted), employee class (multi-checkbox, expanded to CSV), date range (left empty by user, short-circuited). Each predicate either inlined with quoted values or omitted; the final WHERE shown at the bottom."
+    caption: "Three optional filters in a WHERE clause: term (required, substituted), employee class (multi-column list left on its * row, so its predicate is always true), date range (left empty by user, short-circuited). Each predicate either inlined with quoted values or omitted; the final WHERE shown at the bottom."
 status: written
 author: "Pedro Hernández"
 created: 2026-05-26
@@ -60,14 +60,14 @@ You type `:main_DD_term_code` in your DataBlock SQL, the user picks "Fall 2026" 
 
 Open Microsoft Word. Open a template letter with placeholders: `Dear {first_name}, your balance on {date} is {amount} for account {account_id}.` Open a CSV with one row per recipient — the data source. Hit "Merge." Word reads each row of the CSV, finds the placeholders in the template, swaps in the row's values, and produces one personalized letter per row. The merge is **string substitution at print time** — Word does not bind variables; it rewrites the document.
 
-Argos works exactly the same way. The template is the DataBlock's SQL. The placeholders are the parameters (`:main_DD_term_code`, `:lcl_StudentPIDM`). The data source is the user — what they typed in the filter widgets at the top of the report. At execution, Argos finds every placeholder in the SQL text, looks up the value the user supplied, and splices that value directly into the SQL string. The resulting concrete SQL is what gets sent to Oracle. Oracle never sees `:main_DD_term_code` — it sees `'202610'` already substituted in.
+Argos works exactly the same way. The template is the DataBlock's SQL. The placeholders are the variables (`:main_DD_term_code`, `:main_MC_ecls`). The data source is the user — what they typed in the filter widgets at the top of the report. At execution, Argos finds every placeholder in the SQL text, looks up the value the user supplied, and splices that value directly into the SQL string. The resulting concrete SQL is what gets sent to Oracle. Oracle never sees `:main_DD_term_code` — it sees `'202610'` already substituted in.
 
 {{figure:hero}}
 
 The mail-merge model has consequences that ripple through everything:
 
 - **Optional filters need handling.** If a recipient's `{middle_name}` is blank in the CSV, the letter says "Dear John Smith" not "Dear John  Smith" only if the template anticipated the missing field. Argos templates have the same problem — if the user left a filter empty, the template needs an explicit pattern to skip that predicate.
-- **Multi-value expansion happens at substitution time.** A checkbox group sending three values expands into a literal comma-separated list inside the SQL — `IN ('F', 'P', 'S')`, not `IN (:multi)`.
+- **Several picks are Argos's job.** A multi-select is written with `=` in the template, and Argos handles the list when it fills in the values. Writing `IN (:multi)` yourself is a habit from other tools.
 - **Quoting is the substituter's job.** Word knows to splice text without adding punctuation. Argos knows the parameter's declared type and quotes strings, leaves numbers bare, formats dates. Get the type wrong and the SQL comes out malformed.
 - **The SQL Oracle sees changes every run.** Different parameter values produce different SQL text. In a mail merge, every recipient gets a different letter. In Argos, every execution sends a different concrete SQL string.
 
@@ -77,11 +77,11 @@ The mail-merge model is also what makes Argos approachable. The report writer re
 
 At report run time, Argos executes a fixed sequence. Understanding it explains behavior that otherwise looks like bugs.
 
-**Step 1: Read the template.** The DataBlock's SQL is a string with `:scope_ParamName` tokens embedded in it. Argos does not parse the SQL — it scans for parameter references.
+**Step 1: Read the template.** The DataBlock's SQL is a string with variable names such as `:main_DD_term_code` embedded in it. Argos does not parse the SQL — it scans for parameter references.
 
 **Step 2: Read the widget values.** The user's filter widgets (dropdowns, edit boxes, checkboxes, date pickers) each contain a value: a selected term code, a typed PIDM, three checked employee classes, an empty date range.
 
-**Step 3: Substitute.** For each `:scope_ParamName` token, Argos looks up the value from the matching widget, formats it according to the parameter's declared type (text → quoted string, number → bare digits, date → per-DBMS format), and splices the formatted value into the SQL text. The original placeholder is gone. The value is now literal text in the SQL string.
+**Step 3: Substitute.** For each variable name, Argos looks up the value from the matching widget, formats it according to the parameter's declared type (text → quoted string, number → bare digits, date → per-DBMS format), and splices the formatted value into the SQL text. The original placeholder is gone. The value is now literal text in the SQL string.
 
 **Step 4: Send to Oracle.** The concrete SQL — a plain string with no `:` parameters remaining — is sent to Oracle for parsing, planning, and execution. Oracle has no idea there was ever a template. It sees one static SQL statement.
 
@@ -107,13 +107,13 @@ Each Argos parameter has a declared type. The substitution respects it:
 
 A mismatch between the declared type and how the SQL uses the parameter produces malformed SQL or implicit conversion at execution time.
 
-### Multi-value expansion
+### Several picks
 
-Checkbox groups (`MC`) and multi-select lists expand into literal comma-separated value lists at substitution time. `:main_MC_ecls` with three selected values becomes `'F', 'P', 'S'` in the SQL string. The parentheses around `IN (...)` belong to the template — they are not added by the substitution. Each distinct combination of checked values produces a distinct SQL string — and a distinct entry in Oracle's SQL Plan cache.
+A multi-column list where the user may pick several rows is written with `=` in the template: `pe.pebempl_ecls_code = :main_MC_ecls`. Argos handles the list when it fills in the values. Writing `IN (:main_MC_ecls)` is a habit from other tools; in one production estate, one multi-select in 270 is written that way. What the substitution model still predicts: each distinct combination of picks produces a distinct SQL string, and a distinct entry in Oracle's SQL Plan cache.
 
 ### The optional-filter problem
 
-A widget the user can leave empty (a date range with no dates, a dropdown with "All" selected) needs the template to conditionally include or skip the WHERE predicate. The most common naive approach — `WHERE x = :param OR :param IS NULL` — works for single-value parameters but fails catastrophically for multi-value ones (gotcha #3). The safe recipes live in [[D3_seven_patterns]].
+A widget the user can leave empty (a date range with no dates, a dropdown with "All" selected) needs the template to conditionally include or skip the WHERE predicate. The most common naive approach — `WHERE x = :param OR :param IS NULL` — depends on how an empty widget arrives, which is not something to build a report on (gotcha #3). The safe recipes live in [[D3_seven_patterns]].
 
 ## See it — the diagram
 
@@ -121,7 +121,7 @@ The WHERE clause is where the substitution hits hardest.
 
 {{figure:where_assembly}}
 
-Three filters, three different behaviors at substitution time. The term-code filter is required — the dropdown always has a selection, the substitute inlines `'202610'`, done. The employee-class filter is a multi-checkbox — the two checked values expand into a literal CSV inside the `IN (...)`. The date-range filter was left empty by the user — the template's short-circuit pattern detects the empty substitution and drops the predicate entirely. The final WHERE that Oracle receives has only two conditions, not three. The report writer never writes an `IF` statement. The template patterns encode the conditional logic in SQL that evaluates at substitution time.
+Three filters, three different behaviors at substitution time. The term-code filter is required — the dropdown always has a selection, the substitute inlines `'202610'`, done. The employee-class filter is a multi-column list left on its `*` (All) row: the substituted predicate is `'*' = '*' OR ...`, always true, so every class comes through. The date-range filter was left empty by the user — the template's short-circuit pattern detects the empty substitution and drops the predicate entirely. The final WHERE that Oracle receives has only two conditions, not three. The report writer never writes an `IF` statement. The template patterns encode the conditional logic in SQL that evaluates at substitution time.
 
 ## Show me the code
 
@@ -144,13 +144,13 @@ JOIN   spriden s
 LEFT JOIN pebempl pe
        ON pe.pebempl_pidm = r.sfrstcr_pidm
 WHERE  r.sfrstcr_term_code = :main_DD_term_code
-  AND  (pe.pebempl_ecls_code IN (:main_MC_ecls)
-        OR :main_MC_ecls IS NULL);
+  AND  (:main_MC_ecls = '*'
+        OR pe.pebempl_ecls_code = :main_MC_ecls)
 ```
 
 **The user's input at the filter widgets:**
 - `:main_DD_term_code` = `202610` (selected from a dropdown)
-- `:main_MC_ecls` = `F`, `P` (two boxes checked from the Multi-Checkbox)
+- `:main_MC_ecls` = `*` (the multi-column list left on its first row, All)
 
 **The concrete SQL Oracle actually receives** (after Argos splices):
 
@@ -167,15 +167,17 @@ JOIN   spriden s
 LEFT JOIN pebempl pe
        ON pe.pebempl_pidm = r.sfrstcr_pidm
 WHERE  r.sfrstcr_term_code = '202610'
-  AND  (pe.pebempl_ecls_code IN ('F', 'P')
-        OR ('F', 'P') IS NULL);
+  AND  ('*' = '*'
+        OR pe.pebempl_ecls_code = '*')
 ```
+
+(The first branch is true, so Oracle keeps every employee class. Had the user picked real rows, Argos would handle the list; the template still says `=`.)
 
 Three things to notice in the rendered SQL:
 
 1. The term-code parameter substituted as a quoted string (`'202610'`) because the parameter type is text.
-2. The multi-checkbox expanded into a literal CSV inside the `IN (...)` — the parentheses are in the template, the values are spliced.
-3. The "optional filter" tail `OR :main_MC_ecls IS NULL` did **not** short-circuit correctly — `('F', 'P') IS NULL` is always false because a parenthesized value list is never NULL. This is a real failure mode of the naive pattern. When the user checks no boxes, the substitution produces `IN ()` — which is a syntax error in Oracle. The safe alternatives are in [[D3_seven_patterns]].
+2. The multi-select is written with `=` in the template, and Argos handles the list when the user picks several rows. In one production estate of about 1,150 DataBlocks, 260 of 270 multi-select variables are written `= :var`, and `IN (:var)` appears once.
+3. "All" is an explicit choice, not an empty one. The list was left on its `*` row, so the first branch is true and the filter disappears. The `*` row (or an edit box that defaults to `*`) is how this estate makes about 150 filters optional. The other patterns are in [[D3_seven_patterns]].
 
 ## Where intuition fails
 
@@ -185,12 +187,12 @@ Five lessons that show up in production Argos reports:
 
 2. **String substitution is SQL injection surface if user input reaches it raw.** Argos handles quoting based on declared parameter type, so a TEXT parameter with the value `'; DROP TABLE ...; --` would be quoted as `'''; DROP TABLE ...; --'` and neutralized. But if a parameter is ever spliced into a position where quoting cannot protect it — inside `IN (...)` parentheses, as a column name, into `ORDER BY` — the protection lapses. Treat parameter type declarations as a security boundary.
 
-3. **The naive optional-filter pattern fails for multi-value parameters.** `WHERE x IN (:multi) OR :multi IS NULL` works for single-value widgets because `'A' IS NULL` evaluates correctly. For multi-value widgets the substituted `('A', 'B') IS NULL` is always FALSE — the OR branch never short-circuits, and an empty multi-value selection producing `IN ()` causes a parsing error. Use `WHERE x IN (:multi)` plus a separate template conditional that drops the entire predicate when the selection is empty. See [[D3_seven_patterns]] for the safe recipe.
+3. **Make "all" a value the SQL can test.** Testing a list for NULL depends on how the list sends "nothing picked". The common pattern avoids the question: the list carries a `*` row (or the edit box defaults to `*`) and the predicate is `(:v = '*' OR col = :v)`. See [[D3_seven_patterns]].
 
-4. **Type coercion happens at Oracle, not at Argos.** A parameter declared as TEXT and compared to a numeric column (`WHERE salary >= :main_EB_min_salary`) substitutes as `WHERE salary >= '50000'`. Oracle implicitly converts the string to a number — usually correctly, but the conversion can defeat indexes (Oracle may not use a numeric index for a string comparison) and behaves differently on stricter databases. Declare the parameter as NUMBER, or cast explicitly on the Oracle side: `WHERE salary >= TO_NUMBER(:main_EB_min_salary)`.
+4. **Type coercion happens at Oracle, not at Argos.** A parameter declared as TEXT and compared to a numeric column (`WHERE salary >= :main_EB_min_salary`) substitutes as `WHERE salary >= '50000'`. Oracle implicitly converts the string to a number — usually correctly, but the conversion can defeat indexes (Oracle may not use a numeric index for a string comparison) and behaves differently on stricter databases. Cast explicitly on the Oracle side: `WHERE salary >= TO_NUMBER(:main_EB_min_salary)`.
 
-5. **A renamed DataBlock breaks `:dbn_*` references silently.** The `:dbn_named_block.param_name` cross-reference from [[D1_argos_parameters]] is resolved at substitution time by name lookup. Renaming a DataBlock in the Argos designer does **not** update the references that point at it. The error surfaces at runtime as "DataBlock not found" or a blank substitution that produces malformed SQL — no compile-time warning, no designer validation. Grep every DataBlock's SQL for the old name before committing a rename.
+5. **A `:name` in a comment: harmless today, cheap to avoid.** An older Argos build was seen listing a name written inside a comment, such as `-- filtered by :term`, as a parameter to fill in. On Argos 6.13 neither Evisions nor we could reproduce it. In one production estate, 13 DataBlocks carry a `:name` that appears only in a comment. Writing variable names in comments without the colon costs nothing and removes the question.
 
 ## The one-sentence takeaway
 
-Argos assembles queries by string substitution, not bind variables. Every parameter value is spliced into the SQL text before Oracle sees it. The template is a mail merge. The SQL Oracle receives changes every run. Plan cache, quoting, optional filters, and multi-value expansion all follow from this one fact.
+Argos assembles queries by string substitution, not bind variables. Every parameter value is spliced into the SQL text before Oracle sees it. The template is a mail merge. The SQL Oracle receives changes every run. Plan cache, quoting, optional filters, and multi-select handling all follow from this one fact.

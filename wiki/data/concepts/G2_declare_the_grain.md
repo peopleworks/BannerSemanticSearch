@@ -166,11 +166,11 @@ single-fund, one 60/40 split, one with three or more funds). For each,
 pull the FOAPAL detail straight from Banner:
 
 ```sql
--- Current funding split for a single position, straight from Banner.
--- This is what your warehouse row(s) for this (position, month) must
--- match. The MAX(eff_date) is the canonical Banner pattern — see
--- [[B3_effective_max]] for why it's there.
+-- Funding split for a single position in the current fiscal year,
+-- straight from Banner. NBRPLBD keeps one set of lines per position per
+-- fiscal year (no effective date); NBBFISC says which year today is in.
 SELECT  l.nbrplbd_posn       AS position,
+        l.nbrplbd_fisc_code  AS fiscal_year,
         l.nbrplbd_coas_code  AS chart,
         l.nbrplbd_fund_code  AS fund,
         l.nbrplbd_orgn_code  AS orgn,
@@ -178,19 +178,20 @@ SELECT  l.nbrplbd_posn       AS position,
         l.nbrplbd_percent    AS pct,
         l.nbrplbd_budget     AS budgeted_amt
 FROM    nbrplbd l
+JOIN    nbbfisc f
+        ON  f.nbbfisc_code = l.nbrplbd_fisc_code
+        AND TRUNC(SYSDATE) BETWEEN f.nbbfisc_begin_date AND f.nbbfisc_end_date
 WHERE   l.nbrplbd_posn = '100123'           -- your test position
-  AND   l.nbrplbd_effective_date = (
-            SELECT MAX(l2.nbrplbd_effective_date)
-            FROM   nbrplbd l2
-            WHERE  l2.nbrplbd_posn = l.nbrplbd_posn
-              AND  l2.nbrplbd_effective_date <= TRUNC(SYSDATE, 'MM'))
-ORDER BY l.nbrplbd_fund_code;
+  AND   l.nbrplbd_change_ind IS NULL
+ORDER BY l.nbrplbd_fund_code
 ```
 
 If position `100123` has three funding lines today, the warehouse will
 have three rows for `(100123, this-month)` — one per fund. The sum of
 `budgeted_amt` across those rows must equal the position's total
-budget. If it does not, the grain is wrong, or the source is being
+budget for the year, `NBRPTOT_BUDGET`, and the percents must add up to
+100. (In one production estate, 669 of 674 positions add up to exactly
+100 in the current year; look at the other five before you load.) If it does not, the grain is wrong, or the source is being
 read wrong, or both. Stop and re-derive before continuing to G3.
 
 **Sociologically — does the grain match how the audience thinks?**
@@ -212,9 +213,8 @@ Four traps:
    component. The single best discipline for keeping the fact lean:
    if a candidate column varies *within* the declared grain, it
    belongs in a dimension; if it does not vary, it can be either.
-2. **Fund explosion.** A small number of positions at our college are
-   technically split across many micro-funds (some grant-funded
-   positions touch 8–10 funds). At one row per fund per month, those
+2. **Fund explosion.** A few positions can be split across many
+   small funds (grant-funded positions are the usual case). At one row per fund per month, those
    positions produce a fan-out you should size for. Pull a count of
    distinct funds per position from `NBRPLBD` before locking the
    grain; if there is a long tail, decide explicitly whether to keep

@@ -21,64 +21,64 @@
   <rect x="260" y="34" width="268" height="32" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
   <text x="394.0" y="55" font-size="12" fill="#fffdf8" text-anchor="middle" font-weight="900">PostgreSQL</text>
   <rect x="528" y="34" width="154" height="32" rx="0" fill="#1e293b" stroke="#1e293b" stroke-width="0"/>
-  <text x="605.0" y="55" font-size="12" fill="#fffdf8" text-anchor="middle" font-weight="900">Type</text>
+  <text x="605.0" y="55" font-size="12" fill="#fffdf8" text-anchor="middle" font-weight="900">When it breaks</text>
   <rect x="38" y="66" width="222" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="260" y="66" width="268" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="528" y="66" width="154" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
-  <text x="50" y="88" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">SYSDATE</text>
-  <text x="272" y="88" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">CURRENT_TIMESTAMP</text>
+  <text x="50" y="88" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">NVL(a, b)</text>
+  <text x="272" y="88" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">COALESCE(a, b)</text>
   <rect x="539" y="73" width="132" height="20" rx="10" fill="#1e293b" stroke="#1e293b" stroke-width="1.2"/>
-  <text x="605.0" y="87" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">mechanical</text>
+  <text x="605.0" y="87" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">error - easy</text>
   <rect x="38" y="100" width="222" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="260" y="100" width="268" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="528" y="100" width="154" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
-  <text x="50" y="122" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">NVL(a, b)</text>
-  <text x="272" y="122" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">COALESCE(a, b)</text>
+  <text x="50" y="122" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">DECODE(x, a, b, c)</text>
+  <text x="272" y="122" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">CASE WHEN ... END</text>
   <rect x="539" y="107" width="132" height="20" rx="10" fill="#1e293b" stroke="#1e293b" stroke-width="1.2"/>
-  <text x="605.0" y="121" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">mechanical</text>
+  <text x="605.0" y="121" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">error - easy</text>
   <rect x="38" y="134" width="222" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="260" y="134" width="268" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="528" y="134" width="154" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
-  <text x="50" y="156" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">ROWNUM</text>
-  <text x="272" y="156" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">LIMIT N</text>
+  <text x="50" y="156" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">SYSDATE</text>
+  <text x="272" y="156" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">CAST(NOW() AS timestamp)</text>
   <rect x="539" y="141" width="132" height="20" rx="10" fill="#1e293b" stroke="#1e293b" stroke-width="1.2"/>
-  <text x="605.0" y="155" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">mechanical</text>
+  <text x="605.0" y="155" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">error - easy</text>
   <rect x="38" y="168" width="222" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="260" y="168" width="268" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="528" y="168" width="154" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
-  <text x="50" y="190" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">TO_CHAR(d, fmt)</text>
-  <text x="272" y="190" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">TO_CHAR(d, fmt)</text>
+  <text x="50" y="190" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">WHERE ROWNUM &lt;= n</text>
+  <text x="272" y="190" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">LIMIT n</text>
   <rect x="539" y="175" width="132" height="20" rx="10" fill="#1e293b" stroke="#1e293b" stroke-width="1.2"/>
-  <text x="605.0" y="189" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">mechanical</text>
+  <text x="605.0" y="189" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">error - easy</text>
   <rect x="38" y="202" width="222" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="260" y="202" width="268" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="528" y="202" width="154" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
-  <text x="50" y="224" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">DUAL</text>
-  <text x="272" y="224" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">(no FROM)</text>
+  <text x="50" y="224" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">FROM DUAL</text>
+  <text x="272" y="224" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">(remove it)</text>
   <rect x="539" y="209" width="132" height="20" rx="10" fill="#1e293b" stroke="#1e293b" stroke-width="1.2"/>
-  <text x="605.0" y="223" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">mechanical</text>
+  <text x="605.0" y="223" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">error - easy</text>
   <rect x="38" y="236" width="222" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="260" y="236" width="268" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="528" y="236" width="154" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
   <text x="50" y="258" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">(+) outer join</text>
-  <text x="272" y="258" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">ANSI JOIN</text>
-  <rect x="539" y="243" width="132" height="20" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="605.0" y="257" font-size="8.6" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">semantic - rewrite</text>
+  <text x="272" y="258" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">LEFT JOIN ... ON</text>
+  <rect x="539" y="243" width="132" height="20" rx="10" fill="#1e293b" stroke="#1e293b" stroke-width="1.2"/>
+  <text x="605.0" y="257" font-size="8.6" fill="#fffdf8" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">error - rewrite</text>
   <rect x="38" y="270" width="222" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="260" y="270" width="268" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="528" y="270" width="154" height="34" rx="0" fill="#fffdf8" stroke="#cbd5e1" stroke-width="0.8"/>
-  <text x="50" y="292" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">'' = NULL (true)</text>
-  <text x="272" y="292" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">'' = NULL (false)</text>
+  <text x="50" y="292" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">'A' || NULL = 'A'</text>
+  <text x="272" y="292" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">'A' || NULL = NULL</text>
   <rect x="539" y="277" width="132" height="20" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="605.0" y="291" font-size="8.6" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">semantic - audit</text>
+  <text x="605.0" y="291" font-size="8.6" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">no error - audit</text>
   <rect x="38" y="304" width="222" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="260" y="304" width="268" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
   <rect x="528" y="304" width="154" height="34" rx="0" fill="#fdf6ec" stroke="#cbd5e1" stroke-width="0.8"/>
-  <text x="50" y="326" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">MERGE</text>
-  <text x="272" y="326" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">INSERT ... ON CONFLICT</text>
+  <text x="50" y="326" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">7 / 2 = 3.5</text>
+  <text x="272" y="326" font-size="9.8" fill="#1e293b" text-anchor="start" font-weight="770" font-family="Consolas, Menlo, Monaco, monospace">7 / 2 = 3</text>
   <rect x="539" y="311" width="132" height="20" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="605.0" y="325" font-size="8.6" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">semantic - rewrite</text>
+  <text x="605.0" y="325" font-size="8.6" fill="#8a5208" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">no error - audit</text>
   <rect x="42" y="386" width="636" height="38" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.5"/>
-  <text x="360.0" y="403" font-size="10.0" fill="#8a5208" text-anchor="middle" font-weight="850" font-style="italic">Semantic rows need careful rewriting - they are not 1:1 substitutions.</text>
-  <text x="360.0" y="418" font-size="10.0" fill="#8a5208" text-anchor="middle" font-weight="850" font-style="italic">Audit every IS NULL and = '' before the SaaS migration.</text>
+  <text x="360.0" y="403" font-size="10.0" fill="#8a5208" text-anchor="middle" font-weight="850" font-style="italic">The loud rows stop with an error: cheap to find, cheap to fix.</text>
+  <text x="360.0" y="418" font-size="10.0" fill="#8a5208" text-anchor="middle" font-weight="850" font-style="italic">The quiet rows run and return other values: find them first.</text>
 </svg>

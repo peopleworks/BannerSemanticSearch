@@ -50,18 +50,19 @@
   <text x="360.0" y="321" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">AND stst_code NOT IN</text>
   <text x="360.0" y="335" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">('WD','LA')</text>
   <rect x="486" y="82" width="210" height="270" rx="14" fill="#fffdf8" stroke="#1e293b" stroke-width="1.6"/>
-  <text x="591.0" y="108" font-size="13.5" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GUBALOG</text>
-  <text x="591.0" y="126" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">audit log</text>
+  <text x="591.0" y="108" font-size="13.5" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">GURACLS</text>
+  <text x="591.0" y="126" font-size="10.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-style="italic">audit trail</text>
   <line x1="500" y1="138" x2="682" y2="138" stroke="#cbd5e1" stroke-width="1.5"/>
   <rect x="500" y="156" width="182" height="58" rx="10" fill="#f9dfe8" stroke="#e64a7a" stroke-width="1.5"/>
   <text x="510" y="177" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">audit_action='I'</text>
-  <text x="510" y="195" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">role added</text>
+  <text x="510" y="195" font-size="10.2" fill="#1e293b" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">class added</text>
   <text x="672" y="208" font-size="8.8" fill="#1e293b" text-anchor="end" font-weight="800" font-style="italic">insert</text>
   <rect x="500" y="228" width="182" height="58" rx="10" fill="#fbe9c9" stroke="#f59e0b" stroke-width="1.5"/>
   <text x="510" y="249" font-size="10.2" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">audit_action='D'</text>
-  <text x="510" y="267" font-size="10.2" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">role removed</text>
+  <text x="510" y="267" font-size="10.2" fill="#8a5208" text-anchor="start" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">class removed</text>
   <text x="672" y="280" font-size="8.8" fill="#8a5208" text-anchor="end" font-weight="800" font-style="italic">delete</text>
   <line x1="508" y1="257" x2="674" y2="257" stroke="#8a5208" stroke-width="1.7"/>
   <rect x="500" y="306" width="182" height="34" rx="9" fill="#fdf6ec" stroke="#e64a7a" stroke-width="1.3"/>
-  <text x="591.0" y="321" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">AND audit_action &lt;&gt; 'D'</text>
+  <text x="591.0" y="321" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">today's members:</text>
+  <text x="591.0" y="335" font-size="9.6" fill="#e64a7a" text-anchor="middle" font-weight="900" font-family="Consolas, Menlo, Monaco, monospace">read GURUCLS</text>
 </svg>

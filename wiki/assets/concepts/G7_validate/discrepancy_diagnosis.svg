@@ -42,7 +42,7 @@
   <rect x="48.0" y="277.0" width="168" height="26" rx="13.0" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.1"/>
   <text x="132" y="292.856" font-size="8.4" fill="#8a5208" text-anchor="middle" font-weight="700">all funds in both sides?</text>
   <rect x="276.0" y="277.0" width="168" height="26" rx="13.0" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.1"/>
-  <text x="360" y="292.856" font-size="8.4" fill="#8a5208" text-anchor="middle" font-weight="700">back-dated NBRPLBD?</text>
+  <text x="360" y="292.856" font-size="8.4" fill="#8a5208" text-anchor="middle" font-weight="700">split changed in place?</text>
   <rect x="504.0" y="277.0" width="168" height="26" rx="13.0" fill="#fffdf8" stroke="#f59e0b" stroke-width="1.1"/>
   <text x="588" y="292.856" font-size="8.4" fill="#8a5208" text-anchor="middle" font-weight="700">single-fund rounding?</text>
   <rect x="30" y="334" width="205" height="76" rx="12" fill="#fffdf8" stroke="#1e293b" stroke-width="1.5"/>

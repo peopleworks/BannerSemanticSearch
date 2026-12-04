@@ -120,7 +120,7 @@ WHERE  g.sgbstdn_stst_code = 'AS'
   AND  g.sgbstdn_term_code_eff = (SELECT MAX(g2.sgbstdn_term_code_eff)
                                   FROM   sgbstdn g2
                                   WHERE  g2.sgbstdn_pidm = g.sgbstdn_pidm)
-  AND  g.sgbstdn_majr_code_1 = :main_DD_major;
+  AND  g.sgbstdn_majr_code_1 = :main_DD_major
 ```
 
 ```sql
@@ -137,7 +137,7 @@ WHERE  g.sgbstdn_stst_code = 'AS'
   AND  g.sgbstdn_term_code_eff = (SELECT MAX(g2.sgbstdn_term_code_eff)
                                   FROM   sgbstdn g2
                                   WHERE  g2.sgbstdn_pidm = g.sgbstdn_pidm)
-  AND  g.sgbstdn_coll_code_1 = :main_DD_college;
+  AND  g.sgbstdn_coll_code_1 = :main_DD_college
 ```
 
 Two DataBlocks, two parameter sets, two column contracts. A change to the active-student logic — say, adding `g.sgbstdn_levl_code = 'UG'` — requires editing both.
@@ -160,7 +160,7 @@ WHERE  g.sgbstdn_stst_code = 'AS'
                                   FROM   sgbstdn g2
                                   WHERE  g2.sgbstdn_pidm = g.sgbstdn_pidm)
   AND  (:main_DD_major   IS NULL OR g.sgbstdn_majr_code_1  = :main_DD_major)
-  AND  (:main_DD_college IS NULL OR g.sgbstdn_coll_code_1  = :main_DD_college);
+  AND  (:main_DD_college IS NULL OR g.sgbstdn_coll_code_1  = :main_DD_college)
 ```
 
 One DataBlock, more columns, more optional parameters, more complex WHERE predicates. A change to the active-student logic edits one place and propagates to both reports. The cost: the SQL is harder to read and harder to tune than either of the originals. That is the tradeoff.

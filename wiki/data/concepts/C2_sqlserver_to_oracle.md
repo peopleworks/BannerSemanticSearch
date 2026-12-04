@@ -96,7 +96,7 @@ SELECT TOP 10
        CONVERT(varchar(10), p.phrhist_activity_date, 23) AS posted_dt
 FROM   phrhist p
 JOIN   spriden s ON s.spriden_pidm = p.phrhist_pidm
-WHERE  p.phrhist_disp = 'P'
+WHERE  p.phrhist_disp >= '60'          -- final pay events only (E3 explains the codes)
   AND  p.phrhist_activity_date >= DATEADD(month, -12, GETDATE())
 ORDER BY p.phrhist_activity_date DESC;
 ```
@@ -116,7 +116,7 @@ SELECT * FROM (
          ON  s.spriden_pidm        = p.phrhist_pidm
          AND s.spriden_change_ind  IS NULL
          AND s.spriden_entity_ind  = 'P'
-  WHERE  p.phrhist_disp = 'P'
+  WHERE  p.phrhist_disp >= '60'
     AND  p.phrhist_activity_date >= ADD_MONTHS(SYSDATE, -12)
   ORDER BY p.phrhist_activity_date DESC
 ) WHERE ROWNUM <= 10;

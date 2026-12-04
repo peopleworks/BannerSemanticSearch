@@ -36,7 +36,7 @@ figures:
     kind: svg
     beat: "what it really is"
     builder: e5_soft_delete_anatomy
-    caption: "Three Banner tables side by side, each with one live row (coral) and one soft-deleted row (amber, strikethrough): SFRSTCR with RSTS_CODE='DD', SGBSTDN with STST_CODE='WD', GUBALOG with AUDIT_ACTION='D'. The filter for each is shown beneath."
+    caption: "Three Banner tables side by side, each with one live row (coral) and one soft-deleted row (amber, strikethrough): SFRSTCR with RSTS_CODE='DD', SGBSTDN with STST_CODE='WD', and the GURACLS audit trail, where AUDIT_ACTION='D' marks a removal. The filter or the right source for each is shown beneath."
 status: written
 author: "Pedro Hernández"
 created: 2026-05-26
@@ -68,7 +68,7 @@ Banner uses at least three distinct soft-delete patterns across its schema. No u
 
 2. **Student status codes** in `SGBSTDN_STST_CODE`. `STVSTST` defines the vocabulary. Typical withdrawn students have status codes that mean "no longer active." Confirm your local codes — some installations distinguish "withdrawn – voluntary," "withdrawn – academic," and "dismissed" as separate statuses.
 
-3. **Audit-log action codes** — `<table>_AUDIT_ACTION = 'D'` on log tables like `GUBALOG`. An insert is `'I'`, an update is `'U'`, a delete is `'D'`. Counting all rows as "current state" inflates counts by every delete ever recorded.
+3. **Audit trails** — tables such as `GURACLS` record every insert (`'I'`), update (`'U'`) and delete (`'D'`) of another table. They are history, not current state. Filtering out the `'D'` rows does not turn a log into today's list: a removal that bypassed the audit trigger is never logged. For current state, read the base table (`GURUCLS` for class membership); see [[B5_security_join]].
 
 The discipline: for every Banner table you query, ask "does this table do soft deletes?" If yes, identify the column and the values; filter them out. The BSS schema search and SQL Explainer rules flag the major ones. [[E2_spriden_change_ind]] is itself a specialized soft-delete pattern — historical name rows are kept but flagged.
 
@@ -78,7 +78,7 @@ Soft deletes serve real purposes: audit trail, FERPA compliance, the ability to 
 
 ## See it — the diagram
 
-Three tables side by side, three soft-delete patterns. `SFRSTCR`: one live row (coral, `RSTS_CODE = 'RE'`) and one dropped row (amber strikethrough, `RSTS_CODE = 'DD'`), with the filter `WHERE rsts_code NOT IN ('DD', 'DW')` beneath. `SGBSTDN`: one active row (coral, `STST_CODE = 'AS'`) and one withdrawn row (amber strikethrough, `STST_CODE = 'WD'`), with `WHERE stst_code <> 'WD'` beneath. `GUBALOG`: one grant row (coral, `AUDIT_ACTION = 'I'`) and one removal row (amber strikethrough, `AUDIT_ACTION = 'D'`), with `WHERE audit_action <> 'D'` beneath. Three tables, three columns, three filters, one pattern: find the flag column, exclude the deleted value.
+Three tables side by side, three soft-delete patterns. `SFRSTCR`: one live row (coral, `RSTS_CODE = 'RE'`) and one dropped row (amber strikethrough, `RSTS_CODE = 'DD'`), with the filter `WHERE rsts_code NOT IN ('DD', 'DW')` beneath. `SGBSTDN`: one active row (coral, `STST_CODE = 'AS'`) and one withdrawn row (amber strikethrough, `STST_CODE = 'WD'`), with `WHERE stst_code <> 'WD'` beneath. `GURACLS`: one grant row (coral, `AUDIT_ACTION = 'I'`) and one removal row (amber strikethrough, `AUDIT_ACTION = 'D'`); beneath it, the reminder that today's members come from `GURUCLS`. For the first two, the pattern is: find the flag column and exclude the deleted value. For an audit trail, read the base table instead.
 
 ## Show me the code
 

@@ -68,7 +68,7 @@ Why all three belong in ON, not WHERE: with `INNER JOIN`, filters in WHERE behav
 
 {{figure:join_pattern}}
 
-Common SELECT choices from SPRIDEN: `SPRIDEN_ID` (the 8-digit visible Banner ID — what users recognize); `SPRIDEN_LAST_NAME`, `SPRIDEN_FIRST_NAME`, `SPRIDEN_MI` (current name components); `SPRIDEN_SSN` (sensitive — avoid unless audit-required). Never display the raw PIDM to users (see [[A1_pidm]] gotcha 5).
+Common SELECT choices from SPRIDEN: `SPRIDEN_ID` (the 8-digit visible Banner ID — what users recognize); `SPRIDEN_LAST_NAME`, `SPRIDEN_FIRST_NAME`, `SPRIDEN_MI` (current name components). The SSN is not on SPRIDEN: it is `SPBPERS_SSN`, and it stays out of a SELECT unless an audit requires it. Never display the raw PIDM to users (see [[A1_pidm]] gotcha 5).
 
 When you need TWO different people in the same query (student + advisor, employee + supervisor), the pattern extends to two SPRIDEN joins with different aliases. See [[B4_double_spriden]].
 
@@ -108,21 +108,23 @@ JOIN   spriden s
        ON  s.spriden_pidm        = p.phrhist_pidm
        AND s.spriden_change_ind  IS NULL
        AND s.spriden_entity_ind  = 'P'
-WHERE  p.phrhist_disp = 'P';
+WHERE  p.phrhist_disp >= '60';    -- final pay events only (E3 explains the codes)
 ```
 
 **Vendor source — individuals vs companies:**
 ```sql
+-- A vendor can be a person ('P') or a company ('C'), so no entity filter here.
 SELECT s.spriden_id,
        s.spriden_last_name AS company_or_lastname,
-       v.ftvvend_vend_code,
-       v.ftvvend_active_ind
+       s.spriden_entity_ind,
+       v.ftvvend_eff_date,
+       v.ftvvend_term_date
 FROM   ftvvend v
 JOIN   spriden s
        ON  s.spriden_pidm        = v.ftvvend_pidm
        AND s.spriden_change_ind  IS NULL
-       AND s.spriden_entity_ind  = 'P'
-WHERE  v.ftvvend_active_ind = 'Y';
+WHERE  v.ftvvend_term_date IS NULL          -- still an active vendor
+   OR  v.ftvvend_term_date > SYSDATE;
 ```
 
 ## Where intuition fails
@@ -135,7 +137,7 @@ WHERE  v.ftvvend_active_ind = 'Y';
 
 4. **Joining by `SPRIDEN_ID` instead of `SPRIDEN_PIDM`.** The ID is the visible 8-digit number users recognize; the PIDM is the internal surrogate. The ID can change (corrections, re-issues); the PIDM cannot. Always join on PIDM. See [[A1_pidm]].
 
-5. **Selecting `SPRIDEN_SSN` without need.** The Social Security Number is sensitive PII. Including it in a SELECT exposes it to logs, exports, screenshots, and people who should not see it. Default to not selecting it; require an explicit audit-trail justification.
+5. **Joining `SPBPERS` for the SSN without need.** The SSN is not on SPRIDEN; it is `SPBPERS_SSN`, and it is sensitive PII. Including it in a SELECT exposes it to logs, exports, screenshots, and people who should not see it. Default to not selecting it; require an explicit audit-trail justification.
 
 ## The one-sentence takeaway
 

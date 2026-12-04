@@ -2,39 +2,39 @@
 slug: B5_security_join
 track: B
 track_name: "The canonical joins"
-title: "The Security Audit Join — GURACLS Done Right"
-title_es: "El JOIN de auditoría de seguridad — GURACLS bien hecho"
+title: "The Security Audit Join: Who Really Holds a Banner Class"
+title_es: "El JOIN de auditoría de seguridad: quién tiene de verdad una clase de Banner"
 difficulty: 2
-tags: [banner, guracls, gobeacc, gubalog, security, audit, join]
+tags: [banner, gurucls, guracls, guvuacc, gobeacc, security, audit, join]
 related: [B1_join_by_pidm, A1_pidm, E2_spriden_change_ind, E5_soft_deletes, E4_listagg_overflow]
-hook_en: "An auditor asks: 'Show me everyone who has the STUDENT_RECORDS access class.' The answer lives in a single table — GURACLS. But GURACLS doesn't know anyone's name. It only knows user IDs. To answer the auditor's question, you need a three-table chain, and if you miss the active-account filter, the report includes people who left in 2018."
-hook_es: "Un auditor pregunta: 'Muéstrame todos los que tienen la clase de acceso STUDENT_RECORDS.' La respuesta vive en una sola tabla — GURACLS. Pero GURACLS no conoce el nombre de nadie. Solo conoce IDs de usuario. Para responder la pregunta del auditor, necesitas una cadena de tres tablas, y si olvidas el filtro de cuenta activa, el reporte incluye personas que se fueron en 2018."
-takeaway_en: "The security audit join chains GURACLS → GOBEACC → SPRIDEN. GURACLS is keyed by USERID, not PIDM — always route through GOBEACC. Add `gobeacc_status_ind = 'A'` to exclude terminated users. For the audit trail of who-granted-what-when, extend to GUBALOG with `audit_action <> 'D'`."
-takeaway_es: "El JOIN de auditoría de seguridad encadena GURACLS → GOBEACC → SPRIDEN. GURACLS está indexado por USERID, no por PIDM — siempre enruta a través de GOBEACC. Agrega `gobeacc_status_ind = 'A'` para excluir usuarios terminados. Para la pista de auditoría de quién-otorgó-qué-cuándo, extiende a GUBALOG con `audit_action <> 'D'`."
+hook_en: "An auditor asks: 'Show me everyone who holds the STUDENT_RECORDS class.' Most of us reach for GURACLS, and the report is wrong twice: GURACLS is the log of changes, not today's members, and people can open the same forms without ever holding the class."
+hook_es: "Un auditor pregunta: 'Muéstrame a todos los que tienen la clase STUDENT_RECORDS.' Casi todos vamos a GURACLS, y el reporte sale mal dos veces: GURACLS es el registro de cambios, no los miembros de hoy, y hay personas que abren las mismas formas sin tener la clase."
+takeaway_en: "Read today's class members from GURUCLS and every path to a form from GUVUACC; keep GURACLS for the history of changes. Route user IDs to people through GOBEACC (username to PIDM), and measure 'active' where it lives: employment in PEBEMPL and Banner login in GURLOGN."
+takeaway_es: "Lee los miembros actuales de una clase en GURUCLS y todos los caminos a una forma en GUVUACC; deja GURACLS para la historia de los cambios. Pasa de usuario a persona a través de GOBEACC (username a PIDM), y mide 'activo' donde vive: el empleo en PEBEMPL y el acceso a Banner en GURLOGN."
 figures:
   - id: hero
     kind: raster
     beat: "the everyday analogy"
     aspect: "16:9"
     text_in_image: none
-    caption: "An office security desk binder open to a page listing one employee's keycard access (Floor 12, Floor 8, Floor 5) with a small auditor's note in the margin asking 'who else can access Floor 12?'"
+    caption: "A security desk binder listing one employee's keycard access, with an auditor's note in the margin asking who else can open Floor 12. The binder answers 'what does this person have'; the auditor needs 'who can open this door', and that needs every way a door gets opened."
     scene: >-
       An office building security desk under warm late-evening light, a heavy
       three-ring binder open in the center showing a typewritten page titled
       "Keycard Access Roster." The visible page lists one employee's name in
-      coral header type: "Chen, Margaret — Employee #38201" with three indented
-      rows beneath: "Floor 12 (Executive) · granted 2024-06-15," "Floor 8 (HR) ·
-      granted 2023-01-08," "Floor 5 (Warehouse) · granted 2022-09-14." A small
-      handwritten note in amber pencil in the margin reads "Auditor asked: who
-      else has Floor 12?" — flagged with a coral question mark. A brass desk
-      lamp, a numbered keycard, and a paper visitor log sit beside the binder.
-      Deep navy security-desk shadows, amber lamp light pooling on the open
-      binder. No people. Painterly, security-desk aesthetic.
+      coral header type with three indented rows beneath: "Floor 12
+      (Executive)," "Floor 8 (HR)," "Floor 5 (Warehouse)," each with a granted
+      date. A small handwritten note in amber pencil in the margin reads
+      "Auditor asked: who else has Floor 12?" flagged with a coral question
+      mark. A brass desk lamp, a numbered keycard, and a paper visitor log sit
+      beside the binder. Deep navy security-desk shadows, amber lamp light
+      pooling on the open binder. No people. Painterly, security-desk
+      aesthetic.
   - id: security_chain
     kind: svg
     beat: "what it really is"
     builder: b5_security_chain
-    caption: "Left to right: GURACLS box (binder of role assignments) → GOBEACC box (userid to PIDM mapping) → SPRIDEN box (PIDM to current name); arrows labeled with the join conditions; a side note showing the active-status filter at the GOBEACC step."
+    caption: "Left to right: GURUCLS (today's class members, keyed by user ID), GOBEACC (Banner username to PIDM) and SPRIDEN (PIDM to current name). GOBEACC has no status column; employment status is in PEBEMPL and the Banner login in GURLOGN."
 status: written
 author: "Pedro Hernández"
 created: 2026-05-26
@@ -42,111 +42,125 @@ created: 2026-05-26
 
 ## The hook
 
-An auditor asks: "Show me everyone who has the STUDENT_RECORDS access class." The answer lives in a single table — `GURACLS`. But `GURACLS` doesn't know anyone's name. It only knows user IDs. To answer the auditor's question, you need a three-table chain, and if you miss the active-account filter, the report includes people who left in 2018.
+An auditor asks: "Show me everyone who holds the STUDENT_RECORDS class." Most of us reach for `GURACLS`, and the report is wrong twice. `GURACLS` is the log of changes to class membership, not today's members. And people can open the same forms without ever holding the class.
 
 ## The everyday analogy
 
-In a multi-tenant office building, the security desk has a binder. Each page is one employee. Each page lists which floors their keycard opens: Floor 12 (Executive), Floor 8 (HR), Floor 5 (Warehouse). Some pages have one entry, some have a dozen. The binder is alphabetical by employee name.
+A building's badge system has two records. One is the list of what each badge opens today. The other is a logbook where the clerk writes every change: "badge 381 added to Floor 12, June 15", "badge 381 removed from Floor 12, March 2". If the clerk forgets to log a removal, the logbook says the person still has Floor 12, while the badge system knows better.
 
-Now imagine the building auditor walks in and asks: "Show me every employee who has access to Floor 12, the executive floor." The security officer cannot answer from the binder directly — the binder is keyed by employee, not by floor. The officer has to flip through every page, scan each employee's access list, and pull out the names whose lists include Floor 12.
+Now the auditor asks: "Who can open Floor 12?" The badge list answers for people with a Floor 12 badge. But some people open Floor 12 because their department's group badge includes it, and a few carry a one-off key from facilities. A complete answer counts every way the door opens.
 
 {{figure:hero}}
 
-Banner's security model is the same. `GURACLS` is the binder — one row per (userid, class) pair. To answer "who has the STUDENT_RECORDS class?" you scan `GURACLS` for rows where the class_code matches, then JOIN out to identify each user. The binder's USERID column is the entry point, not PIDM — so to get the user's name, you go USERID → `GOBEACC_PIDM` → `SPRIDEN_LAST_NAME`. Three-table chain to put one auditor's question into a one-page report.
-
-The keycard analogy also captures the audit gotcha: just because a name is in the binder does not mean the person is still employed. Terminated employees stay in the binder until someone removes them. Banner has the same problem: inactive users keep their GURACLS rows until somebody runs the cleanup. Audit reports always join through to an active-account filter to exclude ghosts.
+Banner has the same pieces. `GURUCLS` is the badge list: who holds each class today. `GURACLS` is the logbook: every insert, update and delete, with when and who. Security groups are the department badges, and direct grants are the one-off keys. The view `GUVUACC` is the building's master answer: every user who can open each form, by every path.
 
 ## What it really is
 
-**`GURACLS`** — the central security assignment table. One row per (userid, class_code). The class_code is the role; the userid is the person who holds it. A user with 12 access roles has 12 rows in GURACLS.
+**`GURUCLS`**: current class membership. One row per user ID and class code. A user with 12 classes has 12 rows. This is the table for "who holds this class today".
 
-**`GOBEACC`** — the e-account / user-account table. One row per userid, with `GOBEACC_PIDM` linking back to the person in SPRIDEN. The userid is the security identity; the PIDM is the human identity; GOBEACC maps between them.
+**`GURACLS`**: the audit trail of `GURUCLS`. Each change writes a row with `GURACLS_AUDIT_TIME`, `GURACLS_AUDIT_ACTION` (I insert, U update, D delete) and `GURACLS_USER_ID` (who made the change; the person who received it is `GURACLS_USERID`). Use it for "when was this granted, and by whom". Rebuilding today's members from it over-reports: a removal that bypassed the audit trigger was never logged as a D.
 
-**The class description** typically lives in `GTVCLAS` or `STVCLAS` (validation tables) or `GUBCLAS` (the class definition table). Verify your local installation — the table name varies.
+**Four ways to reach a form.** Banner grants access through a class (`GURUCLS`), a direct grant to the user (`GURUOBJ`), a class given to a security group (group class) and an object given to a security group (group direct), with group membership in `GURUGRP`. The view **`GUVUACC`** resolves all four: one row per user, object and path, with `GUVUACC_TYPE` saying which path it was.
 
-**The canonical join chain:**
-```
-GURACLS (the binder)
-  → GOBEACC (userid to PIDM)
-  → SPRIDEN (PIDM to current name)
-GURACLS
-  → class lookup (class_code to description)
-```
+**`GOBEACC`** (in the GENERAL schema) maps a Banner username to a PIDM: `GOBEACC_USERNAME` and `GOBEACC_PIDM`, plus audit columns. It has no status column. Some Banner accounts have no PIDM at all: service and generic accounts.
+
+**`GTVCLAS`** describes each class: `GTVCLAS_COMMENTS` and the module code `GTVCLAS_SYSI_CODE`.
+
+**"Active" lives in other places.** Employment status is in `PEBEMPL` (`PEBEMPL_EMPL_STATUS`, `PEBEMPL_TERM_DATE`). The Banner login is in `GURLOGN` (last logon dates, and `GURLOGN_INB_ACTIVE_TO`, which works as a disable switch). The Oracle account itself can be locked, which only the database's user list shows.
 
 {{figure:security_chain}}
 
-**The active-user filter:** `GOBEACC_STATUS_IND = 'A'` excludes terminated users. Without it, every former employee who once had access still appears.
-
-**`GUBALOG`** is the audit log — a history of every permission grant and revoke. For "when did this user gain access?" or "who revoked this role?" the join extends to GUBALOG (see [[E5_soft_deletes]] for the AUDIT_ACTION convention).
-
 ## See it — the diagram
 
-Three boxes in a chain, left to right. `GURACLS` on the left — the binder, keyed by userid — with two rows visible: `(MCHEN, STUDENT_RECORDS)` and `(DPARK, STUDENT_RECORDS)`. A coral arrow labeled `gobeacc_userid = guracls_userid` arcs to the `GOBEACC` box in the center, which holds the userid-to-PIDM mapping and an active-status filter callout. A second coral arrow arcs from GOBEACC to `SPRIDEN` on the right, labeled with the 3-condition ON clause. The result at the far right shows two resolved names: "Margaret Chen" and "Daniel Park" — the user IDs translated into human identities.
+Three boxes, left to right. `GURUCLS` holds today's members, keyed by user ID. A coral arrow joins its user ID to `GOBEACC_USERNAME`, which maps to a PIDM. An amber arrow joins the PIDM to `SPRIDEN`, with the usual current-name conditions. Under `GOBEACC`, a note: it has no status column, so employment comes from `PEBEMPL` and the Banner login from `GURLOGN`. At the bottom: `GURACLS` is only the change log.
 
 ## Show me the code
 
-**"Who has the STUDENT_RECORDS access class — with names?":**
+**Who holds the STUDENT_RECORDS class today, with names.**
+
 ```sql
--- Chain: GURACLS -> GOBEACC -> SPRIDEN, plus active filter.
-SELECT g.guracls_userid,
+-- GURUCLS is current membership. LEFT JOINs keep accounts that have no PIDM
+-- (service and generic accounts), which an auditor wants to see.
+SELECT uc.gurucls_userid,
        s.spriden_id,
        s.spriden_last_name,
        s.spriden_first_name,
-       g.guracls_class_code,
-       g.guracls_activity_date
-FROM   guracls g
-JOIN   gobeacc a
-       ON  a.gobeacc_userid     = g.guracls_userid
-       AND a.gobeacc_status_ind = 'A'
-JOIN   spriden s
-       ON  s.spriden_pidm        = a.gobeacc_pidm
-       AND s.spriden_change_ind  IS NULL
-       AND s.spriden_entity_ind  = 'P'
-WHERE  g.guracls_class_code = 'STUDENT_RECORDS'
-ORDER BY s.spriden_last_name, s.spriden_first_name;
+       uc.gurucls_class_code,
+       tc.gtvclas_comments AS class_description
+  FROM bansecr.gurucls uc
+  LEFT JOIN general.gobeacc ga
+         ON ga.gobeacc_username = uc.gurucls_userid
+  LEFT JOIN spriden s
+         ON s.spriden_pidm       = ga.gobeacc_pidm
+        AND s.spriden_change_ind IS NULL
+        AND s.spriden_entity_ind = 'P'
+  LEFT JOIN bansecr.gtvclas tc
+         ON tc.gtvclas_class_code = uc.gurucls_class_code
+ WHERE uc.gurucls_class_code = 'STUDENT_RECORDS'
+ ORDER BY s.spriden_last_name, s.spriden_first_name;
 ```
 
-**Full access list per user (LISTAGG'd):**
+**Everyone who can open a form, by every path.**
+
 ```sql
-SELECT a.gobeacc_userid,
-       s.spriden_last_name || ', ' || s.spriden_first_name AS name,
-       LISTAGG(g.guracls_class_code, ', '
-               ON OVERFLOW TRUNCATE '...' WITH COUNT)
-         WITHIN GROUP (ORDER BY g.guracls_class_code) AS roles
-FROM   gobeacc a
-JOIN   spriden s
-       ON  s.spriden_pidm        = a.gobeacc_pidm
-       AND s.spriden_change_ind  IS NULL
-       AND s.spriden_entity_ind  = 'P'
-LEFT JOIN guracls g
-       ON g.guracls_userid = a.gobeacc_userid
-WHERE  a.gobeacc_status_ind = 'A'
-GROUP BY a.gobeacc_userid, s.spriden_last_name, s.spriden_first_name
-ORDER BY a.gobeacc_userid;
+-- GUVUACC resolves class, direct, group class and group direct grants.
+SELECT gu.guvuacc_user,
+       gu.guvuacc_type,
+       gu.guvuacc_class,
+       gu.guvuacc_role,
+       s.spriden_last_name || ', ' || s.spriden_first_name AS name
+  FROM bansecr.guvuacc gu
+  LEFT JOIN general.gobeacc ga
+         ON ga.gobeacc_username = gu.guvuacc_user
+  LEFT JOIN spriden s
+         ON s.spriden_pidm       = ga.gobeacc_pidm
+        AND s.spriden_change_ind IS NULL
+ WHERE gu.guvuacc_object = 'SPAIDEN'
+ ORDER BY gu.guvuacc_type, gu.guvuacc_user;
 ```
 
-**The audit-trail question — when was access granted?**
+**Terminated employees who can still open Banner forms.**
+
 ```sql
-SELECT b.gubalog_userid,
-       b.gubalog_audit_date,
-       b.gubalog_audit_action
-FROM   gubalog b
-WHERE  b.gubalog_class_code  = 'STUDENT_RECORDS'
-  AND  b.gubalog_audit_action <> 'D';
+SELECT ga.gobeacc_username,
+       s.spriden_id,
+       pe.pebempl_term_date,
+       COUNT(DISTINCT gu.guvuacc_object) AS forms
+  FROM payroll.pebempl pe
+  JOIN general.gobeacc ga ON ga.gobeacc_pidm = pe.pebempl_pidm
+  JOIN bansecr.guvuacc gu ON gu.guvuacc_user = ga.gobeacc_username
+  JOIN spriden s
+    ON s.spriden_pidm       = pe.pebempl_pidm
+   AND s.spriden_change_ind IS NULL
+ WHERE pe.pebempl_empl_status = 'T'
+ GROUP BY ga.gobeacc_username, s.spriden_id, pe.pebempl_term_date
+ ORDER BY pe.pebempl_term_date;
+```
+
+**The history question: when was the class granted or removed, and by whom?**
+
+```sql
+SELECT gc.guracls_userid,
+       gc.guracls_audit_action,
+       gc.guracls_audit_time,
+       gc.guracls_user_id AS changed_by
+  FROM bansecr.guracls gc
+ WHERE gc.guracls_class_code = 'STUDENT_RECORDS'
+ ORDER BY gc.guracls_audit_time DESC;
 ```
 
 ## Where intuition fails
 
-1. **GURACLS is keyed by USERID, not PIDM.** New writers sometimes try to join GURACLS directly to SPRIDEN on PIDM — no PIDM column exists on GURACLS. Always route through GOBEACC.
+1. **GURACLS looks like the membership table, but it is the log.** Reading "latest row per user and class, minus the D rows" over-reports whenever a removal bypassed the audit trigger. Read `GURUCLS` for today; read `GURACLS` for history.
 
-2. **`GOBEACC_STATUS_IND = 'A'` is the active-user filter.** Without it, every terminated employee from the last decade appears in the audit. The filter is cheap and the report's credibility depends on it.
+2. **Holding a class is one of four paths.** People also reach forms through direct grants and through security groups. An audit that reads only class membership misses them; `GUVUACC` does not.
 
-3. **The class description table name varies.** `GTVCLAS`, `STVCLAS`, `GUBCLAS`, or institution-specific. Check the BSS schema search to confirm your local lookup table.
+3. **GURUOBJ also lists each class's own objects.** Those rows carry the class code in `GURUOBJ_USERID`. Leave out user IDs that are class codes (`NOT EXISTS` in `GTVCLAS`) or classes get counted as people.
 
-4. **A user with no GURACLS rows is not "no access" — they may have access via group membership (`GUBGRPS` / `GURGRPS`).** Banner's security model has both direct user grants and group-mediated grants. A complete audit checks both.
+4. **GOBEACC has no status column.** There is no `GOBEACC_STATUS_IND`. "Active" means three different things: still employed (`PEBEMPL`), allowed into Banner (`GURLOGN`), and an open database account. A terminated employee can be all three, which is exactly what an audit is for.
 
-5. **GUBALOG is append-only — old grants accumulate.** The audit log keeps every change forever. For "current access" reports, query GURACLS (the current state), not GUBALOG (the history). Use GUBALOG only for the audit-trail question.
+5. **Some accounts have no PIDM.** Service and generic accounts never reach `SPRIDEN`. Inner joins drop them silently, and they are often the accounts an auditor most wants to see. Use LEFT JOINs, as the examples do.
 
 ## The one-sentence takeaway
 
-The security audit join chains GURACLS → GOBEACC → SPRIDEN. GURACLS is keyed by USERID, not PIDM — always route through GOBEACC. Add `gobeacc_status_ind = 'A'` to exclude terminated users. For the audit trail of who-granted-what-when, extend to GUBALOG with `audit_action <> 'D'`.
+Read today's class members from `GURUCLS` and every path to a form from `GUVUACC`; keep `GURACLS` for the history of changes. Route user IDs to people through `GOBEACC` (username to PIDM), and measure "active" where it lives: employment in `PEBEMPL` and Banner login in `GURLOGN`.
